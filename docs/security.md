@@ -38,5 +38,5 @@
 - PDF.js 非同步載入／渲染各有 120 秒逾時與停止動作；瀏覽器分頁凍結、同步工作、尚未完成的 File.arrayBuffer、getPage、圖像解碼及 OS 記憶體耗盡並非都可強制即時中止。100 MB 是輸入許可上限，不是所有 PDF 或裝置的記憶體可用性保證。
 - 合成 4,100×4,100 內嵌 XObject image 證實 PDF.js 可能回傳無繪圖操作的頁面，即使 stopAtErrors:true。PDF 轉圖及影像壓縮前先由獨立本機 pdf-lib worker 掃描所有間接 Image dictionary，不解碼影像流，遇尺寸不明／無效／超過 16 MP 則拒絕整批。這對有問題的圖像資源是保守拒絕（可影響未選頁面），並非完整 PDF 語法或內嵌 inline image 淨化器；仍須核對每頁可見輸出，不可宣稱所有 PDF 皆保真。結構整理並不點陣化，不套用此新點陣輸出護欄。
 - `config/isolated-pages.headers` 是可選靜態託管候選。實際 HTTP header CSP 同原 meta 基礎加上 frame-ancestors 'none'；對包括 worker 的靜態回應也加 CSP、nosniff、DENY、no-referrer、CORP/COOP same-origin 及 Permissions-Policy。只有在實際託管環境核對 headers 和 HTTPS 後才可判定正式通過。
-- GitHub Pages 預設專案 URL 共用瀏覽器來源：路徑不是同源安全邊界。建議在 owner 明確同意後採用獨立 Cloudflare Pages Free 靜態專案的專屬 pages.dev 來源；不動既有 medical 網站、帳戶設定、Workers、D1、Secrets，不建立後端、追蹤、付款或付費網域。靜態託管主機仍可能留存一般網路連線資訊。尚未建立該候選網站，正式發布 NO-GO。
+- GitHub Pages 預設專案 URL 共用瀏覽器來源：路徑不是同源安全邊界。已選定測試與正式各自獨立的 Cloudflare Pages Free 靜態專案與 pages.dev 來源，採 Direct Upload，實際建立及發布各需另行授權；不動既有 medical 網站、帳戶設定、Workers、D1、Secrets，不建立後端、追蹤、付款或付費網域。靜態託管主機仍可能留存一般網路連線資訊。尚未建立該候選網站，正式發布 NO-GO。
 - 本機合成資料驗證不代表原址的 HTTPS 標頭、CDN、瀏覽器擴充、裝置檔案選取器與真正 iOS Safari／Android 行為已驗收；使用真實敏感尤其病患資料驗收被禁止。

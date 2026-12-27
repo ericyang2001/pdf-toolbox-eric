@@ -6,7 +6,17 @@ No Actions workflow is installed, so a branch commit cannot trigger a project wo
 ## E 候選與 F 發布關卡
 E 獨立分支 `develop/v1-integration-security` 固定自 D `d88a089a0463801714a8d0baf3519397d67d70a8`；保持 main、A～D、PR 與既有網站不變。
 - 預設中性 build 不包含平台標頭檔；`PDF_TOOL_BOX_HEADER_PROFILE=isolated npm run build` 只生成待審核的本機靜態候選 `dist/_headers`。沒有部署命令、GitHub Actions、網路認證或帳戶變更。
-- GitHub Pages 共用來源不能滿足推薦的隔離設計。建議獨立 Cloudflare Pages Free project，使用平台提供的獨立 pages.dev 來源，不需購買網域。靜態候選遠低於當前 Free 檔案／單檔上限；帳戶實際配額未核對。須確認不需付費、無付費功能、不設定付款資訊、不建立 Workers/Functions/D1 等服務，不得影響 medical。
-- E7：owner 選擇託管方案並另行核准獨立測試環境範圍；若未核准則保持 NO-GO。若核准，先核對帳戶方案、隔離名稱、剩餘配額、實際 HTTPS 與全部 header，且只用合成資料。Cloudflare 解析 _headers 而不公開它，正式 manifest 驗收時須區分部署指令檔與公開資產。
 - E8：以受控候選在實體裝置測試 Safari（iPhone/iPad）及可用安卓／桌面瀏覽器、檔案選擇、輸出下載／分享、清除、縮放、旋轉與合成檔案容量壓力，記錄實際限制。不可把桌面 WebKit 或行動尺寸模擬當成 iOS 實機。
 - E 完成仍需 owner 明確結案；F 另行審核發布候選、可回復性、第三方授權和專案授權選擇、正式隱私告知，並取得明確部署與 main 合併授權。任何測試部署不等同正式發布。
+
+## E7 決策與操作順序（2026-12-27 台灣時間）
+已選 GitHub Free 公開原始碼與 Cloudflare Pages Free Direct Upload。歷史 E 報告保留當時狀態。測試 pdf-toolbox-eric-test.pages.dev、正式 pdf-toolbox-eric.pages.dev 均為預定名稱，未保留。不同專案、不同 HTTPS origin。禁止 Git 整合、自動發布、Actions、Deploy Hook、Functions、Worker 後端、其他儲存服務與付款變更。轉 Git 整合須另建專案。
+
+1. E7-3 由 owner 唯讀核對帳戶 Free、Pages 專案數、剩餘用量與候選名稱是否衝突。記錄時間及介面未顯示的欄位。Free 每帳戶 100 個 Pages 專案，每月 500 builds，不能用 builds 直接推算 Direct Upload 剩餘次數。靜態請求免費不限量。控制台拖放限 1,000 檔、單檔 25 MiB。100 MB 本機輸入限制與託管檔案上限分開。
+2. E7-5 依 evidence/E7/review.md 重建驗證。先確認可安全傳遞 ZIP 至受控雲端瀏覽器且不公開中間檔。無法傳遞時停止，另議 owner 手動上傳。不要求安裝或建立憑證。檢查依賴風險結論及核准雜湊。
+3. E7-6 取得明確授權，涵蓋測試名稱、網址、可能公開、首次 production deployment、單次操作與失敗處置。僅在指定帳戶 Pages Direct Upload 測試專案使用已驗證 ZIP，根目錄直接是 index.html。核對預定名稱及實際網址，若加隨機尾碼、需付款、權限變動、檔案警告、結果不明或設定不符立即停止，記錄狀態，不重試、不刪除。建立與部署若為單一動作，須事前涵蓋兩者。不得建立正式專案。預覽網址亦可能公開，noindex 無法限制存取。
+4. E7-7 記錄部署 ID、時間、最終 HTTPS origin、TLS、狀態碼、MIME、快取與標頭。禁止跟隨跨來源重導。先用本機 PIN 驗證線上 /asset-manifest.json，再對 247 個公開列項逐一 GET 比對解碼後 bytes 和 SHA-256（index.html 對應 /）。_headers 為平台指令，另查未暴露內容，注意 SPA fallback 可能回傳首頁。比對 config/isolated-pages.headers 七項政策，檢查 HTML、MJS、Worker、WASM 及一般資產的實際回應、重複標頭及 CSP 衝突。驗證同源 Worker 正常載入、跨源讀取及嵌框被阻擋、無 Service Worker 控制。
+5. E7-8 只用合成資料。以乾淨瀏覽器逐項重做 A～E 功能、下載後獨立解析、100,000,000 bytes 邊界及超量、1,001 頁及超大圖片、取消、清除、重載。記錄所有頁面與 Worker 請求，限預期同源靜態 GET，無私密標記、查詢外洩、請求本文、上傳或外連。核對 local/session storage、IndexedDB、Cache Storage、SW。禁止把本機專用 SW 或故障注入測試部署到公網。異常立即停止，不自動重發。E8 另記實機型號、OS、瀏覽器、操作及未驗項。
+6. 首次發布無前版可退。事先取得停止公開或靜態維護頁的處置授權，未授權不得自行替換。後續只可選仍保留且成功的 production 版本，preview 不能回滾。F7 核對最終 Git tree、相依 PR、核准檔案，F8 另取 main 整合與正式部署授權。
+
+官方資料 https://developers.cloudflare.com/pages/ 下的 get-started/direct-upload/、platform/limits/、configuration/headers/、configuration/preview-deployments/、functions/pricing/、configuration/rollbacks/。

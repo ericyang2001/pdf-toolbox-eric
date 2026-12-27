@@ -1,0 +1,9 @@
+# E7 offline review · 2026-12-27 Asia/Taipei
+E 0.5.0 096aa4d23eaf833f386a1364016199a29282b74a, tree dacb021bd05a5cfe7c2c8252d8ad97088ab0f076, sole parent d88a089a0463801714a8d0baf3519397d67d70a8. Six refs and draft PR chain #1–5 matched. E push and pull_request runs 0. Reconstructed tree and 30 changed blobs matched. Prior 306 passes counted separately.
+
+Node 24.24.0, npm ci --ignore-scripts --omit=optional, npm test 84/84, neutral npm run build 247 listed, then SOURCE_DATE_EPOCH=1798372800 PDF_TOOL_BOX_HEADER_PROFILE=isolated npm run build. Verified evidence/E-build-manifest.sha256. Stable isolated dist, sequential README Python suites using Chromium 158.0.8127.0 and PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 for headless compatibility. A/B/C/D/E 40/43/61/50/28 passes, including WebKit 26.5 and Firefox 153 smoke tests. Total 306/306 rerun. No physical devices or live Pages.
+
+python3 scripts/e7_verify.py --zip verifies pinned manifest, paths, content and headers, creates .tmp/e7-test.zip exclusively and reads back all members. 249 files, 6220854 bytes, largest 1312452. ZIP SHA256 4339aad5f8903cc7795415c1946dab74cd2ff37993887a0852cac066ec32a2b5 in this environment. Compression versions may differ, stop on mismatch. python3 tests/e7_offline.py rejected six mutations in temporary copies. No archive committed.
+
+Full npm audit now flags 3 high entries from one advisory https://github.com/advisories/GHSA-wp8c-jm64-5g84 (parse5 7.3.0 through optional jsdom under fabric). npm audit --omit=optional reports 0. npm ls confirmed jsdom absent, build script does not ship Fabric or this chain. Keep original pins. Do not apply suggested major downgrade. Review removal of unused Fabric or compatible upstream fix with fresh build and regression before release. No claim of zero risk.
+Account, name availability, upload channel, risk acceptance and test deployment authorization pending. Production NO-GO.
