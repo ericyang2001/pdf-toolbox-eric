@@ -1,0 +1,36 @@
+PASS manifest exact file list, byte counts and SHA256
+BROWSER 158.0.8127.0
+PASS local HTML HTTP headers all match candidate
+PASS local PDF worker response has CSP and nosniff
+PASS A to B transfer and merge retains both sources in order
+PASS B to C transfer clears preceding workspace
+PASS C output underlying text and transparent overlay
+PASS C to D conversion and local ZIP independently verified
+PASS outputs and previews emptied on home
+PASS exact 100000000-byte aggregate valid PDFs merged
+MEASURE exact aggregate seconds 0.87
+PASS 1001-page document rejected atomically
+OVERSIZED IMAGE STATUS PDF 內嵌圖片超過 1,600 萬像素或尺寸無效，已拒絕點陣輸出。
+PASS oversized decoded image yields no incomplete output
+PASS raster compression rejects same oversized image
+PASS cross-workspace cancel prevents stale D output
+PASS no app persistent data
+PASS reload starts empty
+PASS only exact static GETs with no payload or private markers
+PASS no PDF-triggered dialog or uncaught error
+PASS all original sources byte-identical
+PASS meta-only sibling reads DOM but gate hides tools
+PASS separate-origin document unreadable from sibling
+PASS HTTP frame-ancestors/XFO blocks same-origin framing
+PASS worker HTTP CSP blocks local cross-origin fetch
+PASS preexisting root SW blocks file handling
+PASS new controller revokes active UI and clears references
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+BROWSER webkit 26.5
+PASS webkit mobile-width actual PDF rendering
+PASS webkit actual downloaded PDF
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+BROWSER firefox 153.0
+PASS firefox mobile-width actual PDF rendering
+PASS firefox actual downloaded PDF
+E_BROWSER_RESULT 28 PASS

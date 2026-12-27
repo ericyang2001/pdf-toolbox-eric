@@ -1,0 +1,57 @@
+PASS PDF conversion workspace
+PASS bad PDF rejected
+PASS damaged PDF rejected
+PASS encrypted PDF rejected
+PASS PDF over 100 MB refused
+PASS overlapping page ranges rejected
+PASS out-of-range pages rejected
+PASS actual PNG pages verify page range, order, rotated geometry and content
+PASS PNG output actual format
+PASS actual image preview selected
+PASS ZIP independently verifies exact PNG filenames, CRC and bytes
+PASS settings invalidate old images and ZIP
+PASS actual low-resolution JPEG format and size
+PASS mode switch clears source/results
+PASS invalid image batch atomic
+PASS image byte cap
+PASS aggregate input cap
+PASS image bomb header rejected predecode
+PASS images PDF actual order, A4 auto orientation and image content
+PASS original-aspect PDF layout
+PASS structure optimize preserves text, rotations and omits synthetic active content
+OPTIMIZED_SIZE 3309 1862
+PASS actual before/after capacity displayed
+PASS lossy raster mode requires explicit acknowledgment
+RASTER_SIZE 31204591 558783
+PASS actual raster compression smaller on image-heavy fixture
+PASS raster compression loses searchable text intentionally and preserves displayed dimensions
+STAMP_PAGE 1 5940 227
+STAMP_PAGE 2 0 0
+STAMP_PAGE 3 5940 326
+STAMP_PAGE 4 5940 279
+PASS actual text watermark and page number on selected rotated/cropped pages only
+PASS watermark preserves original searchable text and rotation
+PASS image watermark visible on actual rotated output
+PASS untargeted page does not receive watermark
+PASS actual PDF preview page navigation
+PASS entire D output page fits preview viewport
+PASS page-number-only output
+PASS clear removes file, mark, image results and preview
+PASS valid exact 100 MB input opens
+PASS PDF plus watermark image aggregate enforced
+PASS cancel output discards incomplete result
+PASS valid exact 100 MB PDF processed and output verified
+PASS cancel PDF inspection discards pending input
+PASS untrusted filename only rendered as text
+PASS reload discards D work
+PASS B split PDF ZIP contents independently verified
+PASS B ZIP invalidated by changing split options
+PASS all source hashes unchanged
+PASS no PDF embedded dialog execution
+PASS no persistence
+PASS no external network requests
+PASS only exact static GET paths; no private marker or body
+PASS no uncaught browser errors
+PASS mobile-width tools no horizontal overflow
+PASS mobile-width output no overflow
+D_BROWSER 50/50 PASS

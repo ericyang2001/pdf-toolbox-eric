@@ -8,7 +8,7 @@
 <title>PDF Tool Box</title>
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="stylesheet" href="./app.css">
-<script type="module" src="./app.mjs"></script>
+<script type="module" src="./bootstrap.mjs"></script>
 </head>
 <body>
 <header class="top">
@@ -17,7 +17,8 @@
  <nav aria-label="網站選單"><button id="privacy-top" class="nav-btn">隱私與安全</button><button id="theme" class="icon-btn" aria-label="切換深色模式" title="切換深色模式">◐</button></nav>
  </div>
 </header>
-<main id="main">
+<section id="security-status" class="security-status" role="status">正在檢查安全環境…</section>
+<main id="main" hidden inert>
  <section id="home-panel" class="home-panel">
   <div class="hero">
     <div><span class="eyebrow">在您的裝置上處理 PDF</span><h1>文件處理，<br class="hero-break">簡單而安心。</h1><p>選取本機 PDF，立即預覽。檔案僅在瀏覽器的工作階段內處理。</p></div>
@@ -30,7 +31,7 @@
     <button class="primary" id="choose-home">選擇 PDF</button>
   </div>
   <p class="notice" id="home-status" aria-live="polite"></p>
-  <div class="section-heading"><h2>PDF 工具</h2><span>開發預覽 · D 階段</span></div>
+  <div class="section-heading"><h2>PDF 工具</h2><span>開發預覽 · E 階段</span></div>
   <div class="tool-grid">
     <button class="tool-card available" id="preview-card"><span class="tool-icon">▤</span><strong>PDF 預覽</strong><small>開啟、縮放、切換頁面</small></button>
     <button class="tool-card available" id="manager-card"><span class="tool-icon">⊞</span><strong>頁面管理</strong><small>合併、分割、刪除、排序、旋轉</small></button>

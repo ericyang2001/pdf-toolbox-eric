@@ -9,3 +9,6 @@ A foundation loads PDF.js 6.2.108 (Apache-2.0) browser legacy build/worker and t
 ## D
 - JSZip 3.10.2 browser bundle is locally distributed under its MIT license option, used exclusively for creating ZIP files (no uploaded ZIP extraction). The bundle is SHA-256 pinned; build includes JSZip LICENSE.markdown and packaged notices of its dependency closure (pako, lie, immediate, readable-stream, setimmediate, inherits, core-util-is, isarray license text in README, process-nextick-args, safe-buffer, string_decoder, util-deprecate).
 - PDF.js and pdf-lib remain pinned as before; Fabric remains unbundled. No new package installs or dependencies. D uses native Canvas and local OS font rendering. The dependency audit snapshot in evidence/D-npm-audit.json (optional packages omitted) reports zero known vulnerabilities at check time, not a proof of complete security.
+
+## E
+No dependency version changes or new runtime libraries. A fresh isolated cloud-side npm ci --ignore-scripts --omit=optional succeeded; npm advisory audit returned zero known vulnerabilities at the time of checking. All previously pinned browser assets and license texts retained. Local browser engines and Python tools are not published. The owner has not chosen a license for project source.

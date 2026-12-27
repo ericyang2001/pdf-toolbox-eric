@@ -30,3 +30,11 @@ test('image PDF A4 and ratio creation',async()=>{const r=await core.createImages
 test('raster PDF preserves rendered physical dimensions and rejects aspect mismatch',async()=>{const r=await core.createImagesPdf([{bytes:png,width:400,height:400}],'raster');assert.deepEqual((await lib.PDFDocument.load(r.bytes)).getPage(0).getSize(),{width:400,height:400});await assert.rejects(core.createImagesPdf([{bytes:png,width:400,height:200}],'raster'));});
 test('watermark callback preserves crop and rotation and fails geometry mismatch',async()=>{const overlay={page:1,bytes:png,view:[20,30,320,430],rotation:90};const r=await core.stamp(file,[overlay]);const d=await lib.PDFDocument.load(r.bytes);assert.equal(d.getPage(0).getRotation().angle,90);await assert.rejects(core.stamp(file,[{...overlay,rotation:0}]));});
 test('D modules contain no upload/persistent data APIs',()=>{for(const name of ['document-tools','document-worker','document-core','document-policy','stamp-draw','zip-client','zip-worker']){const code=readFileSync(new URL('../src/'+name+'.mjs',import.meta.url),'utf8');assert.doesNotMatch(code,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage\.setItem|sessionStorage\.setItem|indexedDB\.open|caches\.open)\s*\(/);assert.doesNotMatch(code,/innerHTML/);}});
+test('raster preflight rejects oversized indirect image dictionaries without decoding',async()=>{
+ const d=await lib.PDFDocument.create();d.addPage();
+ const image=d.context.obj({Type:'XObject',Subtype:'Image',Width:4100,Height:4100});
+ d.context.register(d.context.stream(new Uint8Array([0]),image));
+ const bytes=await d.save();
+ await assert.rejects(core.inspectRaster(new File([bytes],'test.pdf',{type:'application/pdf'})),/1,600 萬像素/);
+ assert.equal(await core.inspectRaster(file),true);
+});

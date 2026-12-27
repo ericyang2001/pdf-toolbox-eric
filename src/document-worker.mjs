@@ -4,7 +4,8 @@ const core=createDocumentCore(lib);
 self.onmessage=async e=>{
  const {action,file,items,mode,overlays}=e.data;const progress=(done,total,label)=>self.postMessage({type:'progress',done,total,label});
  try{
-  if(action==='inspect')self.postMessage({type:'result',data:await core.inspect(file,progress)});
+  if(action==='inspectRaster')self.postMessage({type:'result',data:await core.inspectRaster(file)});
+  else if(action==='inspect')self.postMessage({type:'result',data:await core.inspect(file,progress)});
   else{
    let data;if(action==='optimize')data=await core.optimize(file,progress);
    else if(action==='images')data=await core.createImagesPdf(items,mode,progress);
