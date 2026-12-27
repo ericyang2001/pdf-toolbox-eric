@@ -1,0 +1,46 @@
+import { cp, mkdir, rm, readFile, writeFile, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { resolve, join } from 'node:path';
+const root=resolve(import.meta.dirname,'..');
+const out=join(root,'dist');
+const modules=join(root,'node_modules');
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const lock=JSON.parse(await readFile(join(root,'package-lock.json'),'utf8'));
+const manifest=[];
+await rm(out,{recursive:true,force:true});
+await cp(join(root,'src'),out,{recursive:true});
+const packageInfo=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
+const buildTime=process.env.SOURCE_DATE_EPOCH?new Date(Number(process.env.SOURCE_DATE_EPOCH)*1000):new Date();
+const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(buildTime);
+const index=join(out,'index.html');
+await writeFile(index,(await readFile(index,'utf8')).replace('__APP_VERSION__',packageInfo.version).replace('__BUILD_DATE__',date));
+async function copy(rel,to) {
+ const src=join(modules,rel), dst=join(out,'vendor',to);
+ await mkdir(resolve(dst,'..'),{recursive:true});
+ await cp(src,dst,{recursive:true});
+}
+const expected={'pdfjs-dist':'6.2.108','pdf-lib':'1.17.1','fabric':'7.4.0','jszip':'3.10.2'};
+for (const [name,v] of Object.entries(expected)){
+ const data=JSON.parse(await readFile(join(modules,name,'package.json'),'utf8'));
+ if(data.version!==v||lock.packages['node_modules/'+name]?.version!==v) throw Error('版本不符 '+name);
+}
+const pins=JSON.parse(await readFile(join(root,'docs','browser-pins.json'),'utf8'));
+for(const [path,want] of Object.entries(pins)){
+ if(sha(await readFile(join(modules,path)))!==want) throw Error('套件檔案雜湊不符 '+path);
+}
+await copy('pdfjs-dist/legacy/build/pdf.min.mjs','pdfjs/pdf.min.mjs');
+await copy('pdfjs-dist/legacy/build/pdf.worker.min.mjs','pdfjs/pdf.worker.min.mjs');
+for(const folder of ['cmaps','standard_fonts','wasm','iccs']) await copy('pdfjs-dist/'+folder,'pdfjs/'+folder);
+await copy('pdfjs-dist/LICENSE','licenses/pdfjs/LICENSE');
+// Stage A only distributes PDF.js. Other pinned packages are not loaded or emitted yet.
+async function walk(dir){
+ for(const e of await readdir(dir,{withFileTypes:true})){
+  const p=join(dir,e.name);
+  if(e.isDirectory())await walk(p);
+  else { const b=await readFile(p);manifest.push({path:p.slice(out.length+1),bytes:b.length,sha256:sha(b)}); }
+ }
+}
+await walk(out);
+manifest.sort((a,b)=>a.path.localeCompare(b.path));
+await writeFile(join(out,'asset-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+console.log('Built',manifest.length,'static files,',manifest.reduce((n,x)=>n+x.bytes,0),'bytes; no deployment performed.');

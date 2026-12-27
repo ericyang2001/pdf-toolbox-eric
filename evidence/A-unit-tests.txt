@@ -1,0 +1,35 @@
+
+> pdf-toolbox-eric@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ 100 MB exact decimal boundary (3.143986ms)
+✔ 100 MB + one byte rejected (0.709848ms)
+✔ two files sum exactly 100 MB (0.205398ms)
+✔ sum exceeds cap by one (0.728789ms)
+✔ oversize checked before reading file contents (0.418174ms)
+✔ empty file rejected (0.160607ms)
+✔ non-finite and negative sizes rejected (0.240348ms)
+✔ file count cap (0.322145ms)
+✔ valid local PDF header (0.60546ms)
+✔ false PDF extension rejected (0.780205ms)
+✔ batch is validated atomically (0.807964ms)
+✔ PDF header offset accepted (0.294229ms)
+✔ header validation cancellation (0.420029ms)
+✔ image dimension and pixel budget (0.222004ms)
+✔ invalid viewport dimensions rejected (0.099783ms)
+✔ very thin page still fits (0.423791ms)
+✔ format uses decimal MB (25.159699ms)
+✔ CSP denies external scripts, objects, forms and frames (1.249802ms)
+✔ no inline event handlers or remote script/link resources (0.345987ms)
+✔ application has no document network or persistent storage API calls (0.481589ms)
+✔ engine explicitly disables scripting annotations and HTML viewer (0.345167ms)
+✔ user controlled names use textContent and not innerHTML (0.276426ms)
+✔ no deployment workflow or service worker (0.214988ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.360778

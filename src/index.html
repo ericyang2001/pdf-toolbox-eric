@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; media-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Tool Box</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="top">
+ <div class="header-inner">
+ <button class="brand" id="home" aria-label="回首頁"><img src="./icon.svg" alt=""><span>PDF Tool Box</span></button>
+ <nav aria-label="網站選單"><button id="privacy-top" class="nav-btn">隱私與安全</button><button id="theme" class="icon-btn" aria-label="切換深色模式" title="切換深色模式">◐</button></nav>
+ </div>
+</header>
+<main id="main">
+ <section id="home-panel" class="home-panel">
+  <div class="hero">
+    <div><span class="eyebrow">在您的裝置上處理 PDF</span><h1>文件處理，<br class="hero-break">簡單而安心。</h1><p>選取本機 PDF，立即預覽。檔案僅在瀏覽器的工作階段內處理。</p></div>
+    <div class="hero-art" aria-hidden="true"><div class="sheet back"></div><div class="sheet front"><span>PDF</span><i></i><i></i><i></i><i></i><div class="sheet-check">✓</div></div></div>
+  </div>
+  <div class="section-heading"><h2>開啟文件</h2><span>100 MB / 次</span></div>
+  <div id="dropzone" class="dropzone">
+    <span class="drop-symbol" aria-hidden="true">＋</span>
+    <div><strong>將 PDF 拖曳到這裡</strong><p>或直接從裝置選擇檔案。單檔與合計容量均為 100 MB。</p></div>
+    <button class="primary" id="choose-home">選擇 PDF</button>
+  </div>
+  <p class="notice" id="home-status" aria-live="polite"></p>
+  <div class="section-heading"><h2>PDF 工具</h2><span>開發預覽 · A 階段</span></div>
+  <div class="tool-grid">
+    <button class="tool-card available" id="preview-card"><span class="tool-icon">▤</span><strong>PDF 預覽</strong><small>開啟、縮放、切換頁面</small></button>
+    <div class="tool-card"><span class="tool-icon">⊞</span><strong>頁面管理</strong><small>合併、分割、刪除、排序 · B 階段</small></div>
+    <div class="tool-card"><span class="tool-icon">✎</span><strong>內容編輯</strong><small>文字、標記、手繪 · C 階段</small></div>
+    <div class="tool-card"><span class="tool-icon">⇄</span><strong>格式轉換</strong><small>PDF 與圖片互轉 · D 階段</small></div>
+    <div class="tool-card"><span class="tool-icon">◫</span><strong>PDF 壓縮</strong><small>調整檔案大小 · D 階段</small></div>
+    <div class="tool-card"><span class="tool-icon">▧</span><strong>文件工具</strong><small>浮水印、頁碼 · D 階段</small></div>
+  </div>
+ </section>
+ <section id="work-panel" class="work-panel" hidden>
+   <div class="work-head"><div><h1>PDF 預覽</h1><p>文件留在您的瀏覽器內</p></div><div class="actions"><button class="secondary" id="choose-work">新增 PDF</button><button class="danger" id="clear">清除所有檔案</button></div></div>
+   <div id="work-status" role="status" aria-live="polite" class="notice"></div>
+   <div class="workspace">
+     <aside class="sidebar"><h2>已選取檔案</h2><p id="capacity">0 / 100 MB</p><progress id="capacity-bar" max="100000000" value="0"></progress><ul id="file-list"></ul><h2>頁面縮圖</h2><div id="thumb-list" class="thumb-list"></div></aside>
+     <section class="viewer" aria-label="文件預覽">
+       <div class="toolbar">
+         <button id="prev" class="icon-btn" title="上一頁" aria-label="上一頁">‹</button><input id="page-no" type="number" min="1" value="1" aria-label="頁碼"><span id="page-count">/ —</span><button id="next" class="icon-btn" title="下一頁" aria-label="下一頁">›</button>
+         <span class="tool-separator"></span>
+         <button id="zoom-out" class="icon-btn" aria-label="縮小">−</button><button id="fit" class="secondary">適應視窗</button><button id="zoom-in" class="icon-btn" aria-label="放大">＋</button><span id="zoom-label">100%</span><button id="rotate" class="icon-btn" aria-label="旋轉預覽">↻</button>
+       </div>
+       <div id="viewer-area" class="viewer-area"><canvas id="canvas" aria-label="PDF 頁面預覽" width="0" height="0"></canvas><p id="preview-placeholder">請選擇 PDF。</p></div>
+       <div class="viewer-foot"><p id="progress-text" role="status">尚無文件</p><button id="cancel" class="secondary" hidden>取消處理</button></div>
+     </section>
+   </div>
+ </section>
+ <input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden>
+</main>
+<footer><div class="footer-inner"><div><strong>PDF Tool Box</strong><p>網站製作者：Eric Yang</p><p id="version">開發預覽 __APP_VERSION__ · 最後建置 __BUILD_DATE__</p></div><nav><button class="nav-btn" id="versions">版本紀錄</button><button class="nav-btn" id="privacy">隱私政策</button><button class="nav-btn" id="licenses">開源授權</button></nav></div></footer>
+<dialog id="info-dialog"><div class="dialog-title"><h2 id="dialog-heading"></h2><button class="icon-btn" id="dialog-close" aria-label="關閉">×</button></div><div id="dialog-body"></div></dialog>
+</body>
+</html>

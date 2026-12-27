@@ -1,0 +1,21 @@
+{
+  "name": "pdf-toolbox-eric",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PDF Tool Box - local-only browser PDF tools",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "python3 tests/browser_test.py"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.2.108",
+    "pdf-lib": "1.17.1",
+    "fabric": "7.4.0",
+    "jszip": "3.10.2"
+  }
+}
