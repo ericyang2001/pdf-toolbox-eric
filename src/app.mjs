@@ -1,5 +1,6 @@
 import {manager} from './manager.mjs';
 import {editor} from './editor.mjs';
+import {documentTools} from './document-tools.mjs';
 import {MAX_BYTES,formatSize,validateFiles} from './file-policy.mjs';
 import {startPdf,validateDocument,preparePage} from './pdf-engine.mjs';
 const $=id=>document.getElementById(id);
@@ -149,19 +150,25 @@ for(const ev of ['dragover','drop'])window.addEventListener(ev,e=>{e.preventDefa
 $('clear').addEventListener('click',()=>void clearAll());
 $('cancel').addEventListener('click',()=>{++docEpoch;void closeDocument().then(()=>{progress('已取消處理，可重新選擇文件。');updateFiles();});});
 let navEpoch=0;
-$('home').addEventListener('click',()=>{++navEpoch;void manager.hide();void editor.hide();void clearAll(true);});
+$('home').addEventListener('click',()=>{++navEpoch;void manager.hide();void editor.hide();void documentTools.hide();void clearAll(true);});
 async function openManager(useCurrent=false){
  const token=++navEpoch,originals=useCurrent?files.map(e=>e.file):[];
- await Promise.all([clearAll(true),editor.hide()]);if(token!==navEpoch)return;ui.home.hidden=true;ui.work.hidden=true;manager.open(originals);
+ await Promise.all([clearAll(true),editor.hide(),documentTools.hide()]);if(token!==navEpoch)return;ui.home.hidden=true;ui.work.hidden=true;manager.open(originals);
 }
 $('manager-card').addEventListener('click',()=>void openManager());
 $('to-manager').addEventListener('click',()=>void openManager(true));
 async function openEditor(f=null){
- const token=++navEpoch;await Promise.all([clearAll(true),manager.hide(),editor.hide()]);if(token!==navEpoch)return;ui.home.hidden=true;ui.work.hidden=true;editor.open(f);
+ const token=++navEpoch;await Promise.all([clearAll(true),manager.hide(),editor.hide(),documentTools.hide()]);if(token!==navEpoch)return;ui.home.hidden=true;ui.work.hidden=true;editor.open(f);
 }
 $('editor-card').addEventListener('click',()=>void openEditor());
 $('to-editor').addEventListener('click',()=>void openEditor(current?.file||null));
 manager.setEditHandler(f=>void openEditor(f));
+async function openDocumentTools(mode){
+ const token=++navEpoch;await Promise.all([clearAll(true),manager.hide(),editor.hide(),documentTools.hide()]);if(token!==navEpoch)return;ui.home.hidden=true;ui.work.hidden=true;documentTools.open(mode);
+}
+$('convert-card').addEventListener('click',()=>void openDocumentTools('pdf-images'));
+$('compress-card').addEventListener('click',()=>void openDocumentTools('compress'));
+$('document-card').addEventListener('click',()=>void openDocumentTools('stamp'));
 $('prev').addEventListener('click',()=>gotoPage(pageNo-1));$('next').addEventListener('click',()=>gotoPage(pageNo+1));
 $('page-no').addEventListener('change',e=>gotoPage(e.target.value));
 $('page-no').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();gotoPage(e.target.value);e.target.blur();}});
@@ -172,18 +179,18 @@ $('rotate').addEventListener('click',()=>{rotation=(rotation+90)%360;void render
 $('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').setAttribute('aria-label',dark?'切換淺色模式':'切換深色模式');});
 const info={
  privacy:['隱私與安全',['此版本只使用本機選取的檔案，沒有上傳 API、追蹤或帳號。','PDF 內容、檔名、預覽及工作資料不寫入 LocalStorage、IndexedDB 或 Service Worker Cache。清除檔案、回首頁或離開網頁後，工作資源將被釋放。','GitHub Pages 仍可能處理網站連線資訊，例如 IP。瀏覽器或作業系統底層暫存並不受網站完全控制，無法保證鑑識等級抹除。','這是開發預覽；不建議使用敏感或病患個資文件。正式隱私驗收尚未完成。']],
- versions:['版本紀錄',['0.3.0：C 階段開發候選。新增文字、圖片、螢光筆、手繪與圖形、復原重做及編輯輸出。','0.2.0：B 階段頁面管理。']],
- licenses:['開源授權',['本階段實際載入 PDF.js 6.2.108（Apache-2.0）及 pdf-lib 1.17.1（MIT）與其依賴授權。','C 編輯使用瀏覽器原生 Canvas API；Fabric.js 及 JSZip 尚未載入。']]
+ versions:['版本紀錄',['0.4.0：D 階段開發候選。新增 PDF／圖片互轉、壓縮、浮水印、頁碼、ZIP 打包。','0.3.0：C 階段開發候選。新增文字、圖片、螢光筆、手繪與圖形、復原重做及編輯輸出。','0.2.0：B 階段頁面管理。']],
+ licenses:['開源授權',['本階段實際載入 PDF.js 6.2.108（Apache-2.0）及 pdf-lib 1.17.1（MIT）與其依賴授權。','C、D 使用瀏覽器原生 Canvas API；D 新增 JSZip 3.10.2（MIT 選項），僅供本機 ZIP 建立。Fabric.js 尚未載入。']]
 };
 function openInfo(which){
  const [title,paras]=info[which];$('dialog-heading').textContent=title;$('dialog-body').replaceChildren();
  for(const t of paras){const p=document.createElement('p');p.textContent=t;$('dialog-body').append(p);}
- if(which==='licenses'){const a=document.createElement('a');a.href='./vendor/licenses/pdfjs/LICENSE';a.textContent='查看 PDF.js 授權全文';a.target='_blank';a.rel='noopener noreferrer';$('dialog-body').append(a);const b=document.createElement('a');b.href='./vendor/licenses/pdf-lib/LICENSE.md';b.textContent='查看 pdf-lib 授權全文';b.target='_blank';b.rel='noopener noreferrer';const p=document.createElement('p');p.append(b);$('dialog-body').append(p);}
+ if(which==='licenses'){const a=document.createElement('a');a.href='./vendor/licenses/pdfjs/LICENSE';a.textContent='查看 PDF.js 授權全文';a.target='_blank';a.rel='noopener noreferrer';$('dialog-body').append(a);const b=document.createElement('a');b.href='./vendor/licenses/pdf-lib/LICENSE.md';b.textContent='查看 pdf-lib 授權全文';b.target='_blank';b.rel='noopener noreferrer';const p=document.createElement('p');p.append(b);$('dialog-body').append(p);const z=document.createElement('a');z.href='./vendor/licenses/jszip/LICENSE.markdown';z.target='_blank';z.rel='noopener noreferrer';z.textContent='查看 JSZip 授權全文';const q=document.createElement('p');q.append(z);$('dialog-body').append(q);}
  $('info-dialog').showModal();
 }
 for(const [id,type] of [['privacy','privacy'],['privacy-top','privacy'],['licenses','licenses'],['versions','versions']])$(id).addEventListener('click',()=>openInfo(type));
 $('dialog-close').addEventListener('click',()=>$('info-dialog').close());
-window.addEventListener('pagehide',()=>{++navEpoch;void manager.hide();void editor.hide();++docEpoch;++selectEpoch;selecting=false;files=[];ui.input.value='';void closeDocument();updateFiles();progress('尚無文件');status('');});
-window.addEventListener('pageshow',e=>{if(e.persisted){void manager.hide();void editor.hide();void clearAll(true);}});
+window.addEventListener('pagehide',()=>{++navEpoch;void manager.hide();void editor.hide();void documentTools.hide();++docEpoch;++selectEpoch;selecting=false;files=[];ui.input.value='';void closeDocument();updateFiles();progress('尚無文件');status('');});
+window.addEventListener('pageshow',e=>{if(e.persisted){void manager.hide();void editor.hide();void documentTools.hide();void clearAll(true);}});
 // Initial state includes no document and no persisted settings.
 updateFiles();
