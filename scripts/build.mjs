@@ -35,7 +35,10 @@ await copy('pdfjs-dist/LICENSE','licenses/pdfjs/LICENSE');
 await copy('pdf-lib/dist/pdf-lib.esm.min.js','pdf-lib/pdf-lib.mjs');
 await copy('pdf-lib/LICENSE.md','licenses/pdf-lib/LICENSE.md');
 for(const [name,filename] of [['@pdf-lib/standard-fonts','LICENSE.md'],['@pdf-lib/upng','LICENSE'],['pako','LICENSE'],['tslib','LICENSE.txt'],['tslib','CopyrightNotice.txt']])await copy(name+'/'+filename,'licenses/'+name+'/'+filename);
-// Fabric and JSZip remain pinned but unused in B.
+await copy('jszip/dist/jszip.min.js','jszip/jszip.min.js');
+await copy('jszip/LICENSE.markdown','licenses/jszip/LICENSE.markdown');
+for(const [name,file] of [['lie','license.md'],['immediate','LICENSE.txt'],['readable-stream','LICENSE'],['setimmediate','LICENSE.txt'],['inherits','LICENSE'],['core-util-is','LICENSE'],['isarray','README.md'],['process-nextick-args','license.md'],['safe-buffer','LICENSE'],['string_decoder','LICENSE'],['util-deprecate','LICENSE']])await copy(name+'/'+file,'licenses/'+name+'/'+file);
+// Fabric remains pinned but unused; ZIP creation uses JSZip's MIT license option.
 async function walk(dir){
  for(const e of await readdir(dir,{withFileTypes:true})){
   const p=join(dir,e.name);

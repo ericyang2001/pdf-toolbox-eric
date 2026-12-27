@@ -1,13 +1,14 @@
 import {MAX_BYTES,MAX_PAGES,formatSize,validateFiles} from './file-policy.mjs';
 import {appendPages,deletePages,rotatePages,duplicatePages,insertBlank,insertSources,movePage,makeGroups,rotation} from './page-plan.mjs';
 import {startPdf,validateDocument,preparePage} from './pdf-engine.mjs';
+import {startZip} from './zip-client.mjs';
 const $=id=>document.getElementById(id);
 const panel=$('manager-panel'),input=$('mgr-input'),grid=$('mgr-page-grid');
 const PAGE_WINDOW=8;
 let sources=[],plan=[],selected=new Set(),outputs=[],seq=0,windowStart=0,epoch=0,job=null,busy=false,dragId=null;
 let thumbEpoch=0,thumbChain=Promise.resolve(),thumbLoad=null,thumbRender=null;
 let previewEpoch=0,previewChain=Promise.resolve(),previewLoad=null,previewRender=null,previewIndex=-1,previewPage=1;
-const urls=new Map();let onEditOutput=null;
+const urls=new Map();let onEditOutput=null,zipTask=null,zipBlob=null;
 const nextId=()=>++seq;
 const message=(text='',error=false)=>{$('mgr-status').textContent=text;$('mgr-status').classList.toggle('error',error);};
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
@@ -20,11 +21,12 @@ function stopThumbnails(){thumbEpoch++;cancelTask(thumbRender);destroy(thumbLoad
 function stopPreview(){previewEpoch++;cancelTask(previewRender);destroy(previewLoad);$('mgr-preview-canvas').width=0;$('mgr-preview-canvas').height=0;return previewChain;}
 function releaseUrls(){for(const [url,timer] of urls){clearTimeout(timer);URL.revokeObjectURL(url);}urls.clear();}
 function invalidateOutputs(){
- void stopPreview();outputs=[];previewIndex=-1;previewPage=1;releaseUrls();$('mgr-results').replaceChildren();$('mgr-preview-panel').hidden=true;$('mgr-out-count').textContent='尚未輸出';
+ void stopPreview();zipTask?.cancel();zipTask=null;zipBlob=null;outputs=[];$('mgr-zip-actions').hidden=true;$('mgr-zip-download').hidden=true;previewIndex=-1;previewPage=1;releaseUrls();$('mgr-results').replaceChildren();$('mgr-preview-panel').hidden=true;$('mgr-out-count').textContent='尚未輸出';
 }
 function setBusy(value){busy=value;$('mgr-progress-row').hidden=!value;if(!value)$('mgr-progress').value=0;updateControls();}
 function updateControls(){
  const has=plan.length>0,sel=selected.size>0;
+ $('mgr-zip-actions').hidden=outputs.length<2;$('mgr-zip').disabled=busy||outputs.length<2;$('mgr-zip-download').hidden=!zipBlob;$('mgr-zip-download').disabled=busy;
  for(const id of ['mgr-add','mgr-blank','mgr-select-all','mgr-deselect','mgr-cw','mgr-ccw','mgr-duplicate','mgr-delete','mgr-generate','mgr-insert-after','mgr-landscape','mgr-split'])$(id).disabled=busy;
  input.disabled=busy;
  $('mgr-select-all').disabled=busy||!has;$('mgr-deselect').disabled=busy||!sel;
@@ -221,7 +223,7 @@ $('mgr-drop').addEventListener('dragover',e=>{if(!busy){e.preventDefault();$('mg
 $('mgr-drop').addEventListener('dragleave',()=>$('mgr-drop').classList.remove('dragover'));
 $('mgr-drop').addEventListener('drop',e=>{e.preventDefault();$('mgr-drop').classList.remove('dragover');if(!busy)void addFiles(Array.from(e.dataTransfer.files));});
 $('mgr-clear').addEventListener('click',()=>void clear());
-$('mgr-cancel').addEventListener('click',()=>{++epoch;cancelJob();setBusy(false);message('已取消處理，未完成的結果已捨棄。');paintSources();renderGrid();});
+$('mgr-cancel').addEventListener('click',()=>{++epoch;cancelJob();zipTask?.cancel();zipTask=null;setBusy(false);message('已取消處理，未完成的結果已捨棄。');paintSources();renderGrid();});
 $('mgr-select-all').addEventListener('click',()=>{if(panel.querySelector('input[name=mgr-mode]:checked').value==='extract')invalidateOutputs();selected=new Set(plan.map(p=>p.id));updateControls();});
 $('mgr-deselect').addEventListener('click',()=>{if(panel.querySelector('input[name=mgr-mode]:checked').value==='extract')invalidateOutputs();selected.clear();updateControls();});
 $('mgr-delete').addEventListener('click',()=>tryChange(()=>deletePages(plan,selected),'已刪除選取頁面，原始檔案不受影響。'));
@@ -236,4 +238,16 @@ $('mgr-split').addEventListener('input',()=>invalidateOutputs());
 $('mgr-generate').addEventListener('click',()=>void generate());
 $('mgr-preview-prev').addEventListener('click',()=>void showPreview(previewIndex,previewPage-1));
 $('mgr-preview-next').addEventListener('click',()=>void showPreview(previewIndex,previewPage+1));
+async function makeZip(){
+ if(busy||outputs.length<2)return;const token=++epoch;setBusy(true);zipBlob=null;$('mgr-zip-download').hidden=true;
+ try{
+  zipTask=startZip(outputs.map(o=>({name:o.name,blob:new Blob([o.bytes],{type:'application/pdf'})})),p=>{$('mgr-progress').value=p;message('ZIP 打包 '+p+'%');});
+  const result=await zipTask.promise;if(token!==epoch)return;zipBlob=result;message('ZIP 已建立 · '+formatSize(result.size));
+ }catch(e){if(token===epoch)message(e.message,true);}
+ finally{if(token===epoch){zipTask=null;setBusy(false);}}
+}
+$('mgr-zip').addEventListener('click',()=>void makeZip());
+$('mgr-zip-download').addEventListener('click',()=>{
+ if(!zipBlob)return;const u=URL.createObjectURL(zipBlob),a=make('a');a.href=u;a.download='PDF-Tool-Box-split.zip';document.body.append(a);a.click();a.remove();urls.set(u,setTimeout(()=>{URL.revokeObjectURL(u);urls.delete(u);},30000));
+});
 export const manager={open,clear,setEditHandler(fn){onEditOutput=fn;},hide:()=>{panel.hidden=true;return clear();}};

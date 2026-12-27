@@ -30,14 +30,14 @@
     <button class="primary" id="choose-home">選擇 PDF</button>
   </div>
   <p class="notice" id="home-status" aria-live="polite"></p>
-  <div class="section-heading"><h2>PDF 工具</h2><span>開發預覽 · C 階段</span></div>
+  <div class="section-heading"><h2>PDF 工具</h2><span>開發預覽 · D 階段</span></div>
   <div class="tool-grid">
     <button class="tool-card available" id="preview-card"><span class="tool-icon">▤</span><strong>PDF 預覽</strong><small>開啟、縮放、切換頁面</small></button>
     <button class="tool-card available" id="manager-card"><span class="tool-icon">⊞</span><strong>頁面管理</strong><small>合併、分割、刪除、排序、旋轉</small></button>
     <button class="tool-card available" id="editor-card"><span class="tool-icon">✎</span><strong>內容編輯</strong><small>文字、圖片、螢光筆、手繪、圖形</small></button>
-    <div class="tool-card"><span class="tool-icon">⇄</span><strong>格式轉換</strong><small>PDF 與圖片互轉 · D 階段</small></div>
-    <div class="tool-card"><span class="tool-icon">◫</span><strong>PDF 壓縮</strong><small>調整檔案大小 · D 階段</small></div>
-    <div class="tool-card"><span class="tool-icon">▧</span><strong>文件工具</strong><small>浮水印、頁碼 · D 階段</small></div>
+    <button class="tool-card available" id="convert-card"><span class="tool-icon">⇄</span><strong>格式轉換</strong><small>PDF 與 PNG／JPEG 互轉</small></button>
+    <button class="tool-card available" id="compress-card"><span class="tool-icon">◫</span><strong>PDF 壓縮</strong><small>結構整理與影像壓縮</small></button>
+    <button class="tool-card available" id="document-card"><span class="tool-icon">▧</span><strong>文件工具</strong><small>文字／圖片浮水印、頁碼</small></button>
   </div>
  </section>
  <section id="work-panel" class="work-panel" hidden>
@@ -92,7 +92,7 @@
    </div><div id="mgr-split-field" hidden><label for="mgr-split">目前工作頁碼範圍（每組一份 PDF）</label><input type="text" id="mgr-split" placeholder="1-3,4-6" autocomplete="off" maxlength="1000"></div>
    <button id="mgr-generate" class="primary">產生 PDF</button></div>
    <p class="muted output-note">輸出保留頁面內容、尺寸及旋轉；不保留原始互動表單、簽章、連結、註解或書籤。刪除頁面不等於永久遮蔽敏感內容。輸出結果合計暫限 100 MB。</p>
-   <div id="mgr-results" class="result-list"></div>
+   <div id="mgr-results" class="result-list"></div><div class="zip-actions" id="mgr-zip-actions" hidden><button id="mgr-zip" class="secondary">打包全部為 ZIP</button><button id="mgr-zip-download" class="primary" hidden>下載 ZIP</button></div>
    <div id="mgr-preview-panel" hidden class="output-preview"><div class="toolbar"><strong id="mgr-preview-title">輸出預覽</strong><button id="mgr-preview-prev" class="icon-btn" aria-label="輸出上一頁">‹</button><span id="mgr-preview-page">—</span><button id="mgr-preview-next" class="icon-btn" aria-label="輸出下一頁">›</button></div><div id="mgr-preview-area" class="viewer-area"><canvas id="mgr-preview-canvas" width="0" height="0" aria-label="輸出 PDF 預覽"></canvas></div><p id="mgr-preview-status" class="notice" role="status"></p></div>
   </section>
   <input type="file" id="mgr-input" accept=".pdf,application/pdf" multiple hidden>
@@ -156,6 +156,69 @@
    </div>
   </section>
   <input type="file" id="ed-file" accept=".pdf,application/pdf" hidden><input type="file" id="ed-image-file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
+ </section>
+ <section id="doc-tools-panel" hidden>
+  <div class="work-head"><div><h1 id="dt-title">PDF 轉圖片</h1><p>只在本機處理；請確認輸出後再使用。</p></div><div class="actions"><button id="dt-add" class="primary">選擇 PDF</button><button id="dt-clear" class="danger">清除全部</button></div></div>
+  <div class="dt-tabs" aria-label="文件工具">
+   <button class="secondary" data-dt-mode="pdf-images" aria-pressed="true">PDF 轉圖片</button>
+   <button class="secondary" data-dt-mode="images-pdf" aria-pressed="false">圖片轉 PDF</button>
+   <button class="secondary" data-dt-mode="compress" aria-pressed="false">PDF 壓縮</button>
+   <button class="secondary" data-dt-mode="stamp" aria-pressed="false">浮水印／頁碼</button>
+  </div>
+  <div class="dt-grid">
+   <aside class="dt-card"><div class="section-heading"><h2>來源檔案</h2><span id="dt-capacity">0 MB / 100 MB</span></div>
+    <progress id="dt-budget" max="100000000" value="0"></progress><ul class="dt-source-list" id="dt-source-list"></ul>
+    <p class="muted">PDF 單檔及總容量上限 100 MB；圖片單張最多 10 MB。更換工具會清除工作資料。</p>
+   </aside>
+   <section class="dt-card">
+    <h2>輸出設定</h2>
+    <div data-dt-options="pdf-images" class="dt-settings">
+      <div class="dt-fields"><label>輸出圖片格式<select id="dt-image-format" data-dt-setting><option value="png">PNG（無損圖片格式）</option><option value="jpeg">JPEG（較小容量）</option></select></label>
+       <label>畫質<select id="dt-image-quality" data-dt-setting><option value="high">高 · 最長邊 2400 px</option><option value="medium" selected>中 · 最長邊 1800 px</option><option value="low">低 · 最長邊 1200 px</option></select></label></div>
+      <label>頁碼範圍（空白＝全部，單次最多 50 頁）<input id="dt-image-range" type="text" maxlength="500" placeholder="例如 1-3,5" data-dt-setting></label>
+      <p class="muted">每頁獨立轉成圖片，可逐張下載或打包 ZIP。圖片解析度也受安全像素上限限制；請核對圖片是否完整。</p>
+    </div>
+    <div data-dt-options="images-pdf" class="dt-settings" hidden>
+      <label>PDF 頁面尺寸<select id="dt-paper" data-dt-setting><option value="a4">A4（自動直向／橫向，保留邊距）</option><option value="ratio">圖片原始比例（滿版）</option></select></label>
+      <p class="muted">依左側圖片清單順序，每張圖片產生一頁 PDF。可用箭頭調整順序，圖片長寬比例維持不變。圖片將在本機重新編碼，極大圖片會縮小至安全像素範圍。</p>
+    </div>
+    <div data-dt-options="compress" class="dt-settings" hidden>
+      <label>壓縮方式<select id="dt-compress-mode" data-dt-setting><option value="optimize">結構整理（保留原有文字內容）</option><option value="raster">影像壓縮（較小容量優先）</option></select></label>
+      <label>影像畫質<select id="dt-quality-compress" data-dt-setting><option value="high">高 · 2400 px／JPEG 92%</option><option value="medium" selected>中 · 1800 px／JPEG 80%</option><option value="low">低 · 1200 px／JPEG 60%</option></select></label>
+      <div id="dt-raster-warning" class="dt-warning" hidden><strong>影像壓縮會將整頁轉為圖片</strong><p>將喪失原有文字搜尋、選取及無障礙文字資訊，細節可能降低。每次最多 100 頁。</p><label class="check-label"><input type="checkbox" id="dt-raster-ack" data-dt-setting> 我了解並同意此影像壓縮方式</label></div>
+      <p class="muted">結構整理不保證每份文件都能縮小；若結果變大將明確提示。兩種方式均另建新 PDF，不覆蓋原始檔；原互動表單、連結、註解及簽章不保留。</p>
+    </div>
+    <div data-dt-options="stamp" class="dt-settings" hidden>
+      <label>套用頁碼範圍（空白＝全部，單次最多 100 頁）<input id="dt-stamp-range" type="text" maxlength="500" placeholder="例如 1-3,5" data-dt-setting></label>
+      <label class="check-label"><input type="checkbox" id="dt-mark" checked data-dt-setting> 新增浮水印</label>
+      <div id="dt-watermark-options" class="dt-settings dt-sub">
+       <div class="dt-fields"><label>種類<select id="dt-mark-type" data-dt-setting><option value="text">文字</option><option value="image">圖片</option></select></label><label>位置<select id="dt-mark-position" data-dt-setting><option value="diagonal">中央斜向</option><option value="center">中央水平</option></select></label></div>
+       <label id="dt-mark-text-wrap">浮水印文字（最多 100 字）<input id="dt-mark-text" type="text" maxlength="100" placeholder="例如：僅供個人使用" data-dt-setting></label>
+       <div id="dt-mark-image-wrap" hidden><div class="actions"><button id="dt-mark-image-button" class="secondary" data-dt-setting>選擇浮水印圖片</button><button id="dt-mark-image-remove" class="danger" data-dt-setting>移除</button></div><p id="dt-mark-name" class="muted"></p></div>
+       <div class="dt-fields"><label>文字顏色<input type="color" id="dt-mark-color" value="#147d61" data-dt-setting></label><label>不透明度（5%～80%）<input type="number" id="dt-opacity" min="5" max="80" step="5" value="25" data-dt-setting></label></div>
+      </div>
+      <label class="check-label"><input type="checkbox" id="dt-number" checked data-dt-setting> 新增頁碼</label>
+      <div id="dt-number-options" class="dt-settings dt-sub">
+       <div class="dt-fields"><label>起始頁碼<input id="dt-number-start" type="number" min="1" max="999999" value="1" data-dt-setting></label><label>位置<select id="dt-number-position" data-dt-setting><option value="center">底部中央</option><option value="left">底部左側</option><option value="right">底部右側</option></select></label></div>
+       <label>格式<select id="dt-number-style" data-dt-setting><option value="plain">1</option><option value="zh">第 1 頁</option><option value="total">1 / 最後編號</option></select></label>
+      </div>
+      <p class="muted">浮水印與頁碼可同時使用，按所選頁面的實際頁碼順序編號。新標註為透明圖層，原文字保留；不是永久遮蔽工具。</p>
+    </div>
+    <div class="dt-run"><button id="dt-generate" class="primary" disabled>產生檔案</button><button id="dt-cancel" class="secondary" hidden>取消處理</button></div>
+    <p id="dt-status" role="status" aria-live="polite" class="notice">請選擇本機檔案。</p>
+   </section>
+  </div>
+  <section class="output-panel">
+   <div class="section-heading"><h2>輸出結果</h2><span id="dt-summary">尚未輸出</span></div>
+   <div id="dt-output" hidden>
+    <div id="dt-results" class="result-list"></div>
+    <div class="zip-actions" id="dt-zip-actions" hidden><button id="dt-zip" class="secondary" disabled>打包全部為 ZIP</button><button id="dt-zip-download" class="primary" hidden>下載 ZIP</button></div>
+    <div class="output-preview" id="dt-preview-panel" hidden><div class="toolbar"><strong id="dt-preview-name">輸出預覽</strong><div id="dt-preview-nav"><button id="dt-preview-prev" class="icon-btn" aria-label="文件工具輸出上一頁">‹</button><span id="dt-preview-page">—</span><button id="dt-preview-next" class="icon-btn" aria-label="文件工具輸出下一頁">›</button></div></div>
+     <div class="viewer-area dt-preview-area" id="dt-preview-area"><canvas id="dt-preview-canvas" width="0" height="0" aria-label="實際輸出 PDF"></canvas><img id="dt-preview-image" alt="實際輸出圖片" hidden></div><p id="dt-preview-status" class="notice" role="status"></p>
+    </div>
+   </div>
+  </section>
+  <input type="file" id="dt-pdf" accept=".pdf,application/pdf" hidden><input type="file" id="dt-images" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple hidden><input type="file" id="dt-mark-image" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
  </section>
  <input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden>
 </main>

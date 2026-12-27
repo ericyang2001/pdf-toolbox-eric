@@ -5,3 +5,7 @@ A foundation loads PDF.js 6.2.108 (Apache-2.0) browser legacy build/worker and t
 - B integrates the locally bundled pdf-lib 1.17.1 (MIT) ESM and its packaged third-party notices for standard-fonts, upng, pako, and tslib. The build copies their license files and pins the ESM SHA-256.
 - Fabric 7.4.0 (MIT) and JSZip 3.10.2 (MIT option) remain pinned but are not bundled or loaded in C. C uses the browser native Canvas API, existing PDF.js and pdf-lib; no additional library or externally loaded font. The local OS/browser font fallback determines rendered glyph appearance; no system font files are redistributed. Their license/notice files must be distributed when integrated.
 - Project source license is not selected by the owner; do not infer a license from public visibility.
+
+## D
+- JSZip 3.10.2 browser bundle is locally distributed under its MIT license option, used exclusively for creating ZIP files (no uploaded ZIP extraction). The bundle is SHA-256 pinned; build includes JSZip LICENSE.markdown and packaged notices of its dependency closure (pako, lie, immediate, readable-stream, setimmediate, inherits, core-util-is, isarray license text in README, process-nextick-args, safe-buffer, string_decoder, util-deprecate).
+- PDF.js and pdf-lib remain pinned as before; Fabric remains unbundled. No new package installs or dependencies. D uses native Canvas and local OS font rendering. The dependency audit snapshot in evidence/D-npm-audit.json (optional packages omitted) reports zero known vulnerabilities at check time, not a proof of complete security.

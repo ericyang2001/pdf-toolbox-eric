@@ -32,3 +32,11 @@ export function preparePage(page,canvas,{zoom=1,rotation=0,fitWidth=700,thumbnai
  if(!context)throw Error('瀏覽器無法建立預覽畫布。');
  return page.render({canvas,canvasContext:context,viewport,annotationMode:pdfjs.AnnotationMode.DISABLE,background:'#ffffff'});
 }
+
+// For conversion tasks, render actual displayed page at bounded raster resolution.
+export function prepareRasterPage(page,canvas,size){
+ const v=page.getViewport({scale:size.scale});
+ canvas.width=size.width;canvas.height=size.height;const ctx=canvas.getContext('2d',{alpha:false});
+ if(!ctx)throw Error('瀏覽器無法建立預覽畫布。');
+ return page.render({canvas,canvasContext:ctx,viewport:v,annotationMode:pdfjs.AnnotationMode.DISABLE,background:'#ffffff'});
+}
