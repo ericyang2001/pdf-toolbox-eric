@@ -1,0 +1,70 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pdf-toolbox-eric@0.3.0 test
+> node --test tests/*.test.mjs
+
+✔ normalized rectangle from drag and clamping (4.034622ms)
+✔ valid Traditional Chinese text overlay (20.949279ms)
+✔ invalid object geometry, opacity, color, empty text, long text rejected (0.680504ms)
+✔ freehand bounded point path and image identifier (0.360348ms)
+✔ duplicate IDs, per-page and total edit bounds (2.239242ms)
+✔ PDF and image aggregate capacity exact boundary (0.403903ms)
+✔ image count and total decoded pixel budget (0.399528ms)
+✔ PNG signature dimensions and malicious formats rejected (0.698752ms)
+✔ JPEG SOF header dimensions prior to decode (0.247247ms)
+✔ overlay bitmap budget (1.062977ms)
+✔ effective CropBox intersection and fallback (0.1751ms)
+✔ rotation placement 0,90,180,270 with non-zero origin (0.269091ms)
+✔ worker output preserves all page geometry and original source bytes (53.606815ms)
+✔ mismatch in observed viewport and output geometry fails closed (15.904455ms)
+✔ invalid empty or repeated or out of bounds overlay rejected (3.878673ms)
+✔ edit modules have no external upload or persistence API (1.462525ms)
+✔ inspect preserves all five page dimensions and rotations (1.807158ms)
+✔ merge in input order (10.652643ms)
+✔ move across documents in both directions (0.447665ms)
+✔ delete selected and keep original plan unchanged (0.24613ms)
+✔ rotate source relative to original rotation with wraparound (5.203861ms)
+✔ duplicate independent rotations (5.154264ms)
+✔ insert other PDF at selected position (0.249034ms)
+✔ insert A4 landscape and portrait (2.701222ms)
+✔ extract selected in work plan order (5.644514ms)
+✔ split multiple ranges with explicit order (6.711438ms)
+✔ split rejects overlap, invalid ranges and too many groups (0.590679ms)
+✔ reject empty and invalid mode (0.141395ms)
+✔ reject corrupted plans (0.159421ms)
+✔ reject invalid source, overlapping groups, and missing page (2.120765ms)
+✔ reject invalid PDF header and damaged file (0.922813ms)
+✔ input size rejected before full bytes read (0.151076ms)
+✔ input file immutable; page additional action removed (3.389989ms)
+✔ B modules do not call network or persistent document storage APIs (1.755786ms)
+✔ 100 MB exact decimal boundary (2.033933ms)
+✔ 100 MB + one byte rejected (0.730097ms)
+✔ two files sum exactly 100 MB (0.286328ms)
+✔ sum exceeds cap by one (0.634302ms)
+✔ oversize checked before reading file contents (0.581999ms)
+✔ empty file rejected (0.886717ms)
+✔ non-finite and negative sizes rejected (0.526175ms)
+✔ file count cap (0.420695ms)
+✔ valid local PDF header (0.63914ms)
+✔ false PDF extension rejected (0.992844ms)
+✔ batch is validated atomically (0.657791ms)
+✔ PDF header offset accepted (0.44522ms)
+✔ header validation cancellation (0.652339ms)
+✔ image dimension and pixel budget (2.205895ms)
+✔ invalid viewport dimensions rejected (0.215749ms)
+✔ very thin page still fits (0.186159ms)
+✔ format uses decimal MB (53.194852ms)
+✔ CSP denies external scripts, objects, forms and frames (2.173205ms)
+✔ no inline event handlers or remote script/link resources (0.622263ms)
+✔ application has no document network or persistent storage API calls (0.521673ms)
+✔ engine explicitly disables scripting annotations and HTML viewer (0.273923ms)
+✔ user controlled names use textContent and not innerHTML (0.185088ms)
+✔ no deployment workflow or service worker (0.203158ms)
+ℹ tests 57
+ℹ suites 0
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 633.182996

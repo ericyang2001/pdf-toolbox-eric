@@ -7,7 +7,7 @@ const PAGE_WINDOW=8;
 let sources=[],plan=[],selected=new Set(),outputs=[],seq=0,windowStart=0,epoch=0,job=null,busy=false,dragId=null;
 let thumbEpoch=0,thumbChain=Promise.resolve(),thumbLoad=null,thumbRender=null;
 let previewEpoch=0,previewChain=Promise.resolve(),previewLoad=null,previewRender=null,previewIndex=-1,previewPage=1;
-const urls=new Map();
+const urls=new Map();let onEditOutput=null;
 const nextId=()=>++seq;
 const message=(text='',error=false)=>{$('mgr-status').textContent=text;$('mgr-status').classList.toggle('error',error);};
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
@@ -175,7 +175,7 @@ function paintResults(){
  outputs.forEach((out,i)=>{
   const row=make('div','result-row'),info=make('div');info.append(make('strong','',out.name),make('small','',out.pages+' 頁 · '+formatSize(out.bytes.byteLength)));
   const preview=button('預覽','secondary',()=>void showPreview(i,1));preview.setAttribute('aria-label','預覽輸出 '+(i+1));
-  const download=button('下載','primary',()=>downloadResult(i));download.setAttribute('aria-label','下載輸出 '+(i+1));row.append(info,preview,download);list.append(row);
+  const download=button('下載','primary',()=>downloadResult(i));download.setAttribute('aria-label','下載輸出 '+(i+1));const edit=button('編輯','secondary',()=>{const o=outputs[i];if(o&&onEditOutput)onEditOutput(new File([o.bytes],o.name,{type:'application/pdf'}));});edit.setAttribute('aria-label','編輯輸出 '+(i+1));row.append(info,preview,edit,download);list.append(row);
  });
 }
 function downloadResult(index){
@@ -236,4 +236,4 @@ $('mgr-split').addEventListener('input',()=>invalidateOutputs());
 $('mgr-generate').addEventListener('click',()=>void generate());
 $('mgr-preview-prev').addEventListener('click',()=>void showPreview(previewIndex,previewPage-1));
 $('mgr-preview-next').addEventListener('click',()=>void showPreview(previewIndex,previewPage+1));
-export const manager={open,clear,hide:()=>{panel.hidden=true;return clear();}};
+export const manager={open,clear,setEditHandler(fn){onEditOutput=fn;},hide:()=>{panel.hidden=true;return clear();}};

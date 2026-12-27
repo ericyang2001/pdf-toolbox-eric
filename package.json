@@ -1,6 +1,6 @@
 {
   "name": "pdf-toolbox-eric",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "PDF Tool Box - local-only browser PDF tools",

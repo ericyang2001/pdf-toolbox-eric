@@ -30,18 +30,18 @@
     <button class="primary" id="choose-home">選擇 PDF</button>
   </div>
   <p class="notice" id="home-status" aria-live="polite"></p>
-  <div class="section-heading"><h2>PDF 工具</h2><span>開發預覽 · B 階段</span></div>
+  <div class="section-heading"><h2>PDF 工具</h2><span>開發預覽 · C 階段</span></div>
   <div class="tool-grid">
     <button class="tool-card available" id="preview-card"><span class="tool-icon">▤</span><strong>PDF 預覽</strong><small>開啟、縮放、切換頁面</small></button>
     <button class="tool-card available" id="manager-card"><span class="tool-icon">⊞</span><strong>頁面管理</strong><small>合併、分割、刪除、排序、旋轉</small></button>
-    <div class="tool-card"><span class="tool-icon">✎</span><strong>內容編輯</strong><small>文字、標記、手繪 · C 階段</small></div>
+    <button class="tool-card available" id="editor-card"><span class="tool-icon">✎</span><strong>內容編輯</strong><small>文字、圖片、螢光筆、手繪、圖形</small></button>
     <div class="tool-card"><span class="tool-icon">⇄</span><strong>格式轉換</strong><small>PDF 與圖片互轉 · D 階段</small></div>
     <div class="tool-card"><span class="tool-icon">◫</span><strong>PDF 壓縮</strong><small>調整檔案大小 · D 階段</small></div>
     <div class="tool-card"><span class="tool-icon">▧</span><strong>文件工具</strong><small>浮水印、頁碼 · D 階段</small></div>
   </div>
  </section>
  <section id="work-panel" class="work-panel" hidden>
-   <div class="work-head"><div><h1>PDF 預覽</h1><p>文件留在您的瀏覽器內</p></div><div class="actions"><button class="secondary" id="to-manager">頁面管理</button><button class="secondary" id="choose-work">新增 PDF</button><button class="danger" id="clear">清除所有檔案</button></div></div>
+   <div class="work-head"><div><h1>PDF 預覽</h1><p>文件留在您的瀏覽器內</p></div><div class="actions"><button class="secondary" id="to-manager">頁面管理</button><button class="secondary" id="to-editor">內容編輯</button><button class="secondary" id="choose-work">新增 PDF</button><button class="danger" id="clear">清除所有檔案</button></div></div>
    <div id="work-status" role="status" aria-live="polite" class="notice"></div>
    <div class="workspace">
      <aside class="sidebar"><h2>已選取檔案</h2><p id="capacity">0 / 100 MB</p><progress id="capacity-bar" max="100000000" value="0"></progress><ul id="file-list"></ul><h2>頁面縮圖</h2><div id="thumb-list" class="thumb-list"></div></aside>
@@ -96,6 +96,66 @@
    <div id="mgr-preview-panel" hidden class="output-preview"><div class="toolbar"><strong id="mgr-preview-title">輸出預覽</strong><button id="mgr-preview-prev" class="icon-btn" aria-label="輸出上一頁">‹</button><span id="mgr-preview-page">—</span><button id="mgr-preview-next" class="icon-btn" aria-label="輸出下一頁">›</button></div><div id="mgr-preview-area" class="viewer-area"><canvas id="mgr-preview-canvas" width="0" height="0" aria-label="輸出 PDF 預覽"></canvas></div><p id="mgr-preview-status" class="notice" role="status"></p></div>
   </section>
   <input type="file" id="mgr-input" accept=".pdf,application/pdf" multiple hidden>
+ </section>
+ <section id="editor-panel" hidden>
+  <div class="work-head"><div><h1>PDF 內容編輯</h1><p>在原頁面上新增文字、圖片和標註，不覆蓋原檔。</p></div>
+   <div class="actions"><button id="ed-add-pdf" class="primary">選擇／更換 PDF</button><button id="ed-clear" class="danger">清除全部</button></div>
+  </div>
+  <div class="editor-file"><div><strong id="ed-name">尚未選取 PDF</strong><small>更換文件會清除目前編輯。</small></div><div><span id="ed-capacity">0 MB / 100 MB</span><progress id="ed-budget" max="100000000" value="0"></progress></div></div>
+  <div class="editor-layout">
+   <section class="editor-main">
+    <div class="editor-toolbar" aria-label="編輯工具">
+     <button class="secondary" data-edit-tool="select" aria-pressed="true">↖ 選取</button>
+     <button class="secondary" data-edit-tool="text" aria-pressed="false">T 文字</button>
+     <button class="secondary" id="ed-image" data-editor-control>▧ 圖片</button>
+     <button class="secondary" data-edit-tool="highlight" aria-pressed="false">▰ 螢光筆</button>
+     <button class="secondary" data-edit-tool="pen" aria-pressed="false">✎ 手繪</button>
+     <button class="secondary" data-edit-tool="rect" aria-pressed="false">□ 矩形</button>
+     <button class="secondary" data-edit-tool="ellipse" aria-pressed="false">○ 橢圓</button>
+    </div>
+    <div class="editor-toolbar editor-setup">
+     <label>顏色 <input type="color" id="ed-color" value="#149568" data-editor-control></label>
+     <label>文字／筆畫大小 <input id="ed-size" type="number" min="5" max="100" value="30" data-editor-control></label>
+     <button id="ed-undo" class="secondary">↶ 復原</button><button id="ed-redo" class="secondary">↷ 重做</button>
+    </div>
+    <div class="editor-add-text"><label for="ed-text">新增文字</label><textarea id="ed-text" placeholder="輸入文字（最多 1,000 字）" maxlength="1000" rows="2" data-editor-control></textarea><button id="ed-add-text" class="primary" data-editor-control>新增文字</button></div>
+    <p class="muted editor-hint" id="ed-tool-hint">選擇工具開始編輯。</p>
+    <div class="toolbar editor-nav"><button id="ed-prev" class="icon-btn" aria-label="編輯上一頁">‹</button><input id="ed-page-no" type="number" value="1" min="1" aria-label="編輯頁碼"><span id="ed-page-count">/ —</span><button id="ed-next" class="icon-btn" aria-label="編輯下一頁">›</button><span id="ed-count" class="muted">0 個物件</span></div>
+    <div class="editor-area" id="ed-viewer-area">
+     <div id="ed-empty" class="empty-work"><strong>請先選擇單一 PDF</strong><p>支援本機 PDF 及 PNG／JPEG 圖片。</p></div>
+     <div id="ed-stage" class="editor-stage" hidden><canvas id="ed-base" width="0" height="0" aria-label="原始 PDF 頁面"></canvas><canvas id="ed-overlay" width="0" height="0" tabindex="0" aria-label="PDF 編輯畫布"></canvas></div>
+    </div>
+    <div class="viewer-foot"><p id="ed-status" role="status" aria-live="polite">尚無文件</p><button id="ed-cancel" class="secondary" hidden>取消處理</button></div>
+   </section>
+   <aside class="editor-side">
+    <h2>本頁物件</h2><div id="ed-objects" class="edit-objects"></div>
+    <div id="ed-properties" hidden>
+     <div class="section-heading"><h2>選取物件</h2><span id="ed-object-type"></span></div>
+     <div id="ed-object-text-field"><label for="ed-object-text">文字內容</label><textarea id="ed-object-text" rows="3" maxlength="1000" data-editor-control></textarea></div>
+     <div class="edit-fields">
+      <label>左側 (%)<input type="number" id="ed-x" min="0" max="100" step="0.1" data-editor-control></label>
+      <label>上方 (%)<input type="number" id="ed-y" min="0" max="100" step="0.1" data-editor-control></label>
+      <label>寬度 (%)<input type="number" id="ed-w" min="0.5" max="100" step="0.1" data-editor-control></label>
+      <label>高度 (%)<input type="number" id="ed-h" min="0.5" max="100" step="0.1" data-editor-control></label>
+      <label>顏色<input type="color" id="ed-object-color" value="#149568" data-editor-control></label>
+      <label>不透明度 (%)<input type="number" id="ed-object-opacity" min="5" max="100" data-editor-control></label>
+      <label id="ed-object-size-field">文字／筆畫大小<input type="number" id="ed-object-size" min="5" max="100" data-editor-control></label>
+     </div>
+     <button id="ed-apply" class="primary wide" data-editor-control>套用調整</button>
+     <p class="muted">文字過長時可放大文字框或縮小字體；螢光筆保持半透明。</p>
+     <div class="actions"><button id="ed-front" class="secondary" data-editor-control>移到最上層</button><button id="ed-back" class="secondary" data-editor-control>移到最下層</button><button id="ed-delete" class="danger" data-editor-control>刪除物件</button></div>
+    </div>
+   </aside>
+  </div>
+  <section class="output-panel">
+   <div class="section-heading"><h2>輸出編輯後 PDF</h2><button id="ed-generate" class="primary">產生 PDF</button></div>
+   <p class="muted output-note">新增內容會轉成透明圖層嵌入原頁，原有文字仍保留；新增文字在輸出後不可單獨選取。此工具不是永久遮蔽或直接改寫原文字的工具。原始互動表單、註解、簽章及書籤不保留。</p>
+   <div id="ed-output" hidden>
+    <div class="editor-result-row"><div><strong>PDF-Tool-Box-edited.pdf</strong><small id="ed-output-meta"></small></div><button id="ed-download" class="primary">下載 PDF</button></div>
+    <div class="output-preview"><div class="toolbar"><strong>實際輸出預覽</strong><button id="ed-output-prev" class="icon-btn" aria-label="編輯輸出上一頁">‹</button><span id="ed-output-page">—</span><button id="ed-output-next" class="icon-btn" aria-label="編輯輸出下一頁">›</button></div><div class="viewer-area" id="ed-output-area"><canvas id="ed-output-canvas" width="0" height="0" aria-label="編輯後 PDF 預覽"></canvas></div><p id="ed-output-status" class="notice" role="status"></p></div>
+   </div>
+  </section>
+  <input type="file" id="ed-file" accept=".pdf,application/pdf" hidden><input type="file" id="ed-image-file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
  </section>
  <input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden>
 </main>
