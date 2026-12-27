@@ -1,0 +1,54 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pdf-toolbox-eric@0.2.0 test
+> node --test tests/*.test.mjs
+
+✔ inspect preserves all five page dimensions and rotations (2.085043ms)
+✔ merge in input order (15.585287ms)
+✔ move across documents in both directions (0.345907ms)
+✔ delete selected and keep original plan unchanged (0.271092ms)
+✔ rotate source relative to original rotation with wraparound (6.727734ms)
+✔ duplicate independent rotations (7.187526ms)
+✔ insert other PDF at selected position (0.595638ms)
+✔ insert A4 landscape and portrait (2.933654ms)
+✔ extract selected in work plan order (8.363063ms)
+✔ split multiple ranges with explicit order (5.117401ms)
+✔ split rejects overlap, invalid ranges and too many groups (0.644046ms)
+✔ reject empty and invalid mode (0.212515ms)
+✔ reject corrupted plans (0.1767ms)
+✔ reject invalid source, overlapping groups, and missing page (2.565942ms)
+✔ reject invalid PDF header and damaged file (1.019505ms)
+✔ input size rejected before full bytes read (0.163311ms)
+✔ input file immutable; page additional action removed (4.035873ms)
+✔ B modules do not call network or persistent document storage APIs (1.170323ms)
+✔ 100 MB exact decimal boundary (28.058552ms)
+✔ 100 MB + one byte rejected (4.093398ms)
+✔ two files sum exactly 100 MB (0.228413ms)
+✔ sum exceeds cap by one (0.214083ms)
+✔ oversize checked before reading file contents (2.344777ms)
+✔ empty file rejected (0.289958ms)
+✔ non-finite and negative sizes rejected (0.36989ms)
+✔ file count cap (6.369018ms)
+✔ valid local PDF header (2.974583ms)
+✔ false PDF extension rejected (3.808995ms)
+✔ batch is validated atomically (1.032045ms)
+✔ PDF header offset accepted (0.424743ms)
+✔ header validation cancellation (0.769761ms)
+✔ image dimension and pixel budget (0.285025ms)
+✔ invalid viewport dimensions rejected (0.088324ms)
+✔ very thin page still fits (0.159152ms)
+✔ format uses decimal MB (56.062058ms)
+✔ CSP denies external scripts, objects, forms and frames (9.480093ms)
+✔ no inline event handlers or remote script/link resources (0.313902ms)
+✔ application has no document network or persistent storage API calls (3.498844ms)
+✔ engine explicitly disables scripting annotations and HTML viewer (0.238618ms)
+✔ user controlled names use textContent and not innerHTML (0.174699ms)
+✔ no deployment workflow or service worker (0.162835ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 399.933761

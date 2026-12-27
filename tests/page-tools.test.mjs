@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as lib from 'pdf-lib';
+import {createPageCore} from '../src/page-core.mjs';
+import {appendPages,checkPlan,deletePages,rotatePages,duplicatePages,insertBlank,insertSources,movePage,parseSplit,makeGroups,MAX_OUTPUTS} from '../src/page-plan.mjs';
+import {readFileSync} from 'node:fs';
+const {PDFDocument,PDFName,degrees}=lib,core=createPageCore(lib);
+const make=async (id,dimensions)=>{
+ const doc=await PDFDocument.create();
+ for(const [w,h,r] of dimensions){const p=doc.addPage([w,h]);p.setRotation(degrees(r));p.drawText('synthetic marker '+id);p.node.set(PDFName.of('AA'),doc.context.obj({S:'JavaScript',JS:'synthetic'}));}
+ const bytes=await doc.save();return {id,file:new File([bytes],id+'.pdf',{type:'application/pdf'}),bytes};
+};
+const a=await make(1,[[600,800,0],[700,500,90],[400,600,0]]);
+const b=await make(2,[[200,300,180],[300,400,0]]);
+const sources=[a,b],info=await core.inspect(sources);let seq=0;const next=()=>++seq;
+const plan=appendPages([],info,next);
+const dims=async bytes=>(await PDFDocument.load(bytes)).getPages().map(p=>[p.getWidth(),p.getHeight(),p.getRotation().angle]);
+test('inspect preserves all five page dimensions and rotations',()=>assert.deepEqual(info.map(s=>s.pages.map(p=>[p.width,p.height,p.rotation])),[[[600,800,0],[700,500,90],[400,600,0]],[[200,300,180],[300,400,0]]]));
+test('merge in input order',async()=>assert.deepEqual(await dims((await core.generate(sources,[plan]))[0].bytes),[[600,800,0],[700,500,90],[400,600,0],[200,300,180],[300,400,0]]));
+test('move across documents in both directions',()=>{let p=movePage(plan,plan[0].id,plan[4].id);assert.deepEqual(p.map(x=>x.id),[2,3,4,5,1]);p=movePage(p,1,2);assert.deepEqual(p.map(x=>x.id),[1,2,3,4,5]);});
+test('delete selected and keep original plan unchanged',()=>{assert.deepEqual(deletePages(plan,new Set([2,4])).map(p=>p.id),[1,3,5]);assert.equal(plan.length,5);});
+test('rotate source relative to original rotation with wraparound',async()=>{let p=rotatePages(plan,new Set([2,4]),-90);assert.deepEqual(await dims((await core.generate(sources,[p]))[0].bytes),[[600,800,0],[700,500,0],[400,600,0],[200,300,90],[300,400,0]]);});
+test('duplicate independent rotations',async()=>{let p=duplicatePages(plan,new Set([2]),next);p=rotatePages(p,new Set([p[2].id]),90);assert.deepEqual(await dims((await core.generate(sources,[p]))[0].bytes),[[600,800,0],[700,500,90],[700,500,180],[400,600,0],[200,300,180],[300,400,0]]);});
+test('insert other PDF at selected position',()=>assert.deepEqual(insertSources(plan,[info[1]],plan[0].id,next).map(p=>[p.sourceId,p.index]),[[1,0],[2,0],[2,1],[1,1],[1,2],[2,0],[2,1]]));
+test('insert A4 landscape and portrait',async()=>{let p=insertBlank([],null,next);p=insertBlank(p,p[0].id,next,true);const actual=await dims((await core.generate([], [p]))[0].bytes);assert.deepEqual(actual,[[595.28,841.89,0],[841.89,595.28,0]]);});
+test('extract selected in work plan order',async()=>{const g=makeGroups(plan,'extract',new Set([5,1,3]));assert.deepEqual(await dims((await core.generate(sources,g))[0].bytes),[[600,800,0],[400,600,0],[300,400,0]]);});
+test('split multiple ranges with explicit order',async()=>{const r=await core.generate(sources,parseSplit('4-5，1-2',plan));assert.equal(r.length,2);assert.deepEqual(await dims(r[0].bytes),[[200,300,180],[300,400,0]]);assert.deepEqual(await dims(r[1].bytes),[[600,800,0],[700,500,90]]);});
+test('split rejects overlap, invalid ranges and too many groups',()=>{for(const spec of ['1-3,3-4','0','6','3-2','abc','1,',Array(MAX_OUTPUTS+1).fill('1').join(',')])assert.throws(()=>parseSplit(spec,plan));});
+test('reject empty and invalid mode',()=>{assert.throws(()=>makeGroups([],'all',new Set()));assert.throws(()=>makeGroups(plan,'extract',new Set()));assert.throws(()=>makeGroups(plan,'other',new Set()));});
+test('reject corrupted plans',()=>{for(const bad of [[plan[0],plan[0]],[{...plan[0],turn:45}],[{...plan[0],index:-1}],Array(1001).fill(plan[0])])assert.throws(()=>checkPlan(bad));});
+test('reject invalid source, overlapping groups, and missing page',async()=>{await assert.rejects(core.generate(sources,[[plan[0]],[plan[0]]]));await assert.rejects(core.generate(sources,[[{...plan[0],index:999}]]));await assert.rejects(core.generate([],[[plan[0]]]));await assert.rejects(core.generate([a,a],[[plan[0]]]));});
+test('reject invalid PDF header and damaged file',async()=>{for(const content of ['not PDF','%PDF-1.7\ninvalid'])await assert.rejects(core.inspect([{id:1,file:new File([content],'fake.pdf')}]));});
+test('input size rejected before full bytes read',async()=>{let reads=0;const fake={size:100000001,arrayBuffer(){reads++;throw Error()}};await assert.rejects(core.inspect([{id:1,file:fake}]));assert.equal(reads,0);});
+test('input file immutable; page additional action removed',async()=>{const r=await core.generate(sources,[plan]);assert.deepEqual(new Uint8Array(await a.file.arrayBuffer()),a.bytes);const doc=await PDFDocument.load(r[0].bytes);assert.equal(doc.getPages()[0].node.has(PDFName.of('AA')),false);});
+test('B modules do not call network or persistent document storage APIs',()=>{for(const path of ['manager','page-worker','page-core','page-plan']){const code=readFileSync(new URL('../src/'+path+'.mjs',import.meta.url),'utf8');assert.doesNotMatch(code,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage\.setItem|sessionStorage\.setItem|indexedDB\.open|caches\.open)\s*\(/);assert.doesNotMatch(code,/innerHTML/);}});

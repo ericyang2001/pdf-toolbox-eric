@@ -32,7 +32,10 @@ await copy('pdfjs-dist/legacy/build/pdf.min.mjs','pdfjs/pdf.min.mjs');
 await copy('pdfjs-dist/legacy/build/pdf.worker.min.mjs','pdfjs/pdf.worker.min.mjs');
 for(const folder of ['cmaps','standard_fonts','wasm','iccs']) await copy('pdfjs-dist/'+folder,'pdfjs/'+folder);
 await copy('pdfjs-dist/LICENSE','licenses/pdfjs/LICENSE');
-// Stage A only distributes PDF.js. Other pinned packages are not loaded or emitted yet.
+await copy('pdf-lib/dist/pdf-lib.esm.min.js','pdf-lib/pdf-lib.mjs');
+await copy('pdf-lib/LICENSE.md','licenses/pdf-lib/LICENSE.md');
+for(const [name,filename] of [['@pdf-lib/standard-fonts','LICENSE.md'],['@pdf-lib/upng','LICENSE'],['pako','LICENSE'],['tslib','LICENSE.txt'],['tslib','CopyrightNotice.txt']])await copy(name+'/'+filename,'licenses/'+name+'/'+filename);
+// Fabric and JSZip remain pinned but unused in B.
 async function walk(dir){
  for(const e of await readdir(dir,{withFileTypes:true})){
   const p=join(dir,e.name);
