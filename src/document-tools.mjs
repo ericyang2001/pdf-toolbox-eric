@@ -126,6 +126,7 @@ function pdfOut(r,name){return {name,blob:new Blob([r.bytes],{type:'application/
 async function toImages(token,asPdf=false){
  const preset=asPdf?$('dt-quality-compress').value:$('dt-image-quality').value,type=asPdf||$('dt-image-format').value==='jpeg'?'image/jpeg':'image/png';
  const selected=pageRange(asPdf?'':$('dt-image-range').value,metadata.length,asPdf?100:50),items=[];let total=0;
+ await runWorker('inspectRaster',{file:source});alive(token);
  await withPdf(source,token,async doc=>{
   for(const [i,n] of selected.entries()){
    alive(token);status('處理第 '+(i+1)+' / '+selected.length+' 頁…');

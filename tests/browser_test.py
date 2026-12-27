@@ -173,6 +173,7 @@ with tempfile.TemporaryDirectory() as tmp:
   check('no errors after stress sequence',not errors)
   check('no outgoing requests or POST after stress sequence',not remote and all(m=='GET' and u.startswith(origin+'/') and not body and 'SYNTHETIC_PRIVATE_MARKER' not in u for m,u,body in requests))
   page.set_viewport_size({'width':390,'height':844});page.reload()
+  expect(page.locator('#home-panel')).to_be_visible(timeout=30000)
   check('mobile no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
   page.screenshot(path=str(ROOT/'.tmp'/'mobile.png'),full_page=True)
   page.locator('#file-input').set_input_files(str(t/'synthetic.pdf'))

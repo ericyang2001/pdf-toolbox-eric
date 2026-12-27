@@ -1,10 +1,31 @@
 import {createPageCore} from './page-core.mjs';
 import {createEditCore} from './edit-core.mjs';
-import {MAX_BYTES} from './file-policy.mjs';
+import {MAX_BYTES,IMAGE_PIXELS,hasPdfHeader} from './file-policy.mjs';
 import {photoLayout,checkRasterImages,rasterPage,MAX_IMAGE_INPUTS} from './document-policy.mjs';
 export function createDocumentCore(lib){
  const pageCore=createPageCore(lib),editCore=createEditCore(lib);
  async function inspect(file,progress){return (await pageCore.inspect([{id:1,file}],progress))[0].pages;}
+ // PDF.js may produce an incomplete operator list for oversized XObject images
+ // even with stopAtErrors. Conservatively check every indirect image dictionary
+ // before any raster output; no image stream decoding is performed here.
+ async function inspectRaster(file){
+  if(!file||!Number.isSafeInteger(file.size)||file.size<1||file.size>MAX_BYTES)throw Error('來源 PDF 容量不符安全限制。');
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(!hasPdfHeader(bytes))throw Error('來源不是有效 PDF。');
+  const doc=await lib.PDFDocument.load(bytes,{ignoreEncryption:false,updateMetadata:false,throwOnInvalidObject:true});
+  const name=lib.PDFName.of;
+  for(const [,object] of doc.context.enumerateIndirectObjects()){
+   const dict=object instanceof lib.PDFDict?object:object.dict;
+   if(!(dict instanceof lib.PDFDict))continue;
+   const type=dict.lookup(name('Subtype'));
+   if(!(type instanceof lib.PDFName)||type.asString()!=='/Image')continue;
+   const w=dict.lookup(name('Width') )??dict.lookup(name('W')),h=dict.lookup(name('Height'))??dict.lookup(name('H'));
+   if(!(w instanceof lib.PDFNumber)||!(h instanceof lib.PDFNumber))throw Error('PDF 內嵌圖片尺寸無法安全確認，已拒絕點陣輸出。');
+   const a=w.asNumber(),b=h.asNumber();
+   if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<1||b<1||a*b>IMAGE_PIXELS)throw Error('PDF 內嵌圖片超過 1,600 萬像素或尺寸無效，已拒絕點陣輸出。');
+  }
+  return true;
+ }
  async function optimize(file,progress){const pages=await inspect(file,progress),plan=pages.map((p,i)=>({id:i+1,sourceId:1,index:i,turn:0,blank:false}));return (await pageCore.generate([{id:1,file}],[plan],progress))[0];}
  async function createImagesPdf(items,mode,progress=()=>{}){
   checkRasterImages(items,mode==='raster'?100:MAX_IMAGE_INPUTS);
@@ -23,5 +44,5 @@ export function createDocumentCore(lib){
   if(bytes.byteLength>MAX_BYTES)throw Error('輸出 PDF 超過 100 MB，請分批處理。');
   return {bytes,pages:items.length};
  }
- return {inspect,optimize,createImagesPdf,stamp:(file,overlays,progress)=>editCore.generate(file,overlays,progress)};
+ return {inspect,inspectRaster,optimize,createImagesPdf,stamp:(file,overlays,progress)=>editCore.generate(file,overlays,progress)};
 }

@@ -32,3 +32,11 @@
 - 文字或圖片浮水印、頁碼可同時使用，頁碼依選取頁面實際順序自起始值連續編號；最多 100 個加註頁面。保留原始頁面內容及幾何，沿用 C 透明點陣圖層核對、輸出圖層上限 60 MB、5 MP/3000 px 及原互動物件限制。不具備真正內容遮蔽能力；新增浮水印／頁碼非獨立可選文字。浮水印圖片與 PDF 合計 100 MB，單張 10 MB。
 - 輸出文件／圖片合計 100 MB；ZIP 最多 50 檔，連封存標頭合計 100 MB。JSZip 只建立封存，無解壓不可信 ZIP 路徑；自動固定 ASCII 檔名、禁止路徑與重複名稱，STORE 模式（不重複壓縮 PDF/JPEG/PNG）。ZIP 及 PDF 背景任務 120 秒超時、可取消；PDF.js 轉圖逐頁執行、可取消，未完成批次不保留部分輸出。未完成 File.arrayBuffer 或 Canvas 解碼可能需等待完成才釋放引用。
 - 所有來源、輸出、Blob URL、ZIP 與工作狀態留在使用者瀏覽器的工作階段，無 API、追蹤、外部下載或持久化。用戶主動儲存的本機副本由用戶管理，沒有鑑識級抹除承諾。測試僅合成資料；E/F 仍需完整安全及實體裝置／正式來源隔離驗收。
+
+## E 階段整合與安全驗收
+- V0.5.0 啟動先確認 secure context、獨立頂層視窗、無 opener、無控制中或適用範圍的 Service Worker 註冊，再開放檔案輸入。發生 controllerchange 且有控制者時隱藏／停用工具並呼叫各工作區清除流程；不註冊、不解除別站 Service Worker。此為防禦補充，並非對同源惡意程式、遭竄改的主機或瀏覽器之可信邊界。
+- PDF.js 非同步載入／渲染各有 120 秒逾時與停止動作；瀏覽器分頁凍結、同步工作、尚未完成的 File.arrayBuffer、getPage、圖像解碼及 OS 記憶體耗盡並非都可強制即時中止。100 MB 是輸入許可上限，不是所有 PDF 或裝置的記憶體可用性保證。
+- 合成 4,100×4,100 內嵌 XObject image 證實 PDF.js 可能回傳無繪圖操作的頁面，即使 stopAtErrors:true。PDF 轉圖及影像壓縮前先由獨立本機 pdf-lib worker 掃描所有間接 Image dictionary，不解碼影像流，遇尺寸不明／無效／超過 16 MP 則拒絕整批。這對有問題的圖像資源是保守拒絕（可影響未選頁面），並非完整 PDF 語法或內嵌 inline image 淨化器；仍須核對每頁可見輸出，不可宣稱所有 PDF 皆保真。結構整理並不點陣化，不套用此新點陣輸出護欄。
+- `config/isolated-pages.headers` 是可選靜態託管候選。實際 HTTP header CSP 同原 meta 基礎加上 frame-ancestors 'none'；對包括 worker 的靜態回應也加 CSP、nosniff、DENY、no-referrer、CORP/COOP same-origin 及 Permissions-Policy。只有在實際託管環境核對 headers 和 HTTPS 後才可判定正式通過。
+- GitHub Pages 預設專案 URL 共用瀏覽器來源：路徑不是同源安全邊界。建議在 owner 明確同意後採用獨立 Cloudflare Pages Free 靜態專案的專屬 pages.dev 來源；不動既有 medical 網站、帳戶設定、Workers、D1、Secrets，不建立後端、追蹤、付款或付費網域。靜態託管主機仍可能留存一般網路連線資訊。尚未建立該候選網站，正式發布 NO-GO。
+- 本機合成資料驗證不代表原址的 HTTPS 標頭、CDN、瀏覽器擴充、裝置檔案選取器與真正 iOS Safari／Android 行為已驗收；使用真實敏感尤其病患資料驗收被禁止。

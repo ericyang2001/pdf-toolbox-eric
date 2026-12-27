@@ -1,0 +1,41 @@
+PASS desktop home
+PASS dark mode responsive
+PASS privacy dialog
+PASS invalid PDF header rejected
+PASS oversize rejected
+PASS aggregate cap rejected
+PASS synthetic 7 page PDF rendered
+PASS canvas has actual drawn pixels
+PASS bounded thumbnail window
+PASS next page + landscape
+PASS raster image page renders
+PASS rotation preview
+PASS zoom and fit
+PASS jump page
+PASS embedded action not executed
+PASS no clickable PDF annotation overlay
+PASS switch active document
+PASS remove file
+PASS clear releases UI
+PASS encrypted PDF rejected
+PASS damaged PDF rejected
+PASS reload discards working state
+PASS no persistent file or preferences
+PASS no external network requests
+PASS only GET requests to static assets
+PASS no uncaught browser errors
+PASS valid PDF exactly 100 MB rendered
+PASS 100 MB PDF clear
+PASS cancel active PDF load
+PASS filename rendered as text
+PASS rapid page change settles correctly
+PASS rapid select/cancel/clear leaves no retained canvas
+PASS no errors after stress sequence
+PASS no outgoing requests or POST after stress sequence
+PASS mobile no horizontal overflow
+PASS mobile preview
+PASS mobile work no horizontal overflow
+PASS no external network during mobile preview
+PASS all observed requests use exact static asset paths
+PASS external CSP fetch probe blocked before network
+40/40 browser checks PASS
