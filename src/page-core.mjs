@@ -33,7 +33,7 @@ export function createPageCore(lib){
   }
   onProgress(sources.length,sources.length,'來源 PDF 檢查完成');return result;
  }
- async function generate(sources,groups,onProgress=()=>{}){
+ async function generate(sources,groups,onProgress=()=>{},decorate=null){
   checkBudget([],sources.map(s=>s.file));
   if(!Array.isArray(groups)||!groups.length||groups.length>MAX_OUTPUTS)throw Error('最多 50 份輸出。');
   let total=0;const seen=new Set(),needed=new Set();
@@ -63,6 +63,7 @@ export function createPageCore(lib){
    for(const p of group){
     const page=p.blank?dest.addPage([p.width,p.height]):dest.addPage(copied.get(p.id));
     page.setRotation(degrees(rotation(page.getRotation().angle+p.turn)));
+    if(decorate)await decorate(dest,page,p);
    }
    const bytes=await dest.save({useObjectStreams:true,addDefaultPage:false,updateFieldAppearances:false});
    byteTotal+=bytes.byteLength;
