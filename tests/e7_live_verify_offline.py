@@ -9,7 +9,7 @@ from unittest.mock import patch
 from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from e7_verify import ROOT, verify
+from e8_verify import ROOT, verify
 from e7_live_verify import expected_headers, run, http_get, NoRedirect, USER_AGENT, validated_prefix, asset_sequence
 
 FILES = verify(ROOT / "dist")

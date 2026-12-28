@@ -6,11 +6,12 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from e7_verify import ROOT, verify
+from e8_verify import ROOT, verify
 
 
 class Candidate(unittest.TestCase):
     def test_rejections(self):
+        self.assertEqual(len(verify(ROOT/'dist')), 249)
         for name, action in [('asset-manifest.json', 'append'), ('_headers', 'delete'),
                              ('index.html', 'append'), ('_worker.js', 'append'),
                              ('link', 'link'), ('dist-link', 'root')]:

@@ -179,12 +179,18 @@ $('rotate').addEventListener('click',()=>{rotation=(rotation+90)%360;void render
 $('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').setAttribute('aria-label',dark?'切換淺色模式':'切換深色模式');});
 const info={
  privacy:['隱私與安全',['此版本只使用本機選取的檔案，沒有上傳 API、追蹤或帳號。','PDF 內容、檔名、預覽及工作資料不寫入 LocalStorage、IndexedDB 或 Service Worker Cache。清除檔案、回首頁或離開網頁後，工作資源將被釋放。','網站託管服務仍可能處理連線資訊，例如 IP。瀏覽器或作業系統底層暫存並不受網站完全控制，無法保證鑑識等級抹除。','這是開發預覽；不建議使用敏感或病患個資文件。正式隱私驗收尚未完成。']],
- versions:['版本紀錄',['0.5.0：E 階段整合與安全驗收候選。加強安全環境檢查、背景任務的時間限制與隔離發布準備。','0.4.0：D 階段開發候選。新增 PDF／圖片互轉、壓縮、浮水印、頁碼、ZIP 打包。','0.3.0：C 階段開發候選。新增文字、圖片、螢光筆、手繪與圖形、復原重做及編輯輸出。','0.2.0：B 階段頁面管理。']],
+ versions:['版本紀錄',['0.5.1：E8 階段介面調整。放大開啟文件區及工具名稱，隱私與安全改為編號條列。','0.5.0：E 階段整合與安全驗收候選。加強安全環境檢查、背景任務的時間限制與隔離發布準備。','0.4.0：D 階段開發候選。新增 PDF／圖片互轉、壓縮、浮水印、頁碼、ZIP 打包。','0.3.0：C 階段開發候選。新增文字、圖片、螢光筆、手繪與圖形、復原重做及編輯輸出。','0.2.0：B 階段頁面管理。']],
  licenses:['開源授權',['本階段實際載入 PDF.js 6.2.108（Apache-2.0）及 pdf-lib 1.17.1（MIT）與其依賴授權。','C、D 使用瀏覽器原生 Canvas API；D 新增 JSZip 3.10.2（MIT 選項），僅供本機 ZIP 建立。Fabric.js 尚未載入。']]
 };
 function openInfo(which){
  const [title,paras]=info[which];$('dialog-heading').textContent=title;$('dialog-body').replaceChildren();
- for(const t of paras){const p=document.createElement('p');p.textContent=t;$('dialog-body').append(p);}
+ if(which==='privacy'){
+  const list=document.createElement('ol');
+  for(const t of paras){const item=document.createElement('li');item.textContent=t;list.append(item);}
+  $('dialog-body').append(list);
+ }else{
+  for(const t of paras){const p=document.createElement('p');p.textContent=t;$('dialog-body').append(p);}
+ }
  if(which==='licenses'){const a=document.createElement('a');a.href='./vendor/licenses/pdfjs/LICENSE';a.textContent='查看 PDF.js 授權全文';a.target='_blank';a.rel='noopener noreferrer';$('dialog-body').append(a);const b=document.createElement('a');b.href='./vendor/licenses/pdf-lib/LICENSE.md';b.textContent='查看 pdf-lib 授權全文';b.target='_blank';b.rel='noopener noreferrer';const p=document.createElement('p');p.append(b);$('dialog-body').append(p);const z=document.createElement('a');z.href='./vendor/licenses/jszip/LICENSE.markdown';z.target='_blank';z.rel='noopener noreferrer';z.textContent='查看 JSZip 授權全文';const q=document.createElement('p');q.append(z);$('dialog-body').append(q);}
  $('info-dialog').showModal();
 }

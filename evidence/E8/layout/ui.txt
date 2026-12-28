@@ -1,0 +1,32 @@
+PASS home intro and hero art removed
+PASS first visible homepage heading is semantic h1
+PASS 1280px enlarged drop area at least 188px
+PASS 1280px larger upload button at least 52px
+PASS 1280px all six tool titles enlarged
+PASS 1280px no horizontal overflow
+PASS 1280px privacy has four decimal numbered items, unchanged wording
+PASS 1280px privacy modal within viewport
+PASS 768px enlarged drop area at least 188px
+PASS 768px larger upload button at least 52px
+PASS 768px all six tool titles enlarged
+PASS 768px no horizontal overflow
+PASS 768px privacy has four decimal numbered items, unchanged wording
+PASS 768px privacy modal within viewport
+PASS 390px enlarged drop area at least 188px
+PASS 390px larger upload button at least 52px
+PASS 390px all six tool titles enlarged
+PASS 390px no horizontal overflow
+PASS 390px privacy has four decimal numbered items, unchanged wording
+PASS 390px privacy modal within viewport
+PASS 320px enlarged drop area at least 188px
+PASS 320px larger upload button at least 52px
+PASS 320px all six tool titles enlarged
+PASS 320px no horizontal overflow
+PASS 320px privacy has four decimal numbered items, unchanged wording
+PASS 320px privacy modal within viewport
+PASS dark theme retained
+PASS footer privacy uses same four numbered items
+PASS version 0.5.1 present and ordinary paragraphs retained
+PASS licenses retain three links and non-numbered content
+PASS no external request or uncaught browser error
+E8_LAYOUT_RESULT 31 PASS

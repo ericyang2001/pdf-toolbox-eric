@@ -9,7 +9,7 @@ from urllib.request import getproxies
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from e7_live_verify import ORIGIN
-from e7_verify import verify
+from e8_verify import verify
 
 args = sys.argv[1:]
 if args not in ([], ["--verify-test-site"]):

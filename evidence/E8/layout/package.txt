@@ -1,0 +1,5 @@
+d78fb2f22552a7e4118aac33cc5b30daa8aa6993fe20847b5ad1cfd69053c6c1  dist/asset-manifest.json
+a9d0efaf5b4a489fc526cf88e078f17f33f17786573425bc68c22efe01b18324  .tmp/e8-layout-test.zip
+PASS ZIP 249/249 source root entries and SHA-256
+PASS 245/249 assets byte-identical to E7; only app.css, app.mjs, index.html, asset-manifest.json differ
+Largest file 1312452

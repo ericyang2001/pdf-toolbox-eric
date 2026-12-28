@@ -1,0 +1,8 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pdf-toolbox-eric@0.5.1 build
+> node scripts/build.mjs
+
+Built 248 static files, 6180616 bytes; no deployment performed.
+Verified 249 files, 6220048 bytes
+d78fb2f22552a7e4118aac33cc5b30daa8aa6993fe20847b5ad1cfd69053c6c1  dist/asset-manifest.json

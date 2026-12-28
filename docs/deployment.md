@@ -34,3 +34,10 @@ E7-7 在已授權且已部署至指定測試網址後，執行 `python3 scripts/
 ### E7 測試站驗收已完成（2026-12-28）
 使用者核准並於控制台完成獨立測試站的單次 Direct Upload 操作（由使用者回報）；實際網址 https://pdf-toolbox-eric-test.pages.dev/，固定部署 Commit c4f336f3313505b5f6e55bd083fa913d62f004d1。公開資產 248/248、指令檔不公開、七項標頭及選定 MIME、實際瀏覽器來源隔離 10/10、線上功能與隱私 227/227 通過。詳見 evidence/E7/hosted-acceptance/review.md。初次 1010 使用官方描述性 UA 修正；代理 CONNECT 逾時停止後以已核對記錄接續。雲端 Chromium TLS 由既有代理 CA 暫存信任庫驗證，未忽略憑證錯誤，實體裝置直接 HTTPS 仍須 E8 驗收。
 本次不重新部署、不進行正式環境，不以雲端引擎代替私人電腦/iPhone/iPad/Android。E8 手動僅用合成 PDF，記錄裝置、OS、瀏覽器、URL、安全連線、選檔、翻頁、合併/編輯/轉換/下載/ZIP/清除，容量與裝置限制實際能驗則記錄，未驗須標明。E8 結案需 owner 明確同意。
+
+### E8 版面修正候選 0.5.1（2026-12-28）
+在 E7 已驗收分支固定 Commit `99177d72a0583f89c53958d9dddae9d25032ba16` 上另開 `develop/v1-e8-layout`，保留原 E7 與線上 0.5.0。Owner 回報 E8-1 桌面實機全部通過（原線上 0.5.0，非新候選的實機證據）。新版取消首頁簡介，加大選檔區、工具名稱，隱私與安全使用原文有序清單。版本提升為 0.5.1 以區分候選，既有依賴版本、功能、資源限制、標頭不變。
+
+- 建置：`npm ci --ignore-scripts --omit=optional`、`npm test`、`SOURCE_DATE_EPOCH=1798387200 PDF_TOOL_BOX_HEADER_PROFILE=isolated npm run build`，驗證 `python3 scripts/e8_verify.py --zip`（ZIP 路徑 `.tmp/e8-layout-test.zip`，已存在即拒絕覆寫）。不可同時測試與重建 dist。只有 dist 根目錄內容可上傳。
+- 驗證：`evidence/E8/layout/review.md` 固定 manifest 與 ZIP SHA-256，原 E7 部署候選繼續維持。只有 owner 另外明確核准現有 `pdf-toolbox-eric-test` 一次更新、公開性及操作範圍後才可 Direct Upload；不得建立其他專案、變更設定、合併 main 或正式發布。若出現方案、上傳或結果異常立即停止，不自行重試或回滾。0.5.0 是既有經驗收的測試環境前一版本，但回滾仍需另外授權。
+- 更新完成後才使用 `python3 scripts/e8_live_verify.py --verify-test-site`，固定新 manifest、既有測試 origin 和同一套 GET-only 驗收政策；再重跑實際 hosted 來源隔離、完整功能與版面檢查。桌面實機需在新版重驗核心操作，iPhone/iPad/Android 實機照 E8 計畫進行；不將離線結果當成新版線上或實機通過。正式發布 NO-GO。

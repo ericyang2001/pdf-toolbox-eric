@@ -19,7 +19,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def verify(folder):
+def verify(folder, *, pin=PIN):
     require(stat.S_ISDIR(folder.lstat().st_mode), 'invalid dist')
     files = {}
     for path in folder.rglob('*'):
@@ -29,7 +29,7 @@ def verify(folder):
         require(stat.S_ISREG(mode), 'non-regular entry')
         files[path.relative_to(folder).as_posix()] = path.read_bytes()
     name = 'asset-manifest.json'
-    require(digest(files[name]) == PIN, 'manifest mismatch')
+    require(digest(files[name]) == pin, 'manifest mismatch')
     rows = json.loads(files[name])
     require(len(rows) == 248 and len(files) == 249, 'unexpected count')
     require(set(files) == {name} | {r['path'] for r in rows}, 'unexpected paths')
@@ -41,12 +41,12 @@ def verify(folder):
     return files
 
 
-def package(files):
-    target = ROOT/'.tmp/e7-test.zip'
+def package(files, target=None, stamp=(2026, 12, 27, 12, 0, 0)):
+    target = target or ROOT/'.tmp/e7-test.zip'
     target.parent.mkdir(exist_ok=True)
     with ZipFile(target, 'x') as archive:
         for name in sorted(files):
-            archive.writestr(ZipInfo(name, (2026, 12, 27, 12, 0, 0)), files[name], ZIP_DEFLATED, 9)
+            archive.writestr(ZipInfo(name, stamp), files[name], ZIP_DEFLATED, 9)
     with ZipFile(target) as archive:
         require(archive.namelist() == sorted(files), 'ZIP paths')
         for name, data in files.items():
