@@ -1,0 +1,6 @@
+F8-7 read-only verification; prior fixed artifact, no new build/deployment
+1c63af28cfe41807338fdc863345574a41cef937900016203d7f19baaef3d04d  PDF-Tool-Box-V1.0.0-candidate.zip
+4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40  dist/asset-manifest.json
+PASS 254 files 6238154 bytes; max 1312452 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40
+PASS prior evidence local Git tree afc5011bca8f2dffafb9017f6f987cf653c55e02; remote prior evidence 14/14 blob SHAs matched
+PASS fixed main and eight development refs 9/9; PR state and head/base 5/5; specified push and pull_request runs 0
