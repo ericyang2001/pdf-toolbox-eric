@@ -1,0 +1,11 @@
+# E8-8 owner-approved E-stage closure
+
+Date: 2026-12-28 Asia/Taipei. Owner explicitly confirmed in project conversation:
+
+> 我明確同意 E8-8，接受 Android 尚未實機驗收、iPhone/iPad 未執行實機 100 MB 邊界壓力測試及 E 階段最終驗收報告所列限制。同意 E 階段正式結案，接續 F 階段開發準備。維持所有既有安全限制，未授權正式環境建立、main 合併或正式部署，正式發布 NO-GO。
+
+E-stage final review: `evidence/E8/E8-final-review-20261228.md`, review commit `5aa1883660a7a8bb10e36c364dd3072fb45155aa`, review tree `f10134a996e7490e413feab9c4895f467ee1df03`. Candidate deployed on existing test project: `7fddaf8ee12daaec882bb0bc72dbdd98ac5e6694`, app 0.5.1; manifest SHA-256 `d78fb2f22552a7e4118aac33cc5b30daa8aa6993fe20847b5ad1cfd69053c6c1`, ZIP `a9d0efaf5b4a489fc526cf88e078f17f33f17786573425bc68c22efe01b18324`. Before closure, all fixed main, A–E, E7, E8 review refs and five Draft PRs matched; fixed GET-only test-site manifest HTTP 200 exact hash and seven policies matched. No deployment, app modification or cloud-account change in closure.
+
+E8-1/2/3 physical-device owner reports: 6/6 Windows Chrome, 12/12 iPhone 16 iOS 27.3.1 Safari, 12/12 iPad Air iPadOS 27.3 Safari, 30/30 reported groups and no reported failure. E8-4 Android remains NOT TESTED (unavailable physical device); this is an owner-approved limitation, never an Android PASS. Exact 100,000,000-byte iPhone/iPad physical stress untested, accepted limitation; cloud synthetic tests supplied prior evidence. E8-5/6/7 accepted final review; E8-8 explicit approval now recorded. Prior offline 337/337, hosted browser 268/268, assets 248/248, and 7 policies passed for 0.5.1; no new aggregate tests inferred. E-stage closed **with documented limitations**, E progress 100%, overall 90% under agreed A–D 70%, E 20%, F 10% weights; F starts at 0% before preparation. E8 closure is complete with exception, not all physical devices tested.
+
+F preparation authorized only. F1 scope confirmation, F2 documentation and explicit source-license owner decision, F3 independent audit, F4 separately approved production project, F5 recovery planning, F6 release regression, F7 fixed candidate review and F8 explicit final main merge/deployment. No production project creation, main merge, deployment, Actions, token, OAuth, secret, new repository, release/tag, paid resources or medical site changes authorized. Production **NO-GO**.

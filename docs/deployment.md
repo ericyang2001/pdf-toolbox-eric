@@ -53,3 +53,6 @@ Owner 確認有可用 iPad，安排 E8-3 12 組實機操作並補強橫直向、
 
 ### E8-3 iPad 實機回報與 E8-5～E8-7 最終審查（2026-12-28）
 Owner 回報 iPad Air / iPadOS 27.3 / Safari 12/12 PASS；桌面 6/6、iPhone 12/12、iPad 12/12，合計實機分類 30/30 PASS，無新增缺陷回報。E8-4 Android 無可用實機，明列未驗收。彙整 E8-5 實機覆蓋、E8-6 既有候選版本回歸結果及 E8-7 最終風險審查，見 `evidence/E8/E8-final-review-20261228.md`；本輪核對固定 ZIP/manifest、線上 manifest 與七項安全標頭，未變更候選或重新部署。E8-8 必須 owner 明確接受未驗項及限制並核准 E 結案，才可進 F；F4/F7/F8 各獨立授權維持。正式發布 NO-GO。
+
+### E8-8 owner 結案授權（2026-12-28）
+Owner 明確接受 Android 未實機驗收、iPhone/iPad 未執行實機 100 MB 邊界壓力測試及 E 最終審查限制，核准 E 階段正式結案、進入 F 開發準備。授權原文及固定候選見 `evidence/E8/E-owner-closure-20261228.md`。Android 仍為未驗收，並未轉為 PASS。E 獨立分支與原有證據固定保留，F 另開分支。未授權正式 Pages 專案建立、main 合併、部署或 Actions 等操作；F4、F7、F8 仍各自受控，正式發布 NO-GO。
