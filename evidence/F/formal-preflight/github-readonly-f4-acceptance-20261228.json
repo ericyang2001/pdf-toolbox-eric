@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-28 Asia/Taipei",
+  "scope": "F4 only; F8 NO-GO",
+  "owner_authorization": "F4 create independent formal Cloudflare Pages Free project pdf-toolbox-eric only; no main merge or deployment; stop if creation and deployment inseparable",
+  "owner_precreation": "Free; PDF Tool Box test project exists; G01–G07 owner-reported PASS including no Netlify/Google AI Studio project link",
+  "owner_creation_screenshot": "Pages Direct Upload page: selected exact project name pdf-toolbox-eric, expected hostname pdf-toolbox-eric.pages.dev; empty asset upload UI. Screenshot not published in public repo.",
+  "owner_postcreation_verbatim": "確認 pdf-toolbox-eric 已出現在 Workers & Pages 清單，尚無部署紀錄，測試專案仍存在。請繼續 F4 驗收及證據保存，維持正式發布 NO-GO。",
+  "cloudflare_observation_basis": "Owner-operated and owner-reported account state; assistant did not independently authenticate or query formal URL; no proof of account-wide inventory or public availability. No production deployment yet. Correct Pages Direct Upload workflow observed in screenshot.",
+  "github": {
+    "results": [
+      {
+        "ref": "main",
+        "expected": "428271475dde7f568793e6d309597c19f8cc1228",
+        "actual": "428271475dde7f568793e6d309597c19f8cc1228",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-foundation",
+        "expected": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "actual": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-page-tools",
+        "expected": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "actual": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-content-editor",
+        "expected": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "actual": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-document-tools",
+        "expected": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "actual": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-integration-security",
+        "expected": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "actual": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-e7-pages-preflight",
+        "expected": "99177d72a0583f89c53958d9dddae9d25032ba16",
+        "actual": "99177d72a0583f89c53958d9dddae9d25032ba16",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-e8-layout",
+        "expected": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+        "actual": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-release-preparation",
+        "expected": "0f00add403778f709ad08b99121f3c14ed7d51fa",
+        "actual": "0f00add403778f709ad08b99121f3c14ed7d51fa",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "expected": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "actual": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "pass": true,
+        "error": false
+      }
+    ],
+    "pr": [
+      {
+        "pr": 1,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "base_sha": "428271475dde7f568793e6d309597c19f8cc1228",
+        "pass": true
+      },
+      {
+        "pr": 2,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "base_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "pass": true
+      },
+      {
+        "pr": 3,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "base_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "pass": true
+      },
+      {
+        "pr": 4,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "base_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "pass": true
+      },
+      {
+        "pr": 5,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "base_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "pass": true
+      }
+    ],
+    "runs": [
+      {
+        "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "event": "push",
+        "count": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "event": "pull_request",
+        "count": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "0f00add403778f709ad08b99121f3c14ed7d51fa",
+        "event": "push",
+        "count": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "0f00add403778f709ad08b99121f3c14ed7d51fa",
+        "event": "pull_request",
+        "count": 0,
+        "error": false
+      }
+    ],
+    "compare": {
+      "ahead": 18,
+      "behind": 0,
+      "merge_base": "428271475dde7f568793e6d309597c19f8cc1228",
+      "files": 218,
+      "workflow_paths": [],
+      "error": false
+    }
+  },
+  "zip": {
+    "sha256": "1c63af28cfe41807338fdc863345574a41cef937900016203d7f19baaef3d04d",
+    "manifest_sha256": "4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40",
+    "files": 254,
+    "manifest_entries_verified": 253,
+    "crc": "PASS",
+    "zip_bytes": 2980569,
+    "uncompressed_bytes": 6238154,
+    "max_file_bytes": 1312452,
+    "invalid_path_or_backend_test_source_paths": "none"
+  },
+  "status": "F4 acceptance complete per owner account confirmation, pending remote evidence commit verification. No main integration, production deployment, new Token/OAuth, settings changes, other-site changes or production URL request by assistant. F8 requires distinct explicit approval."
+}
