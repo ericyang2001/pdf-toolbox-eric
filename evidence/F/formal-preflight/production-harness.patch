@@ -1,0 +1,112 @@
+--- a/tests/e7_hosted_support.py
++++ b/tests/e7_hosted_support.py
+@@ -1,4 +1,4 @@
+-"""Shared browser test support; hosted access is opt-in and fixed to one test origin."""
++"""Shared browser test support; hosted access is opt-in and fixed to the fixed proposed production origin; only after explicit F4/F8 authorization and completed deployment."""
+ from pathlib import Path
+ import json
+ import sys
+@@ -8,12 +8,13 @@
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "scripts"))
+-from e7_live_verify import ORIGIN
+-from e8_verify import verify
++from f_live_verify import ORIGINS
++ORIGIN = ORIGINS["production"]
++from f_verify import verify
+ 
+ args = sys.argv[1:]
+-if args not in ([], ["--verify-test-site"]):
+-    raise SystemExit("usage: test_script.py [--verify-test-site]")
++if args not in ([], ["--verify-production-site"]):
++    raise SystemExit("usage: test_script.py [--verify-production-site]")
+ HOSTED = bool(args)
+ PUBLIC = {"/", "/asset-manifest.json"} | {
+     "/" + item["path"] for item in json.loads((ROOT / "dist" / "asset-manifest.json").read_text())
+@@ -55,7 +56,7 @@
+         return request.url.startswith(origin + "/")
+     parts = urlsplit(request.url)
+     return (origin == ORIGIN and parts.scheme == "https"
+-            and parts.netloc == "pdf-toolbox-eric-test.pages.dev"
++            and parts.netloc == "pdf-toolbox-eric.pages.dev"
+             and parts.path in PUBLIC and not parts.query and not parts.fragment
+             and request.method == "GET" and not request.post_data
+             and "SYNTHETIC_PRIVATE_MARKER" not in request.url
+@@ -65,12 +66,12 @@
+ def hosted_end(check, page, bad, requests):
+     if not HOSTED:
+         return
+-    check("hosted context uses fixed secure test origin",
++    check("hosted context uses fixed secure production origin",
+           page.evaluate("(origin)=>location.origin===origin&&isSecureContext", ORIGIN))
+     check("hosted full sequence only known static GET paths and no payload",
+           not bad and bool(requests) and all(
+               m == "GET" and not body and urlsplit(u).scheme == "https"
+-              and urlsplit(u).netloc == "pdf-toolbox-eric-test.pages.dev"
++              and urlsplit(u).netloc == "pdf-toolbox-eric.pages.dev"
+               and urlsplit(u).path in PUBLIC and not urlsplit(u).query and not urlsplit(u).fragment
+               and "SYNTHETIC_PRIVATE_MARKER" not in u and "local-private-" not in u
+               for m, u, body in requests))
+--- a/tests/f_layout_browser_test.py
++++ b/tests/f_layout_browser_test.py
+@@ -1,16 +1,15 @@
+-"""F V1 layout/notice regression; local only (historical E8 script unchanged)."""
++"""F V1 layout/notice regression; local or separately authorized fixed production origin (historical E8 script unchanged)."""
+ from pathlib import Path
+ from functools import partial
+ import http.server
+ import os
+ from playwright.sync_api import sync_playwright, expect
+-from e7_hosted_support import HOSTED, start_server, stop_server, launch, allowed_request
++from e7_hosted_support import HOSTED, start_server, stop_server, launch, allowed_request, hosted_end
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ OUT = ROOT / ".tmp"
+ OUT.mkdir(exist_ok=True)
+ n = 0
+-assert not HOSTED, "F candidate has not been authorized for hosted deployment"
+ 
+ 
+ def check(label, ok=True):
+@@ -32,6 +31,7 @@
+         br = launch(pw.chromium, executable_path=os.environ.get("CHROMIUM_BIN", "/tmp/chromium"), args=["--no-sandbox", "--disable-dev-shm-usage"])
+         ctx = br.new_context()
+         remote = []
++        requests = []
+         errors = []
+         def route(r):
+             if allowed_request(r.request, origin):
+@@ -40,6 +40,7 @@
+                 remote.append(r.request.url)
+                 r.abort()
+         ctx.route("**/*", route)
++        ctx.on("request", lambda r: requests.append((r.method, r.url, r.post_data)))
+         page = ctx.new_page()
+         page.on("pageerror", lambda e: errors.append(str(e)))
+         page.goto(origin + "/")
+@@ -92,6 +93,7 @@
+         check("footer version 1.0.0", "版本 1.0.0" in page.locator("#version").inner_text())
+         page.locator("#dialog-close").click()
+         check("no external request or uncaught browser error", not remote and not errors)
++        hosted_end(check,page,remote,requests)
+         br.close()
+ finally:
+     stop_server(server)
+--- a/tests/e7_hosted_origin_test.py
++++ b/tests/e7_hosted_origin_test.py
+@@ -1,4 +1,4 @@
+-"""E7-7 actual test origin and worker checks. Only synthetic PDF, no deployment."""
++"""E7-7 actual fixed production origin and worker checks. Only synthetic PDF, no deployment."""
+ import http.server
+ import os
+ from pathlib import Path
+@@ -10,7 +10,7 @@
+ from e7_hosted_support import HOSTED, ORIGIN, allowed_request, launch, hosted_end
+ 
+ if not HOSTED:
+-    raise SystemExit("no live test without --verify-test-site")
++    raise SystemExit("no live test without --verify-production-site")
+ 
+ n=0
+ def check(label, assertion):

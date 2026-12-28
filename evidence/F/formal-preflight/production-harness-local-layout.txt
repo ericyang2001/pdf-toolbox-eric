@@ -1,0 +1,44 @@
+PASS home intro and hero art removed
+PASS first visible homepage heading is semantic h1
+PASS 1280px enlarged drop area at least 188px
+PASS 1280px larger upload button at least 52px
+PASS 1280px all six tool titles enlarged
+PASS 1280px no horizontal overflow
+PASS 1280px privacy has eight decimal numbered policy items
+PASS 1280px privacy modal within viewport
+PASS 768px enlarged drop area at least 188px
+PASS 768px larger upload button at least 52px
+PASS 768px all six tool titles enlarged
+PASS 768px no horizontal overflow
+PASS 768px privacy has eight decimal numbered policy items
+PASS 768px privacy modal within viewport
+PASS 390px enlarged drop area at least 188px
+PASS 390px larger upload button at least 52px
+PASS 390px all six tool titles enlarged
+PASS 390px no horizontal overflow
+PASS 390px privacy has eight decimal numbered policy items
+PASS 390px privacy modal within viewport
+PASS 320px enlarged drop area at least 188px
+PASS 320px larger upload button at least 52px
+PASS 320px all six tool titles enlarged
+PASS 320px no horizontal overflow
+PASS 320px privacy has eight decimal numbered policy items
+PASS 320px privacy modal within viewport
+PASS dark theme retained
+PASS footer privacy uses same eight numbered items
+PASS version 1.0.0 present and ordinary paragraphs retained
+PASS license dialog contains eight links and non-numbered content
+PASS copyright and third-party scope accurately separated
+PASS local attribution link ./copyright.txt
+PASS local attribution link ./vendor/licenses/NOTICE.txt
+PASS local attribution link ./vendor/licenses/pdfjs/LICENSE
+PASS local attribution link ./vendor/licenses/pdf-lib/LICENSE.md
+PASS local attribution link ./vendor/licenses/jszip/LICENSE.markdown
+PASS local attribution link ./vendor/licenses/pako/ZLIB-NOTICE.txt
+PASS local attribution link ./vendor/licenses/pdf-lib/BUNDLED-APACHE-NOTICE.txt
+PASS local attribution link ./vendor/licenses/pdf-lib/APACHE-LICENSE.txt
+PASS help includes seven items and V1 scope limitations
+PASS help fits mobile viewport
+PASS footer version 1.0.0
+PASS no external request or uncaught browser error
+F_LAYOUT_RESULT 43 PASS

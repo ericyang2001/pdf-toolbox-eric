@@ -1,0 +1,24 @@
+PASS 254 files 6238154 bytes; max 1312452 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40
+PASS root
+PASS manifest
+PASS worker
+PASS headers
+PASS index alias
+PASS unknown path
+PASS query
+PASS fragment
+PASS POST
+PASS GET body
+PASS private marker
+PASS test origin
+PASS http
+PASS different host
+PASS different port
+PASS userinfo
+PASS lookalike
+PASS preview alias
+PASS wrong origin parameter
+PASS default local
+PASS test opt-in rejected
+PASS extra argument rejected
+22/22 PASS offline production route guard; NO_NETWORK NO_PRODUCTION_REQUEST
