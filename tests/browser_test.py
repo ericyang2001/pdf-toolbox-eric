@@ -80,7 +80,7 @@ with tempfile.TemporaryDirectory() as tmp:
   page.locator('#theme').click()
   check('dark mode responsive',page.locator('html').get_attribute('data-theme')=='dark')
   page.locator('#theme').click()
-  page.locator('#privacy-top').click();expect(page.locator('#info-dialog')).to_be_visible();page.locator('#dialog-close').click()
+  page.locator('#privacy').click();expect(page.locator('#info-dialog')).to_be_visible();page.locator('#dialog-close').click()
   check('privacy dialog',not page.locator('#info-dialog').is_visible())
   page.locator('#file-input').set_input_files(str(t/'fake.pdf'))
   expect(page.locator('#home-status')).to_contain_text('非 PDF')

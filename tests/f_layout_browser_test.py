@@ -57,7 +57,7 @@ try:
             check(f"{w}px no horizontal overflow", page.evaluate("document.documentElement.scrollWidth<=innerWidth"))
             if w in (1280, 390):
                 page.screenshot(path=str(OUT / f"f-layout-home-{w}.png"), full_page=True)
-            page.locator("#privacy-top").click()
+            page.locator("#privacy").click()
             expect(page.locator("#info-dialog")).to_be_visible()
             items = page.locator("#dialog-body ol > li")
             check(f"{w}px privacy has eight decimal numbered policy items",
@@ -71,11 +71,11 @@ try:
         page.locator("#theme").click()
         check("dark theme retained", page.locator("html").get_attribute("data-theme") == "dark")
         page.locator("#privacy").click()
-        check("footer privacy uses same eight numbered items", page.locator("#dialog-body ol > li").all_inner_texts() == expected)
+        check("footer privacy retains all eight numbered items", page.locator("#dialog-body ol > li").all_inner_texts() == expected)
         page.keyboard.press("Escape")
         expect(page.locator("#info-dialog")).not_to_be_visible()
         page.locator("#versions").click()
-        check("version 1.0.0 present and ordinary paragraphs retained", page.locator("#dialog-body p").first.inner_text().startswith("1.0.0：") and page.locator("#dialog-body ol").count() == 0)
+        check("only original version 1.0.0 and ordinary paragraph retained", page.locator("#dialog-body p").count() == 1 and page.locator("#dialog-body p").first.inner_text().startswith("1.0.0：") and page.locator("#dialog-body ol").count() == 0)
         page.locator("#dialog-close").click()
         page.locator("#licenses").click()
         check("license dialog contains eight links and non-numbered content", page.locator("#dialog-body a").count() == 8 and page.locator("#dialog-body ol").count() == 0)

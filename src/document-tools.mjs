@@ -212,7 +212,7 @@ async function showPreview(i,n){
  if(!outputs[i])return;const waiting=stopPreview(),token=previewEpoch,o=outputs[i];
  previewIndex=i;previewPage=Math.max(1,Math.min(o.pages||1,n));$('dt-preview-panel').hidden=false;$('dt-preview-name').textContent=o.name;
  $('dt-preview-page').textContent=o.pages?previewPage+' / '+o.pages:'';$('dt-preview-prev').disabled=previewPage===1;$('dt-preview-next').disabled=!o.pages||previewPage===o.pages;
- $('dt-preview-nav').hidden=!o.pages;$('dt-preview-canvas').hidden=!o.pages;$('dt-preview-image').hidden=!!o.pages;$('dt-preview-status').textContent='載入實際輸出…';
+ $('dt-preview-area').classList.toggle('pdf-output-fit',!!o.pages);$('dt-preview-nav').hidden=!o.pages;$('dt-preview-canvas').hidden=!o.pages;$('dt-preview-image').hidden=!!o.pages;$('dt-preview-status').textContent='載入實際輸出…';
  previewChain=(async()=>{
   await waiting.catch(()=>{});if(token!==previewEpoch)return;
   if(!o.pages){

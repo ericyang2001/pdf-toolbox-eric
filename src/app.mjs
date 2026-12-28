@@ -55,7 +55,8 @@ function updateFiles(){
  }
  updateControls();
 }
-function showWork(){ui.home.hidden=true;ui.work.hidden=false;}
+function setHomeVisible(visible){ui.home.hidden=!visible;$('floating-home').hidden=visible;}
+function showWork(){setHomeVisible(false);ui.work.hidden=false;}
 async function addFiles(list){
  if(selecting||!list.length)return;
  const token=++selectEpoch;selecting=true;updateControls();status('正在檢查檔案…');
@@ -133,7 +134,7 @@ function gotoPage(n){
 async function clearAll(goHome=false){
  ++docEpoch;++selectEpoch;selecting=false;files=[];ui.input.value='';await closeDocument();
  pageNo=1;zoom=1;rotation=0;updateFiles();progress('尚無文件');status('已清除工作階段內的文件及預覽。');
- if(goHome){ui.work.hidden=true;ui.home.hidden=false;}
+ if(goHome){ui.work.hidden=true;setHomeVisible(true);}
 }
 async function removeFile(entry){
  ++selectEpoch;selecting=false;files=files.filter(f=>f!==entry);
@@ -150,21 +151,26 @@ for(const ev of ['dragover','drop'])window.addEventListener(ev,e=>{e.preventDefa
 $('clear').addEventListener('click',()=>void clearAll());
 $('cancel').addEventListener('click',()=>{++docEpoch;void closeDocument().then(()=>{progress('已取消處理，可重新選擇文件。');updateFiles();});});
 let navEpoch=0;
-$('home').addEventListener('click',()=>{++navEpoch;void manager.hide();void editor.hide();void documentTools.hide();void clearAll(true);});
+function returnHome(){
+ ++navEpoch;void manager.hide();void editor.hide();void documentTools.hide();
+ void clearAll(true).then(()=>{if(!ui.home.hidden){window.scrollTo(0,0);$('home').focus({preventScroll:true});}});
+}
+$('home').addEventListener('click',returnHome);
+$('floating-home').addEventListener('click',returnHome);
 async function openManager(useCurrent=false){
  const token=++navEpoch,originals=useCurrent?files.map(e=>e.file):[];
- await Promise.all([clearAll(true),editor.hide(),documentTools.hide()]);if(token!==navEpoch)return;ui.home.hidden=true;ui.work.hidden=true;manager.open(originals);
+ await Promise.all([clearAll(true),editor.hide(),documentTools.hide()]);if(token!==navEpoch)return;setHomeVisible(false);ui.work.hidden=true;manager.open(originals);
 }
 $('manager-card').addEventListener('click',()=>void openManager());
 $('to-manager').addEventListener('click',()=>void openManager(true));
 async function openEditor(f=null){
- const token=++navEpoch;await Promise.all([clearAll(true),manager.hide(),editor.hide(),documentTools.hide()]);if(token!==navEpoch)return;ui.home.hidden=true;ui.work.hidden=true;editor.open(f);
+ const token=++navEpoch;await Promise.all([clearAll(true),manager.hide(),editor.hide(),documentTools.hide()]);if(token!==navEpoch)return;setHomeVisible(false);ui.work.hidden=true;editor.open(f);
 }
 $('editor-card').addEventListener('click',()=>void openEditor());
 $('to-editor').addEventListener('click',()=>void openEditor(current?.file||null));
 manager.setEditHandler(f=>void openEditor(f));
 async function openDocumentTools(mode){
- const token=++navEpoch;await Promise.all([clearAll(true),manager.hide(),editor.hide(),documentTools.hide()]);if(token!==navEpoch)return;ui.home.hidden=true;ui.work.hidden=true;documentTools.open(mode);
+ const token=++navEpoch;await Promise.all([clearAll(true),manager.hide(),editor.hide(),documentTools.hide()]);if(token!==navEpoch)return;setHomeVisible(false);ui.work.hidden=true;documentTools.open(mode);
 }
 $('convert-card').addEventListener('click',()=>void openDocumentTools('pdf-images'));
 $('compress-card').addEventListener('click',()=>void openDocumentTools('compress'));
@@ -178,7 +184,7 @@ $('fit').addEventListener('click',()=>{zoom=1;void renderPage();});
 $('rotate').addEventListener('click',()=>{rotation=(rotation+90)%360;void renderPage();});
 $('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').setAttribute('aria-label',dark?'切換淺色模式':'切換深色模式');});
 const info={
- privacy:['隱私與安全',[
+ privacy:['隱私政策',[
   'PDF Tool Box 是免費的純前端工具。選取的 PDF、圖片、檔名及文件操作內容於目前瀏覽器本機處理，沒有文件上傳 API、使用者帳號、資料庫或網站應用程式追蹤統計。',
   '網站會下載必要的靜態程式與資源。Cloudflare Pages 託管服務可能處理 IP、瀏覽器及一般連線資訊；這與文件上傳不同，並不代表完全匿名。',
   '程式不將文件、預覽或工作資料寫入本機持久化儲存。清除、回首頁或重新載入會放棄工作區並釋放程式可控制的資源；瀏覽器、作業系統、下載與同步可能另有保存行為，不能保證鑑識級刪除。',
@@ -187,7 +193,7 @@ const info={
   '新增內容是透明圖層，不能安全永久遮蔽、去識別化或修改 PDF 原始文字；請檢查實際輸出，保留原始檔案，不保證原有表單、簽章、附件或互動內容完整保留。',
   '已驗收 Windows Chrome、iPhone Safari 與 iPad Safari 的既有 0.5.1；Android 尚未實機驗收，iPhone／iPad 未執行實機 100 MB 邊界壓力測試。',
   '如回報問題，請勿提交私人文件、個人資訊或憑證。']],
- versions:['版本紀錄',['1.0.0：V1 功能定稿；完善隱私、安全、使用說明與第三方授權資訊，保留既有本機處理與綠色介面。','0.5.1：E8 階段介面調整。放大開啟文件區及工具名稱，隱私與安全改為編號條列。','0.5.0：E 階段整合與安全驗收候選。加強安全環境檢查、背景任務時間限制與隔離發布準備。','0.4.0：D 階段新增 PDF／圖片互轉、壓縮、浮水印、頁碼、ZIP 打包。','0.3.0：C 階段新增文字、圖片、螢光筆、手繪與圖形、復原重做及編輯輸出。','0.2.0：B 階段頁面管理。','0.1.0：A 階段 PDF 開啟與預覽。']],
+ versions:['版本紀錄',['1.0.0：V1 功能定稿；完善隱私、安全、使用說明與第三方授權資訊，保留既有本機處理與綠色介面。']],
  guide:['使用說明',[
   '1. 開啟文件：選取 PDF，確認容量，使用縮圖、翻頁、縮放與旋轉預覽。預覽旋轉不會直接改寫原檔。',
   '2. 頁面管理：加入 PDF，可重排、旋轉、複製、刪除、插入 PDF 或 A4 空白頁，並合併、分割、擷取；確認實際輸出後再下載，多份分割可打包 ZIP。',
@@ -218,7 +224,7 @@ function openInfo(which){
  }
  $('info-dialog').showModal();$('info-dialog').scrollTop=0;
 }
-for(const [id,type] of [['privacy','privacy'],['privacy-top','privacy'],['licenses','licenses'],['versions','versions'],['guide','guide']])$(id).addEventListener('click',()=>openInfo(type));
+for(const [id,type] of [['privacy','privacy'],['licenses','licenses'],['versions','versions'],['guide','guide']])$(id).addEventListener('click',()=>openInfo(type));
 $('dialog-close').addEventListener('click',()=>$('info-dialog').close());
 const purgeWorkspace=()=>{++navEpoch;void manager.hide();void editor.hide();void documentTools.hide();++docEpoch;++selectEpoch;selecting=false;files=[];ui.input.value='';void closeDocument();updateFiles();progress('尚無文件');status('');};
 window.addEventListener('pagehide',purgeWorkspace);

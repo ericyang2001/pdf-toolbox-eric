@@ -14,7 +14,7 @@
 <header class="top">
  <div class="header-inner">
  <button class="brand" id="home" aria-label="回首頁"><img src="./icon.svg" alt=""><span>PDF Tool Box</span></button>
- <nav aria-label="網站選單"><button id="privacy-top" class="nav-btn">隱私與安全</button><button id="theme" class="icon-btn" aria-label="切換深色模式" title="切換深色模式">◐</button></nav>
+ <nav aria-label="網站選單"><button id="theme" class="icon-btn" aria-label="切換深色模式" title="切換深色模式">◐</button></nav>
  </div>
 </header>
 <section id="security-status" class="security-status" role="status">正在檢查安全環境…</section>
@@ -90,7 +90,7 @@
    <button id="mgr-generate" class="primary">產生 PDF</button></div>
    <p class="muted output-note">輸出保留頁面內容、尺寸及旋轉；不保留原始互動表單、簽章、連結、註解或書籤。刪除頁面不等於永久遮蔽敏感內容。輸出結果合計暫限 100 MB。</p>
    <div id="mgr-results" class="result-list"></div><div class="zip-actions" id="mgr-zip-actions" hidden><button id="mgr-zip" class="secondary">打包全部為 ZIP</button><button id="mgr-zip-download" class="primary" hidden>下載 ZIP</button></div>
-   <div id="mgr-preview-panel" hidden class="output-preview"><div class="toolbar"><strong id="mgr-preview-title">輸出預覽</strong><button id="mgr-preview-prev" class="icon-btn" aria-label="輸出上一頁">‹</button><span id="mgr-preview-page">—</span><button id="mgr-preview-next" class="icon-btn" aria-label="輸出下一頁">›</button></div><div id="mgr-preview-area" class="viewer-area"><canvas id="mgr-preview-canvas" width="0" height="0" aria-label="輸出 PDF 預覽"></canvas></div><p id="mgr-preview-status" class="notice" role="status"></p></div>
+   <div id="mgr-preview-panel" hidden class="output-preview"><div class="toolbar"><strong id="mgr-preview-title">輸出預覽</strong><button id="mgr-preview-prev" class="icon-btn" aria-label="輸出上一頁">‹</button><span id="mgr-preview-page">—</span><button id="mgr-preview-next" class="icon-btn" aria-label="輸出下一頁">›</button></div><div id="mgr-preview-area" class="viewer-area pdf-output-fit"><canvas id="mgr-preview-canvas" width="0" height="0" aria-label="輸出 PDF 預覽"></canvas></div><p id="mgr-preview-status" class="notice" role="status"></p></div>
   </section>
   <input type="file" id="mgr-input" accept=".pdf,application/pdf" multiple hidden>
  </section>
@@ -149,7 +149,7 @@
    <p class="muted output-note">新增內容會轉成透明圖層嵌入原頁，原有文字仍保留；新增文字在輸出後不可單獨選取。此工具不是永久遮蔽或直接改寫原文字的工具。原始互動表單、註解、簽章及書籤不保留。</p>
    <div id="ed-output" hidden>
     <div class="editor-result-row"><div><strong>PDF-Tool-Box-edited.pdf</strong><small id="ed-output-meta"></small></div><button id="ed-download" class="primary">下載 PDF</button></div>
-    <div class="output-preview"><div class="toolbar"><strong>實際輸出預覽</strong><button id="ed-output-prev" class="icon-btn" aria-label="編輯輸出上一頁">‹</button><span id="ed-output-page">—</span><button id="ed-output-next" class="icon-btn" aria-label="編輯輸出下一頁">›</button></div><div class="viewer-area" id="ed-output-area"><canvas id="ed-output-canvas" width="0" height="0" aria-label="編輯後 PDF 預覽"></canvas></div><p id="ed-output-status" class="notice" role="status"></p></div>
+    <div class="output-preview"><div class="toolbar"><strong>實際輸出預覽</strong><button id="ed-output-prev" class="icon-btn" aria-label="編輯輸出上一頁">‹</button><span id="ed-output-page">—</span><button id="ed-output-next" class="icon-btn" aria-label="編輯輸出下一頁">›</button></div><div class="viewer-area pdf-output-fit" id="ed-output-area"><canvas id="ed-output-canvas" width="0" height="0" aria-label="編輯後 PDF 預覽"></canvas></div><p id="ed-output-status" class="notice" role="status"></p></div>
    </div>
   </section>
   <input type="file" id="ed-file" accept=".pdf,application/pdf" hidden><input type="file" id="ed-image-file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
@@ -217,6 +217,7 @@
   </section>
   <input type="file" id="dt-pdf" accept=".pdf,application/pdf" hidden><input type="file" id="dt-images" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple hidden><input type="file" id="dt-mark-image" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
  </section>
+ <button type="button" id="floating-home" class="floating-home" aria-label="回首頁（清除工作區）" title="回首頁（清除工作區）" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/></svg></button>
  <input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden>
 </main>
 <footer><div class="footer-inner"><div><strong>PDF Tool Box</strong><p>網站製作者：Eric Yang</p><p id="version">版本 __APP_VERSION__ · 最後建置 __BUILD_DATE__</p></div><nav><button class="nav-btn" id="versions">版本紀錄</button><button class="nav-btn" id="privacy">隱私政策</button><button class="nav-btn" id="guide">使用說明</button><button class="nav-btn" id="licenses">授權資訊</button></nav></div></footer>
