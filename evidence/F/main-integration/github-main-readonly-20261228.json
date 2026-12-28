@@ -1,0 +1,334 @@
+{
+  "date": "2026-12-28 Asia/Taipei",
+  "authorized": "F4 closure; one non-force fast-forward main from 428271475dde7f568793e6d309597c19f8cc1228 to fixed 348dc1a868d67976468bf87582e75cf9bb701d51; no formal deployment",
+  "before": {
+    "results": [
+      {
+        "ref": "main",
+        "expected": "428271475dde7f568793e6d309597c19f8cc1228",
+        "actual": "428271475dde7f568793e6d309597c19f8cc1228",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-foundation",
+        "expected": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "actual": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-page-tools",
+        "expected": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "actual": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-content-editor",
+        "expected": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "actual": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-document-tools",
+        "expected": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "actual": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-integration-security",
+        "expected": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "actual": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-e7-pages-preflight",
+        "expected": "99177d72a0583f89c53958d9dddae9d25032ba16",
+        "actual": "99177d72a0583f89c53958d9dddae9d25032ba16",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-e8-layout",
+        "expected": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+        "actual": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-release-preparation",
+        "expected": "b10042f2123c15d9d69120f95c4d63d1b1cc43a8",
+        "actual": "b10042f2123c15d9d69120f95c4d63d1b1cc43a8",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "expected": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "actual": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "pass": true,
+        "error": false
+      }
+    ],
+    "pr": [
+      {
+        "pr": 1,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "base_sha": "428271475dde7f568793e6d309597c19f8cc1228",
+        "pass": true
+      },
+      {
+        "pr": 2,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "base_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "pass": true
+      },
+      {
+        "pr": 3,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "base_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "pass": true
+      },
+      {
+        "pr": 4,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "base_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "pass": true
+      },
+      {
+        "pr": 5,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "base_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "pass": true
+      }
+    ],
+    "runs": [
+      {
+        "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "event": "push",
+        "count": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "event": "pull_request",
+        "count": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "b10042f2123c15d9d69120f95c4d63d1b1cc43a8",
+        "event": "push",
+        "count": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "b10042f2123c15d9d69120f95c4d63d1b1cc43a8",
+        "event": "pull_request",
+        "count": 0,
+        "error": false
+      }
+    ],
+    "compare": {
+      "ahead": 18,
+      "behind": 0,
+      "merge_base": "428271475dde7f568793e6d309597c19f8cc1228",
+      "files": 218,
+      "workflow_paths": [],
+      "deleted": 0,
+      "error": false
+    }
+  },
+  "immediately_before": {
+    "main": "428271475dde7f568793e6d309597c19f8cc1228",
+    "candidate": "348dc1a868d67976468bf87582e75cf9bb701d51",
+    "evidence": "b10042f2123c15d9d69120f95c4d63d1b1cc43a8",
+    "ahead": 18,
+    "behind": 0,
+    "merge_base": "428271475dde7f568793e6d309597c19f8cc1228",
+    "paths": 218,
+    "no_workflow": true,
+    "pass": true
+  },
+  "after": {
+    "refs": [
+      {
+        "ref": "main",
+        "expected": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "actual": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "pass": true
+      },
+      {
+        "ref": "develop/v1-foundation",
+        "expected": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "actual": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "pass": true
+      },
+      {
+        "ref": "develop/v1-page-tools",
+        "expected": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "actual": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "pass": true
+      },
+      {
+        "ref": "develop/v1-content-editor",
+        "expected": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "actual": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "pass": true
+      },
+      {
+        "ref": "develop/v1-document-tools",
+        "expected": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "actual": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "pass": true
+      },
+      {
+        "ref": "develop/v1-integration-security",
+        "expected": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "actual": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "pass": true
+      },
+      {
+        "ref": "develop/v1-e7-pages-preflight",
+        "expected": "99177d72a0583f89c53958d9dddae9d25032ba16",
+        "actual": "99177d72a0583f89c53958d9dddae9d25032ba16",
+        "pass": true
+      },
+      {
+        "ref": "develop/v1-e8-layout",
+        "expected": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+        "actual": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+        "pass": true
+      },
+      {
+        "ref": "develop/v1-release-preparation",
+        "expected": "b10042f2123c15d9d69120f95c4d63d1b1cc43a8",
+        "actual": "b10042f2123c15d9d69120f95c4d63d1b1cc43a8",
+        "pass": true
+      },
+      {
+        "ref": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "expected": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "actual": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "pass": true
+      }
+    ],
+    "pr": [
+      {
+        "pr": 1,
+        "state": "closed",
+        "draft": true,
+        "merged": true,
+        "head": "develop/v1-foundation",
+        "head_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "base": "main",
+        "base_sha": "428271475dde7f568793e6d309597c19f8cc1228",
+        "merge_commit_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "error": false
+      },
+      {
+        "pr": 2,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "develop/v1-page-tools",
+        "head_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "base": "develop/v1-foundation",
+        "base_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "merge_commit_sha": "f73e5477a34bac4e059318658ec266cdd3066b2c",
+        "error": false
+      },
+      {
+        "pr": 3,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "develop/v1-content-editor",
+        "head_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "base": "develop/v1-page-tools",
+        "base_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "merge_commit_sha": "dca2349bed6c69c0ac7a7f3371ceb36ab0053513",
+        "error": false
+      },
+      {
+        "pr": 4,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "develop/v1-document-tools",
+        "head_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "base": "develop/v1-content-editor",
+        "base_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "merge_commit_sha": "87d3e68e1a5d513e5049863d6e8b6d6a6ec34a78",
+        "error": false
+      },
+      {
+        "pr": 5,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "develop/v1-integration-security",
+        "head_sha": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "base": "develop/v1-document-tools",
+        "base_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "merge_commit_sha": "7f29e777157bd9891caa62c6ed849dd0ac6f712a",
+        "error": false
+      }
+    ],
+    "runs": [
+      {
+        "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "event": "push",
+        "count": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "event": "pull_request",
+        "count": 0,
+        "error": false
+      }
+    ],
+    "compare": {
+      "ahead": 0,
+      "behind": 0,
+      "merge_base": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "files": 0,
+      "pass": true
+    }
+  },
+  "pre_blob_pass": 218,
+  "post_blob_pass": 218,
+  "source_git_tree": "fd6cf7c3662a6ed033c4643884d3115117690e6e",
+  "zip": {
+    "sha256": "1c63af28cfe41807338fdc863345574a41cef937900016203d7f19baaef3d04d",
+    "manifest_sha256": "4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40",
+    "lock_sha256": "056235544e413ffe1725c7560d0ae22d8f8f9b00e3f1d6d24d32f54e746b8d03",
+    "files": 254,
+    "manifest_entries": 253,
+    "byte_identical": true
+  },
+  "unit": "90/90 PASS",
+  "audit": "npm audit --omit=optional --json exit 0, total 0; does not exclude unreviewed JSZip advisory",
+  "install": "New scratch offline npm ci blocked by ENOTCACHED util-deprecate 1.0.2; no lock/versions changed. Prior F7 npm ci verified installed dependencies copied locally; 18/18 installed package metadata names/version/integrity pins match exact lock; not fresh install. New independent deterministic build byte-for-byte matches fixed candidate ZIP.",
+  "actions": "0 candidate push/pull_request observed post integration; PR #1 platform marked closed/merged by ancestry; #2–#5 still draft/open; no manual PR mutation",
+  "production": "NO-GO; owner-confirmed formal project created empty, no deployment by assistant, no formal URL query; production deployment not authorized"
+}
