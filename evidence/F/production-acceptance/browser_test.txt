@@ -1,0 +1,46 @@
+PASS 254 files 6238154 bytes; max 1312452 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40
+PASS desktop home
+PASS dark mode responsive
+PASS privacy dialog
+PASS invalid PDF header rejected
+PASS oversize rejected
+PASS aggregate cap rejected
+PASS synthetic 7 page PDF rendered
+PASS canvas has actual drawn pixels
+PASS bounded thumbnail window
+PASS next page + landscape
+PASS raster image page renders
+PASS rotation preview
+PASS zoom and fit
+PASS jump page
+PASS embedded action not executed
+PASS no clickable PDF annotation overlay
+PASS switch active document
+PASS remove file
+PASS clear releases UI
+PASS encrypted PDF rejected
+PASS damaged PDF rejected
+PASS reload discards working state
+PASS no persistent file or preferences
+PASS no external network requests
+PASS only GET requests to static assets
+PASS no uncaught browser errors
+PASS valid PDF exactly 100 MB rendered
+PASS 100 MB PDF clear
+PASS cancel active PDF load
+PASS filename rendered as text
+PASS rapid page change settles correctly
+PASS rapid select/cancel/clear leaves no retained canvas
+PASS no errors after stress sequence
+PASS no outgoing requests or POST after stress sequence
+PASS mobile no horizontal overflow
+PASS mobile preview
+PASS mobile work no horizontal overflow
+PASS no external network during mobile preview
+PASS all observed requests use exact static asset paths
+PASS external CSP fetch probe blocked before network
+PASS hosted context uses fixed secure production origin
+PASS hosted full sequence only known static GET paths and no payload
+PASS hosted full sequence no app persistence or SW control
+HOSTED OBSERVED REQUESTS 85 ["/", "/app.css", "/app.mjs", "/bootstrap.mjs", "/document-policy.mjs", "/document-tools.mjs", "/edit-draw.mjs", "/edit-policy.mjs", "/editor.mjs", "/file-policy.mjs", "/icon.svg", "/manager.mjs", "/page-plan.mjs", "/pdf-engine.mjs", "/stamp-draw.mjs", "/task-deadline.mjs", "/vendor/pdfjs/cmaps/Adobe-CNS1-UCS2.bcmap", "/vendor/pdfjs/cmaps/UniCNS-UTF16-H.bcmap", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/vendor/pdfjs/wasm/qcms_bg.wasm", "/zip-client.mjs"]
+43/43 browser checks PASS

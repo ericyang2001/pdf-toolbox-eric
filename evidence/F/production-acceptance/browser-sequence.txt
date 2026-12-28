@@ -1,0 +1,22 @@
+START e7_hosted_origin_test
+PASS browser reports actual frame policy blocking
+E7_ORIGIN_RESULT 10 PASS
+START browser_test
+HOSTED OBSERVED REQUESTS 85 ["/", "/app.css", "/app.mjs", "/bootstrap.mjs", "/document-policy.mjs", "/document-tools.mjs", "/edit-draw.mjs", "/edit-policy.mjs", "/editor.mjs", "/file-policy.mjs", "/icon.svg", "/manager.mjs", "/page-plan.mjs", "/pdf-engine.mjs", "/stamp-draw.mjs", "/task-deadline.mjs", "/vendor/pdfjs/cmaps/Adobe-CNS1-UCS2.bcmap", "/vendor/pdfjs/cmaps/UniCNS-UTF16-H.bcmap", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/vendor/pdfjs/wasm/qcms_bg.wasm", "/zip-client.mjs"]
+43/43 browser checks PASS
+START page_browser_test
+HOSTED OBSERVED REQUESTS 162 ["/", "/app.css", "/app.mjs", "/bootstrap.mjs", "/document-policy.mjs", "/document-tools.mjs", "/edit-draw.mjs", "/edit-policy.mjs", "/editor.mjs", "/file-policy.mjs", "/icon.svg", "/manager.mjs", "/page-core.mjs", "/page-plan.mjs", "/page-worker.mjs", "/pdf-engine.mjs", "/stamp-draw.mjs", "/task-deadline.mjs", "/vendor/pdf-lib/pdf-lib.mjs", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/zip-client.mjs"]
+B_BROWSER 46/46 PASS
+START edit_browser_test
+HOSTED OBSERVED REQUESTS 167 ["/", "/app.css", "/app.mjs", "/bootstrap.mjs", "/document-policy.mjs", "/document-tools.mjs", "/edit-core.mjs", "/edit-draw.mjs", "/edit-policy.mjs", "/edit-worker.mjs", "/editor.mjs", "/file-policy.mjs", "/icon.svg", "/manager.mjs", "/page-core.mjs", "/page-plan.mjs", "/page-worker.mjs", "/pdf-engine.mjs", "/stamp-draw.mjs", "/task-deadline.mjs", "/vendor/pdf-lib/pdf-lib.mjs", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/zip-client.mjs"]
+C_BROWSER 64/64 PASS
+START document_browser_test
+HOSTED OBSERVED REQUESTS 288 ["/", "/app.css", "/app.mjs", "/bootstrap.mjs", "/document-core.mjs", "/document-policy.mjs", "/document-tools.mjs", "/document-worker.mjs", "/edit-core.mjs", "/edit-draw.mjs", "/edit-policy.mjs", "/editor.mjs", "/file-policy.mjs", "/icon.svg", "/manager.mjs", "/page-core.mjs", "/page-plan.mjs", "/page-worker.mjs", "/pdf-engine.mjs", "/stamp-draw.mjs", "/task-deadline.mjs", "/vendor/jszip/jszip.min.js", "/vendor/pdf-lib/pdf-lib.mjs", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/vendor/pdfjs/wasm/qcms_bg.wasm", "/zip-client.mjs", "/zip-worker.mjs"]
+D_BROWSER 53/53 PASS
+START integration_security_browser_test
+HOSTED E excludes local-only probe routes and SW injection; separate-origin actual checks in e7_hosted_origin_test.py
+E_HOSTED_RESULT 21 PASS
+START f_layout_browser_test
+HOSTED OBSERVED REQUESTS 18 ["/", "/app.css", "/app.mjs", "/bootstrap.mjs", "/document-policy.mjs", "/document-tools.mjs", "/edit-draw.mjs", "/edit-policy.mjs", "/editor.mjs", "/file-policy.mjs", "/icon.svg", "/manager.mjs", "/page-plan.mjs", "/pdf-engine.mjs", "/stamp-draw.mjs", "/task-deadline.mjs", "/vendor/pdfjs/pdf.min.mjs", "/zip-client.mjs"]
+F_LAYOUT_RESULT 46 PASS
+F8_PRODUCTION_SUITE_SUCCESS

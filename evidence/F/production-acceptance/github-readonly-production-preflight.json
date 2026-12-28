@@ -1,0 +1,138 @@
+{
+  "results": [
+    {
+      "ref": "main",
+      "expected": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "actual": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "pass": true
+    },
+    {
+      "ref": "develop/v1-foundation",
+      "expected": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "actual": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "pass": true
+    },
+    {
+      "ref": "develop/v1-page-tools",
+      "expected": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "actual": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "pass": true
+    },
+    {
+      "ref": "develop/v1-content-editor",
+      "expected": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "actual": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "pass": true
+    },
+    {
+      "ref": "develop/v1-document-tools",
+      "expected": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "actual": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "pass": true
+    },
+    {
+      "ref": "develop/v1-integration-security",
+      "expected": "096aa4d23eaf833f386a1364016199a29282b74a",
+      "actual": "096aa4d23eaf833f386a1364016199a29282b74a",
+      "pass": true
+    },
+    {
+      "ref": "develop/v1-e7-pages-preflight",
+      "expected": "99177d72a0583f89c53958d9dddae9d25032ba16",
+      "actual": "99177d72a0583f89c53958d9dddae9d25032ba16",
+      "pass": true
+    },
+    {
+      "ref": "develop/v1-e8-layout",
+      "expected": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+      "actual": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+      "pass": true
+    },
+    {
+      "ref": "develop/v1-release-preparation",
+      "expected": "7a03c4b4e86559dafa1dc3ad166bfe792b9573c3",
+      "actual": "7a03c4b4e86559dafa1dc3ad166bfe792b9573c3",
+      "pass": true
+    }
+  ],
+  "pr": [
+    {
+      "pr": 1,
+      "state": "closed",
+      "draft": true,
+      "merged": true,
+      "head_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "base_sha": "428271475dde7f568793e6d309597c19f8cc1228",
+      "error": false
+    },
+    {
+      "pr": 2,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "base_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "error": false
+    },
+    {
+      "pr": 3,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "base_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "error": false
+    },
+    {
+      "pr": 4,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "base_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "error": false
+    },
+    {
+      "pr": 5,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "096aa4d23eaf833f386a1364016199a29282b74a",
+      "base_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "error": false
+    }
+  ],
+  "runs": [
+    {
+      "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "event": "push",
+      "count": 0,
+      "error": false
+    },
+    {
+      "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "event": "pull_request",
+      "count": 0,
+      "error": false
+    },
+    {
+      "commit_sha": "7a03c4b4e86559dafa1dc3ad166bfe792b9573c3",
+      "event": "push",
+      "count": 0,
+      "error": false
+    },
+    {
+      "commit_sha": "7a03c4b4e86559dafa1dc3ad166bfe792b9573c3",
+      "event": "pull_request",
+      "count": 0,
+      "error": false
+    }
+  ],
+  "compare": {
+    "ahead": 0,
+    "behind": 0,
+    "merge_base": "348dc1a868d67976468bf87582e75cf9bb701d51",
+    "files": 0,
+    "pass": true
+  }
+}
