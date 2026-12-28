@@ -1,0 +1,6 @@
+PASS exact saved Library filename PDF-Tool-Box-V1.0.0-candidate.zip
+PASS saved byte length 2980569
+PASS SHA-256 1c63af28cfe41807338fdc863345574a41cef937900016203d7f19baaef3d04d
+PASS saved Library ZIP byte-identical to independently rebuilt ZIP and existing fixed ZIP.
+Cloud workspace only: no user-device download, upload, replacement or deletion of Library files.
+Initial title-search transfer selected an E8 synthetic PDF instead of intended ZIP; content not opened or used, no Library change. Exact previously saved ZIP recovered by validated backing and Library identity; receipt and hash confirmed. No secret/private identifiers included in public evidence.

@@ -1,0 +1,3 @@
+PASS 254 files 6238154 bytes; max 1312452 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40
+PASS /asset-manifest.json 40221 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40 {"status": 200, "content_type": ["application/json"], "cache_control": ["public, max-age=0, must-revalidate"], "age": []}
+PASS current fixed test manifest and seven response policies; no other origin requested

@@ -65,3 +65,6 @@ Owner 選方案 A，保留專案原始碼著作權與免費網站使用，第三
 
 ### F6 V1.0.0 測試站線上驗收（2026-12-28）
 Owner 已核准並回報固定候選 `348dc1a868d67976468bf87582e75cf9bb701d51` 經既有 Pages 測試專案單次 Direct Upload 完成。本輪僅固定測試 HTTPS origin 唯讀核對，253/253 公開資產與七項標頭、_headers 非公開原文、HTTPS/來源隔離、A–E 功能及 V1 告知/授權版面，合計實際線上瀏覽器 283/283 PASS、0 FAIL。詳 `evidence/F/hosted-acceptance/review-20261228.md` 及逐項證據。固定候選 tree、manifest、ZIP 不變；F 分支僅追加本輪證據與紀錄。E8 0.5.1 實機證據不能直接當成 V1 實機通過，Android 未驗、iPhone/iPad 100 MB 實機邊界未驗，建議 F7 前 owner 新版實機 smoke test。無再次部署、正式專案建立、main 合併或 Actions。F4、F7、F8 獨立授權與 F7/F8 前再核對 JSZip 公告仍維持。正式發布 NO-GO。
+
+### F7 最終發布技術審查（2026-12-28）
+Owner 回報 V1.0.0 Windows Chrome、iPhone Safari、iPad Safari 新版簡易實機複驗各 5/5 PASS（合計 15/15，無異常）。F7 已重新驗證固定候選完整程式樹 218/218 遠端 Blob SHA、main 與候選無分叉（ahead 18, behind 0）、重新建置與既存 ZIP/Library ZIP 逐位元組一致、90/90 單元複驗、npm audit 快照 0、測試站 manifest/七標頭。詳 evidence/F/final-review/review-20261228.md。JSZip CVE-2026-152875 仍無已確認修補版本，應用使用 ZIP 生成不使用公告涉及的解壓路徑；待 owner 明確接受剩餘風險或要求新候選，F8 前再複核。原 Android 與手機/平板 100 MB 實機限制未轉為 PASS。正式候選固定 `348dc1a868d67976468bf87582e75cf9bb701d51` / `fd6cf7c3662a6ed033c4643884d3115117690e6e`，F6/F7 純證據分支不作發布目標。建議 F8 經另行明確核准非 force fast-forward main 到固定候選，事前核對 branch protection/Actions/Pages 設定；若需不同方法或權限，停止並另行核准。F4 實際帳戶 Free/名稱/配額及建立授權仍待，建立若與部署綁定則等 F8。未建立正式資源、未合併 main、未部署。F7 待 owner 明確批准，正式發布 NO-GO。

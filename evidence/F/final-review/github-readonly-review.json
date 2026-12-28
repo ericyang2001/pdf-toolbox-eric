@@ -1,0 +1,2061 @@
+{
+  "refs": [
+    {
+      "ref": "main",
+      "expected": "428271475dde7f568793e6d309597c19f8cc1228",
+      "actual": "428271475dde7f568793e6d309597c19f8cc1228",
+      "pass": true,
+      "error": false
+    },
+    {
+      "ref": "develop/v1-foundation",
+      "expected": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "actual": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "pass": true,
+      "error": false
+    },
+    {
+      "ref": "develop/v1-page-tools",
+      "expected": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "actual": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "pass": true,
+      "error": false
+    },
+    {
+      "ref": "develop/v1-content-editor",
+      "expected": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "actual": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "pass": true,
+      "error": false
+    },
+    {
+      "ref": "develop/v1-document-tools",
+      "expected": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "actual": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "ref": "develop/v1-integration-security",
+      "expected": "096aa4d23eaf833f386a1364016199a29282b74a",
+      "actual": "096aa4d23eaf833f386a1364016199a29282b74a",
+      "pass": true,
+      "error": false
+    },
+    {
+      "ref": "develop/v1-e7-pages-preflight",
+      "expected": "99177d72a0583f89c53958d9dddae9d25032ba16",
+      "actual": "99177d72a0583f89c53958d9dddae9d25032ba16",
+      "pass": true,
+      "error": false
+    },
+    {
+      "ref": "develop/v1-e8-layout",
+      "expected": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+      "actual": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+      "pass": true,
+      "error": false
+    },
+    {
+      "ref": "develop/v1-release-preparation",
+      "expected": "38ec879491c0a95fe265710b1bdf9ab4016593d9",
+      "actual": "38ec879491c0a95fe265710b1bdf9ab4016593d9",
+      "pass": true,
+      "error": false
+    }
+  ],
+  "prs": [
+    {
+      "n": 1,
+      "head": "develop/v1-foundation",
+      "base": "main",
+      "head_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "base_sha": "428271475dde7f568793e6d309597c19f8cc1228",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "pass": true,
+      "error": false
+    },
+    {
+      "n": 2,
+      "head": "develop/v1-page-tools",
+      "base": "develop/v1-foundation",
+      "head_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "base_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "pass": true,
+      "error": false
+    },
+    {
+      "n": 3,
+      "head": "develop/v1-content-editor",
+      "base": "develop/v1-page-tools",
+      "head_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "base_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "pass": true,
+      "error": false
+    },
+    {
+      "n": 4,
+      "head": "develop/v1-document-tools",
+      "base": "develop/v1-content-editor",
+      "head_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "base_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "pass": true,
+      "error": false
+    },
+    {
+      "n": 5,
+      "head": "develop/v1-integration-security",
+      "base": "develop/v1-document-tools",
+      "head_sha": "096aa4d23eaf833f386a1364016199a29282b74a",
+      "base_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "pass": true,
+      "error": false
+    }
+  ],
+  "repository": {
+    "runs": [
+      {
+        "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "event": "push",
+        "total": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "event": "pull_request",
+        "total": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "38ec879491c0a95fe265710b1bdf9ab4016593d9",
+        "event": "push",
+        "total": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "38ec879491c0a95fe265710b1bdf9ab4016593d9",
+        "event": "pull_request",
+        "total": 0,
+        "error": false
+      }
+    ],
+    "meta": {
+      "visibility": "public",
+      "default_branch": "main",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "archived": false
+    }
+  },
+  "comparisons": [
+    {
+      "base": "428271475dde7f568793e6d309597c19f8cc1228",
+      "head": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "status": "ahead",
+      "ahead": 2,
+      "behind": 0,
+      "merge_base": "428271475dde7f568793e6d309597c19f8cc1228",
+      "total": 2,
+      "too_large": null,
+      "files": 29,
+      "error": false
+    },
+    {
+      "base": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "head": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "status": "ahead",
+      "ahead": 1,
+      "behind": 0,
+      "merge_base": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+      "total": 1,
+      "too_large": null,
+      "files": 25,
+      "error": false
+    },
+    {
+      "base": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "head": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "status": "ahead",
+      "ahead": 1,
+      "behind": 0,
+      "merge_base": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+      "total": 1,
+      "too_large": null,
+      "files": 27,
+      "error": false
+    },
+    {
+      "base": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "head": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "status": "ahead",
+      "ahead": 1,
+      "behind": 0,
+      "merge_base": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+      "total": 1,
+      "too_large": null,
+      "files": 34,
+      "error": false
+    },
+    {
+      "base": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "head": "096aa4d23eaf833f386a1364016199a29282b74a",
+      "status": "ahead",
+      "ahead": 1,
+      "behind": 0,
+      "merge_base": "d88a089a0463801714a8d0baf3519397d67d70a8",
+      "total": 1,
+      "too_large": null,
+      "files": 30,
+      "error": false
+    },
+    {
+      "base": "096aa4d23eaf833f386a1364016199a29282b74a",
+      "head": "99177d72a0583f89c53958d9dddae9d25032ba16",
+      "status": "ahead",
+      "ahead": 4,
+      "behind": 0,
+      "merge_base": "096aa4d23eaf833f386a1364016199a29282b74a",
+      "total": 4,
+      "too_large": null,
+      "files": 59,
+      "error": false
+    },
+    {
+      "base": "99177d72a0583f89c53958d9dddae9d25032ba16",
+      "head": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+      "status": "ahead",
+      "ahead": 6,
+      "behind": 0,
+      "merge_base": "99177d72a0583f89c53958d9dddae9d25032ba16",
+      "total": 6,
+      "too_large": null,
+      "files": 45,
+      "error": false
+    },
+    {
+      "base": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+      "head": "94fbb9fc4fb4b7aa97ac1660a318a93738078a5a",
+      "status": "ahead",
+      "ahead": 1,
+      "behind": 0,
+      "merge_base": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+      "total": 1,
+      "too_large": null,
+      "files": 17,
+      "error": false
+    },
+    {
+      "base": "94fbb9fc4fb4b7aa97ac1660a318a93738078a5a",
+      "head": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "status": "ahead",
+      "ahead": 1,
+      "behind": 0,
+      "merge_base": "94fbb9fc4fb4b7aa97ac1660a318a93738078a5a",
+      "total": 1,
+      "too_large": null,
+      "files": 34,
+      "error": false
+    },
+    {
+      "base": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "head": "38ec879491c0a95fe265710b1bdf9ab4016593d9",
+      "status": "ahead",
+      "ahead": 1,
+      "behind": 0,
+      "merge_base": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "total": 1,
+      "too_large": null,
+      "files": 19,
+      "error": false
+    },
+    {
+      "base": "428271475dde7f568793e6d309597c19f8cc1228",
+      "head": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "status": "ahead",
+      "ahead": 18,
+      "behind": 0,
+      "merge_base": "428271475dde7f568793e6d309597c19f8cc1228",
+      "total": 18,
+      "too_large": null,
+      "files": 218,
+      "error": false
+    },
+    {
+      "base": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "head": "38ec879491c0a95fe265710b1bdf9ab4016593d9",
+      "status": "ahead",
+      "ahead": 1,
+      "behind": 0,
+      "merge_base": "348dc1a868d67976468bf87582e75cf9bb701d51",
+      "total": 1,
+      "too_large": null,
+      "files": 19,
+      "error": false
+    }
+  ],
+  "candidate_blob_checks": [
+    {
+      "mode": "100644",
+      "sha": "cb5de627d59b33513c35bdb3614650d7d1a257d8",
+      "path": ".gitignore",
+      "remote": "cb5de627d59b33513c35bdb3614650d7d1a257d8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "50df8ce69f122e9774204b5c1492afc20828d9cb",
+      "path": "COPYRIGHT.md",
+      "remote": "50df8ce69f122e9774204b5c1492afc20828d9cb",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "caa6d43e78ce2088777780519eab15f50b875cfc",
+      "path": "README.md",
+      "remote": "caa6d43e78ce2088777780519eab15f50b875cfc",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "edaa5f43a882138315b7d4bcafa984f3067ec093",
+      "path": "config/isolated-pages.headers",
+      "remote": "edaa5f43a882138315b7d4bcafa984f3067ec093",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "632764a117a087009bd6cd5a8e328ceda27062bc",
+      "path": "docs/F/first-deployment-recovery.md",
+      "remote": "632764a117a087009bd6cd5a8e328ceda27062bc",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "10eabc56485d8e6264ee5bec0a9f0ae35008a2d6",
+      "path": "docs/F/maintenance-page.html",
+      "remote": "10eabc56485d8e6264ee5bec0a9f0ae35008a2d6",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "c0dca65de7c80068e8d919d943407dbffd43c523",
+      "path": "docs/F/owner-license-20261228.md",
+      "remote": "c0dca65de7c80068e8d919d943407dbffd43c523",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "be2f6cb43a83699b4108104d301403be36633ec8",
+      "path": "docs/F/pako-zlib-notice.txt",
+      "remote": "be2f6cb43a83699b4108104d301403be36633ec8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "4d8bc99e360ea5f3c1ccb19d000c8586d6272eb2",
+      "path": "docs/F/pdf-lib-bundled-apache-notice.txt",
+      "remote": "4d8bc99e360ea5f3c1ccb19d000c8586d6272eb2",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d9c4b148b4daa343c4f0657fb48547e1471ab321",
+      "path": "docs/F/privacy-and-guide-draft.md",
+      "remote": "d9c4b148b4daa343c4f0657fb48547e1471ab321",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e4a40a4fa394907814e7ec6bc217e5123791a687",
+      "path": "docs/F/release-gates.md",
+      "remote": "e4a40a4fa394907814e7ec6bc217e5123791a687",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "60daf3cb3c3a1b204694cafb723433b0d9baa6e5",
+      "path": "docs/F/third-party-notice-review.md",
+      "remote": "60daf3cb3c3a1b204694cafb723433b0d9baa6e5",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "96d24868eef5498dc534da4113087209c8c4bc08",
+      "path": "docs/F/v1-scope.md",
+      "remote": "96d24868eef5498dc534da4113087209c8c4bc08",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "6e80e0e8ebeea6b400ec87631e6d8e831a90a6b8",
+      "path": "docs/F/versions-draft.md",
+      "remote": "6e80e0e8ebeea6b400ec87631e6d8e831a90a6b8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "ef29881304bb914538c2d6ec900bb080e3ddbd6e",
+      "path": "docs/browser-pins.json",
+      "remote": "ef29881304bb914538c2d6ec900bb080e3ddbd6e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "44c1b599d780cab7f9669e71798b5fe21b0642fd",
+      "path": "docs/deployment.md",
+      "remote": "44c1b599d780cab7f9669e71798b5fe21b0642fd",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "1feab9cc11e59fa2d7d7c8a4e859b0652ed764f2",
+      "path": "docs/licenses.md",
+      "remote": "1feab9cc11e59fa2d7d7c8a4e859b0652ed764f2",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "78af18259f3c611f5c725c03d4eaec30fa3a974f",
+      "path": "docs/security.md",
+      "remote": "78af18259f3c611f5c725c03d4eaec30fa3a974f",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "path": "evidence/A-browser-tests.txt",
+      "remote": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "3c0ae1f589eec551e3135eaf91f644e3cb8bcff4",
+      "path": "evidence/A-build-manifest.sha256",
+      "remote": "3c0ae1f589eec551e3135eaf91f644e3cb8bcff4",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "a36ad7aa2cce490c92a6bb0e1846866759f156c5",
+      "path": "evidence/A-foundation-review.md",
+      "remote": "a36ad7aa2cce490c92a6bb0e1846866759f156c5",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "c07db71328ac7f57e61416a2d88b86139efd7b0c",
+      "path": "evidence/A-unit-tests.txt",
+      "remote": "c07db71328ac7f57e61416a2d88b86139efd7b0c",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "1abaf24e2767f9d3b773b7d6224647b02cf39b6d",
+      "path": "evidence/A2-review.md",
+      "remote": "1abaf24e2767f9d3b773b7d6224647b02cf39b6d",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "path": "evidence/B-A-regression.txt",
+      "remote": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "path": "evidence/B-browser-tests.txt",
+      "remote": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "6fe754df432b1b2f0f806377e97f1ce83d067076",
+      "path": "evidence/B-build-manifest.sha256",
+      "remote": "6fe754df432b1b2f0f806377e97f1ce83d067076",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "bdb45fc955162b5e6c3f882450f4dc1c0c7b6214",
+      "path": "evidence/B-page-tools-review.md",
+      "remote": "bdb45fc955162b5e6c3f882450f4dc1c0c7b6214",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "ab6c010a1e64097dec6b38c603b16f785d9b1aef",
+      "path": "evidence/B-ui-manager.png",
+      "remote": "ab6c010a1e64097dec6b38c603b16f785d9b1aef",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "1111fac2779dbbb4bd7c1589d83c9a4a46cbc97a",
+      "path": "evidence/B-ui-mobile.png",
+      "remote": "1111fac2779dbbb4bd7c1589d83c9a4a46cbc97a",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "864ad8d669684f3327ea7135ec500c698c4db855",
+      "path": "evidence/B-ui-preview.png",
+      "remote": "864ad8d669684f3327ea7135ec500c698c4db855",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d4cb539d8bea0f4988f38f7c201e961b5f6e49be",
+      "path": "evidence/B-unit-tests.txt",
+      "remote": "d4cb539d8bea0f4988f38f7c201e961b5f6e49be",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "path": "evidence/C-A-regression.txt",
+      "remote": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "path": "evidence/C-B-regression.txt",
+      "remote": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "path": "evidence/C-browser-tests.txt",
+      "remote": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "efca7d4d31d20ada0959ce41031f466beb1afafa",
+      "path": "evidence/C-build-manifest.sha256",
+      "remote": "efca7d4d31d20ada0959ce41031f466beb1afafa",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e929dc73cce0669f7e7e6883c7272186aabc40ae",
+      "path": "evidence/C-content-editor-review.md",
+      "remote": "e929dc73cce0669f7e7e6883c7272186aabc40ae",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f819edbf8e6473b31a6edacf125b6aba1a3f5fba",
+      "path": "evidence/C-ui-editor.png",
+      "remote": "f819edbf8e6473b31a6edacf125b6aba1a3f5fba",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "a8b91bedbf5ff88fe66436b490e34fea73bea132",
+      "path": "evidence/C-ui-mobile.png",
+      "remote": "a8b91bedbf5ff88fe66436b490e34fea73bea132",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dd3946d7e2f6c2a47929dd984bbc256b4f2a7fb",
+      "path": "evidence/C-ui-output.png",
+      "remote": "9dd3946d7e2f6c2a47929dd984bbc256b4f2a7fb",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "048d4225c252f9e9a2e93b44ad9dcbff4adf426e",
+      "path": "evidence/C-unit-tests.txt",
+      "remote": "048d4225c252f9e9a2e93b44ad9dcbff4adf426e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "path": "evidence/D-A-regression.txt",
+      "remote": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "path": "evidence/D-B-regression.txt",
+      "remote": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "path": "evidence/D-C-regression.txt",
+      "remote": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "11720315cdf2771266ea742f8ada299747325c36",
+      "path": "evidence/D-browser-tests.txt",
+      "remote": "11720315cdf2771266ea742f8ada299747325c36",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "b4f9c814e6f36d1a90e4603b4d45983b4d86ae03",
+      "path": "evidence/D-build-manifest.sha256",
+      "remote": "b4f9c814e6f36d1a90e4603b4d45983b4d86ae03",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e3d30b99f229f40063b5066f593dd99646082b17",
+      "path": "evidence/D-document-tools-review.md",
+      "remote": "e3d30b99f229f40063b5066f593dd99646082b17",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "ecf200faffde127b3e8b4ff4d0be1b6627b8959e",
+      "path": "evidence/D-npm-audit.json",
+      "remote": "ecf200faffde127b3e8b4ff4d0be1b6627b8959e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "df43d67da2f76041a1aaa5c831f2f0bcba063fb0",
+      "path": "evidence/D-ui-compress.jpg",
+      "remote": "df43d67da2f76041a1aaa5c831f2f0bcba063fb0",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "83d15f1e91f5cdc86cd834bdcb0d70f8b8efa5fb",
+      "path": "evidence/D-ui-convert.png",
+      "remote": "83d15f1e91f5cdc86cd834bdcb0d70f8b8efa5fb",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f5867494434f186087e0e494fcd56f4037c2eb1f",
+      "path": "evidence/D-ui-mobile.png",
+      "remote": "f5867494434f186087e0e494fcd56f4037c2eb1f",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "2e961a4e7db2fcffa6188283ad42b78a95db932e",
+      "path": "evidence/D-ui-stamp.png",
+      "remote": "2e961a4e7db2fcffa6188283ad42b78a95db932e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "beb7c1842073623f9e80572245002529010b5a39",
+      "path": "evidence/D-unit-tests.txt",
+      "remote": "beb7c1842073623f9e80572245002529010b5a39",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "path": "evidence/E-A-regression.txt",
+      "remote": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "path": "evidence/E-B-regression.txt",
+      "remote": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "path": "evidence/E-C-regression.txt",
+      "remote": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "11720315cdf2771266ea742f8ada299747325c36",
+      "path": "evidence/E-D-regression.txt",
+      "remote": "11720315cdf2771266ea742f8ada299747325c36",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "b439f37a143905626fe432550798d35a8134e545",
+      "path": "evidence/E-build-manifest.sha256",
+      "remote": "b439f37a143905626fe432550798d35a8134e545",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "ee524d7cdd886b40996eb61ee094b2fb6dab4807",
+      "path": "evidence/E-integration-browser.txt",
+      "remote": "ee524d7cdd886b40996eb61ee094b2fb6dab4807",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "bbbdcbaf8bc41275a2a33cc2d5ffad614f476862",
+      "path": "evidence/E-integration-security-review.md",
+      "remote": "bbbdcbaf8bc41275a2a33cc2d5ffad614f476862",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "ecf200faffde127b3e8b4ff4d0be1b6627b8959e",
+      "path": "evidence/E-npm-audit.json",
+      "remote": "ecf200faffde127b3e8b4ff4d0be1b6627b8959e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "5713115111007da4b8f2678f628c188d8f31cfb6",
+      "path": "evidence/E-unit-tests.txt",
+      "remote": "5713115111007da4b8f2678f628c188d8f31cfb6",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e2f165784ef45fdc6b0c85bc4b388df671512a98",
+      "path": "evidence/E7/audit.json",
+      "remote": "e2f165784ef45fdc6b0c85bc4b388df671512a98",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "path": "evidence/E7/browser.log",
+      "remote": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "11720315cdf2771266ea742f8ada299747325c36",
+      "path": "evidence/E7/document_browser.log",
+      "remote": "11720315cdf2771266ea742f8ada299747325c36",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "path": "evidence/E7/edit_browser.log",
+      "remote": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "path": "evidence/E7/fabric-cleanup/A-browser.txt",
+      "remote": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "path": "evidence/E7/fabric-cleanup/B-browser.txt",
+      "remote": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "path": "evidence/E7/fabric-cleanup/C-browser.txt",
+      "remote": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "11720315cdf2771266ea742f8ada299747325c36",
+      "path": "evidence/E7/fabric-cleanup/D-browser.txt",
+      "remote": "11720315cdf2771266ea742f8ada299747325c36",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "0d8ccaa16a5420d4bc0d8b1bda4b622b3077caef",
+      "path": "evidence/E7/fabric-cleanup/E-browser.txt",
+      "remote": "0d8ccaa16a5420d4bc0d8b1bda4b622b3077caef",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "ad020de2e73010fc57167e7723ad467bb8c54f6e",
+      "path": "evidence/E7/fabric-cleanup/E-initial-engine-unavailable.txt",
+      "remote": "ad020de2e73010fc57167e7723ad467bb8c54f6e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "17097149a739ff4137530f010eb77cef02dc0913",
+      "path": "evidence/E7/fabric-cleanup/npm-audit.json",
+      "remote": "17097149a739ff4137530f010eb77cef02dc0913",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d43eaf62e4044540a5cb95fa537e4cc3e317d2ea",
+      "path": "evidence/E7/fabric-cleanup/offline-validation.txt",
+      "remote": "d43eaf62e4044540a5cb95fa537e4cc3e317d2ea",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "c8f54ae5035fa1ccc4a2758420c23611dd5def28",
+      "path": "evidence/E7/fabric-cleanup/review.md",
+      "remote": "c8f54ae5035fa1ccc4a2758420c23611dd5def28",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "41d85af6b3f8723fd1d7784024e687eb9ce52748",
+      "path": "evidence/E7/fabric-cleanup/unit.txt",
+      "remote": "41d85af6b3f8723fd1d7784024e687eb9ce52748",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "21f25716278909669e64b36a783e6d76973428e2",
+      "path": "evidence/E7/hosted-acceptance/assets-prefix.txt",
+      "remote": "21f25716278909669e64b36a783e6d76973428e2",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d37b16e4323f6a3511dc1c7680564404c5b06753",
+      "path": "evidence/E7/hosted-acceptance/assets-resume.txt",
+      "remote": "d37b16e4323f6a3511dc1c7680564404c5b06753",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "168214b079511a5c55c65c1324f90a2acd087597",
+      "path": "evidence/E7/hosted-acceptance/hosted-browser.txt",
+      "remote": "168214b079511a5c55c65c1324f90a2acd087597",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "80ad5bd5e44ad11ac4c68c230cdfe5d958c05699",
+      "path": "evidence/E7/hosted-acceptance/hosted-document_browser.txt",
+      "remote": "80ad5bd5e44ad11ac4c68c230cdfe5d958c05699",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "413a1a68a57bd6e73b6ded895a3bf164fb049d4e",
+      "path": "evidence/E7/hosted-acceptance/hosted-edit_browser.txt",
+      "remote": "413a1a68a57bd6e73b6ded895a3bf164fb049d4e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d5954dc05d2b1d22b11d1b93a3f78612c495135e",
+      "path": "evidence/E7/hosted-acceptance/hosted-integration_security_browser.txt",
+      "remote": "d5954dc05d2b1d22b11d1b93a3f78612c495135e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "44585c5240ba51c19d4c70cdf15b8038ab1202dd",
+      "path": "evidence/E7/hosted-acceptance/hosted-page_browser.txt",
+      "remote": "44585c5240ba51c19d4c70cdf15b8038ab1202dd",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "b827779117da0bfd15ce5b4917179a32bbaf71dd",
+      "path": "evidence/E7/hosted-acceptance/initial-browser-certificate-error.txt",
+      "remote": "b827779117da0bfd15ce5b4917179a32bbaf71dd",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "59d5d6f9cdaec9332eb9e07b39850198ae5ab9cb",
+      "path": "evidence/E7/hosted-acceptance/initial-http-403.txt",
+      "remote": "59d5d6f9cdaec9332eb9e07b39850198ae5ab9cb",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "path": "evidence/E7/hosted-acceptance/local-browser.txt",
+      "remote": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "11720315cdf2771266ea742f8ada299747325c36",
+      "path": "evidence/E7/hosted-acceptance/local-document_browser.txt",
+      "remote": "11720315cdf2771266ea742f8ada299747325c36",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "path": "evidence/E7/hosted-acceptance/local-edit_browser.txt",
+      "remote": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "0d8ccaa16a5420d4bc0d8b1bda4b622b3077caef",
+      "path": "evidence/E7/hosted-acceptance/local-integration.txt",
+      "remote": "0d8ccaa16a5420d4bc0d8b1bda4b622b3077caef",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "path": "evidence/E7/hosted-acceptance/local-page_browser.txt",
+      "remote": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "7a2dc20aed0cbd218225f56ba2c9730a48ba8f29",
+      "path": "evidence/E7/hosted-acceptance/origin.txt",
+      "remote": "7a2dc20aed0cbd218225f56ba2c9730a48ba8f29",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e273a6274fce612e4ba8df7a2d47f021d3042781",
+      "path": "evidence/E7/hosted-acceptance/package-guard.txt",
+      "remote": "e273a6274fce612e4ba8df7a2d47f021d3042781",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e32920ee2d0d9351fd7787b49043e6286fb3bce1",
+      "path": "evidence/E7/hosted-acceptance/review.md",
+      "remote": "e32920ee2d0d9351fd7787b49043e6286fb3bce1",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "04c66365aa1ab39fe42ef33245db3afc6c8784fb",
+      "path": "evidence/E7/hosted-acceptance/unit.txt",
+      "remote": "04c66365aa1ab39fe42ef33245db3afc6c8784fb",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "8f25452792c235035c46c5add0d0d6a5959071d6",
+      "path": "evidence/E7/hosted-acceptance/verifier-offline.txt",
+      "remote": "8f25452792c235035c46c5add0d0d6a5959071d6",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "496ac3e78f2c7f63ad3cc742dc92db3814183112",
+      "path": "evidence/E7/integration_security_browser.log",
+      "remote": "496ac3e78f2c7f63ad3cc742dc92db3814183112",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f3b863f80d33ce4b203dd44b859aa9de2afe5f68",
+      "path": "evidence/E7/live-preflight/no-network-default.txt",
+      "remote": "f3b863f80d33ce4b203dd44b859aa9de2afe5f68",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "a03cfabbdcc7365411fb29b21964048871762120",
+      "path": "evidence/E7/live-preflight/offline-tests.txt",
+      "remote": "a03cfabbdcc7365411fb29b21964048871762120",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "367ff1d57f63a9fc22967889a199ec32fc10cf3a",
+      "path": "evidence/E7/live-preflight/review.md",
+      "remote": "367ff1d57f63a9fc22967889a199ec32fc10cf3a",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "5b8b3813ab213757f04255dbb819365a77a1e1b2",
+      "path": "evidence/E7/live-preflight/unit.txt",
+      "remote": "5b8b3813ab213757f04255dbb819365a77a1e1b2",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "ecf200faffde127b3e8b4ff4d0be1b6627b8959e",
+      "path": "evidence/E7/omit.json",
+      "remote": "ecf200faffde127b3e8b4ff4d0be1b6627b8959e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "path": "evidence/E7/page_browser.log",
+      "remote": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "c817e1d9ab6f780c99235eb0234091ee63301784",
+      "path": "evidence/E7/review.md",
+      "remote": "c817e1d9ab6f780c99235eb0234091ee63301784",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e3ab60aff316bce431f1304f00f48cf5e4fd2efe",
+      "path": "evidence/E7/unit.txt",
+      "remote": "e3ab60aff316bce431f1304f00f48cf5e4fd2efe",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d7e890034d20a6ca1acadefeb1a1bd98ef920042",
+      "path": "evidence/E8/E-owner-closure-20261228.md",
+      "remote": "d7e890034d20a6ca1acadefeb1a1bd98ef920042",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "4532a6b50979ebba6709a024d9c490c6ed2f35ff",
+      "path": "evidence/E8/E8-final-review-20261228.md",
+      "remote": "4532a6b50979ebba6709a024d9c490c6ed2f35ff",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "b06598e3edc569ecabccdf51cfe74a39e0b43653",
+      "path": "evidence/E8/hosted-acceptance/asset-reconciliation.txt",
+      "remote": "b06598e3edc569ecabccdf51cfe74a39e0b43653",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "3d8462a19386aac7547670da798fda92d94fbe1b",
+      "path": "evidence/E8/hosted-acceptance/asset-review.md",
+      "remote": "3d8462a19386aac7547670da798fda92d94fbe1b",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "11e894b56e8e052272ba1fabfd54d65a3fc8ed0f",
+      "path": "evidence/E8/hosted-acceptance/assets-prefix.txt",
+      "remote": "11e894b56e8e052272ba1fabfd54d65a3fc8ed0f",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "14666d29abb4644f625a99fa1b470c244bd4fbe9",
+      "path": "evidence/E8/hosted-acceptance/assets-resume.txt",
+      "remote": "14666d29abb4644f625a99fa1b470c244bd4fbe9",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d74d6a4502257a35517ca2cc306f4a60415aa39f",
+      "path": "evidence/E8/hosted-acceptance/batched-verifier-offline.py",
+      "remote": "d74d6a4502257a35517ca2cc306f4a60415aa39f",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "4ececc8353ad6d7281322a1651cdd18ac18b4cdf",
+      "path": "evidence/E8/hosted-acceptance/batched-verifier-offline.txt",
+      "remote": "4ececc8353ad6d7281322a1651cdd18ac18b4cdf",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f89b135d1433f6ed4ede50bbcb530ae838c6bedc",
+      "path": "evidence/E8/hosted-acceptance/batched-verifier.py",
+      "remote": "f89b135d1433f6ed4ede50bbcb530ae838c6bedc",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "041d80093a33c4998d371a6c4f43a94146c6b68e",
+      "path": "evidence/E8/hosted-acceptance/browser-summary.md",
+      "remote": "041d80093a33c4998d371a6c4f43a94146c6b68e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "85125954b9e849a52ddf7a9720ffd3755a97f6c3",
+      "path": "evidence/E8/hosted-acceptance/browser.txt",
+      "remote": "85125954b9e849a52ddf7a9720ffd3755a97f6c3",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "2cfd326d03c253f0c874a2a5933d543898a93958",
+      "path": "evidence/E8/hosted-acceptance/document_browser.txt",
+      "remote": "2cfd326d03c253f0c874a2a5933d543898a93958",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "84b2a629916d60f4ec534fea3ff2b9afad191ebc",
+      "path": "evidence/E8/hosted-acceptance/e8_layout_browser.txt",
+      "remote": "84b2a629916d60f4ec534fea3ff2b9afad191ebc",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "25f555f2ff635a1bc299b52aff9f3cf9a62caf99",
+      "path": "evidence/E8/hosted-acceptance/edit_browser.txt",
+      "remote": "25f555f2ff635a1bc299b52aff9f3cf9a62caf99",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f043f2b00e2aac156e9b44e7757127909caba825",
+      "path": "evidence/E8/hosted-acceptance/integration_security_browser.txt",
+      "remote": "f043f2b00e2aac156e9b44e7757127909caba825",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "724621263b3bd8af2f1e07d1ffc7b5788658e708",
+      "path": "evidence/E8/hosted-acceptance/origin.txt",
+      "remote": "724621263b3bd8af2f1e07d1ffc7b5788658e708",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "a30d508577093c236f1f569297b6f7c099dbd3be",
+      "path": "evidence/E8/hosted-acceptance/page_browser.txt",
+      "remote": "a30d508577093c236f1f569297b6f7c099dbd3be",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "path": "evidence/E8/layout/browser.txt",
+      "remote": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "11720315cdf2771266ea742f8ada299747325c36",
+      "path": "evidence/E8/layout/document_browser.txt",
+      "remote": "11720315cdf2771266ea742f8ada299747325c36",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "path": "evidence/E8/layout/edit_browser.txt",
+      "remote": "d0e5f68a1c06d9f2f47d351c457f348c623886c8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "160ea77f3230ebaf9b18eaff5cc5e5622148b26e",
+      "path": "evidence/E8/layout/integration_security_browser.txt",
+      "remote": "160ea77f3230ebaf9b18eaff5cc5e5622148b26e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "17097149a739ff4137530f010eb77cef02dc0913",
+      "path": "evidence/E8/layout/npm-audit.json",
+      "remote": "17097149a739ff4137530f010eb77cef02dc0913",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "cab944e52beb1b6a409ff0a74e9203935aeef546",
+      "path": "evidence/E8/layout/package.txt",
+      "remote": "cab944e52beb1b6a409ff0a74e9203935aeef546",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "path": "evidence/E8/layout/page_browser.txt",
+      "remote": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "a13d1795c3c6a6f3c79921de5ce696eedba7f6c0",
+      "path": "evidence/E8/layout/rebuild.txt",
+      "remote": "a13d1795c3c6a6f3c79921de5ce696eedba7f6c0",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "89cd299ab76de0b9cc06bc742eb80e876d8c70c1",
+      "path": "evidence/E8/layout/review.md",
+      "remote": "89cd299ab76de0b9cc06bc742eb80e876d8c70c1",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9d060cb7538c30286eb6807dc4c8b490c9689b07",
+      "path": "evidence/E8/layout/ui.txt",
+      "remote": "9d060cb7538c30286eb6807dc4c8b490c9689b07",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "2b3713c6b4f4b4d63f16487ca5582c84550b962d",
+      "path": "evidence/E8/layout/unit.txt",
+      "remote": "2b3713c6b4f4b4d63f16487ca5582c84550b962d",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "a3cae11cfbf4f706ddeda11701d758cb33c2458f",
+      "path": "evidence/E8/layout/verifier.txt",
+      "remote": "a3cae11cfbf4f706ddeda11701d758cb33c2458f",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "69e26f9db05c46a6934de7d6f0d6e0aa414dee2b",
+      "path": "evidence/E8/physical-device/desktop-iphone-owner-report-20261228.md",
+      "remote": "69e26f9db05c46a6934de7d6f0d6e0aa414dee2b",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "eab00ac12b72a3b7dc17117c2ac23c7de184a96a",
+      "path": "evidence/E8/physical-device/ipad-owner-report-20261228.md",
+      "remote": "eab00ac12b72a3b7dc17117c2ac23c7de184a96a",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d6d6ffe13ab7c8185d2a4333d298c3c98e4d97e7",
+      "path": "evidence/E8/physical-device/ipad-plan-android-availability-20261228.md",
+      "remote": "d6d6ffe13ab7c8185d2a4333d298c3c98e4d97e7",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "73bec5175254ff2291a692498799e42ad428466f",
+      "path": "evidence/F/preflight/build.txt",
+      "remote": "73bec5175254ff2291a692498799e42ad428466f",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "2b48db9e177ad7259ecdb5e207c89dbaa400bbef",
+      "path": "evidence/F/preflight/integration-chromium.txt",
+      "remote": "2b48db9e177ad7259ecdb5e207c89dbaa400bbef",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "17097149a739ff4137530f010eb77cef02dc0913",
+      "path": "evidence/F/preflight/npm-audit.json",
+      "remote": "17097149a739ff4137530f010eb77cef02dc0913",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "a58069d43aff449a2de76ca2cee05fc35cc61c45",
+      "path": "evidence/F/preflight/package-guard.txt",
+      "remote": "a58069d43aff449a2de76ca2cee05fc35cc61c45",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "20b0edb81dd2bafe03ee0ce88db73fb86484a380",
+      "path": "evidence/F/preflight/review.md",
+      "remote": "20b0edb81dd2bafe03ee0ce88db73fb86484a380",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "0e02a260bb0cd6f8a61ea95ed8c3f62cfb005d11",
+      "path": "evidence/F/preflight/unit.txt",
+      "remote": "0e02a260bb0cd6f8a61ea95ed8c3f62cfb005d11",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "eb62234fa7607b38f5bc88a6a472f7a5e8dff88a",
+      "path": "evidence/F/preflight/verifier-guard.txt",
+      "remote": "eb62234fa7607b38f5bc88a6a472f7a5e8dff88a",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "path": "evidence/F/v1-candidate/browser_test.txt",
+      "remote": "9dab2b99dac22966ef81cc10d1e2d4d29d945e42",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "5d5a87f63de4fb6ece10aff080a703df5e465f70",
+      "path": "evidence/F/v1-candidate/build.txt",
+      "remote": "5d5a87f63de4fb6ece10aff080a703df5e465f70",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "11720315cdf2771266ea742f8ada299747325c36",
+      "path": "evidence/F/v1-candidate/document_browser_test.txt",
+      "remote": "11720315cdf2771266ea742f8ada299747325c36",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "8afe86aea925216e3590a5256705e3dc3a59e3f9",
+      "path": "evidence/F/v1-candidate/edit_browser_test.txt",
+      "remote": "8afe86aea925216e3590a5256705e3dc3a59e3f9",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "5ee8a38399524913eafbbb65bc492032fa3c8978",
+      "path": "evidence/F/v1-candidate/f_layout_browser_test.txt",
+      "remote": "5ee8a38399524913eafbbb65bc492032fa3c8978",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "196ea345f84b1447611e0e2acbf81011b89f56f5",
+      "path": "evidence/F/v1-candidate/integration_security_browser_test.txt",
+      "remote": "196ea345f84b1447611e0e2acbf81011b89f56f5",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "7b6856aecdf18bc7c10440e34ff4494622093636",
+      "path": "evidence/F/v1-candidate/maintenance-sha256.txt",
+      "remote": "7b6856aecdf18bc7c10440e34ff4494622093636",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "17097149a739ff4137530f010eb77cef02dc0913",
+      "path": "evidence/F/v1-candidate/npm-audit.json",
+      "remote": "17097149a739ff4137530f010eb77cef02dc0913",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f7ed8b6812dd61cde5843fa1e78902a09ed5684a",
+      "path": "evidence/F/v1-candidate/package.txt",
+      "remote": "f7ed8b6812dd61cde5843fa1e78902a09ed5684a",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "path": "evidence/F/v1-candidate/page_browser_test.txt",
+      "remote": "9b7eb98b45a1aee3ba8f3db99dbf267556b60994",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f7ed8b6812dd61cde5843fa1e78902a09ed5684a",
+      "path": "evidence/F/v1-candidate/rebuild-package.txt",
+      "remote": "f7ed8b6812dd61cde5843fa1e78902a09ed5684a",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "5d5a87f63de4fb6ece10aff080a703df5e465f70",
+      "path": "evidence/F/v1-candidate/rebuild.txt",
+      "remote": "5d5a87f63de4fb6ece10aff080a703df5e465f70",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "beb6b91518a6102ad4ef8f8bf6a1c2c7eb6071d7",
+      "path": "evidence/F/v1-candidate/restore.txt",
+      "remote": "beb6b91518a6102ad4ef8f8bf6a1c2c7eb6071d7",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d1371f6b7d9234ed7532869d62f3e1147f4cb8dc",
+      "path": "evidence/F/v1-candidate/review-20261228.md",
+      "remote": "d1371f6b7d9234ed7532869d62f3e1147f4cb8dc",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "4dbc65822e4cf31c8c0a486910c62018accfcca7",
+      "path": "evidence/F/v1-candidate/test-origin-readonly.txt",
+      "remote": "4dbc65822e4cf31c8c0a486910c62018accfcca7",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f23f992b6668ce03cde65cbadba9dd8a3a1d2e05",
+      "path": "evidence/F/v1-candidate/unit.txt",
+      "remote": "f23f992b6668ce03cde65cbadba9dd8a3a1d2e05",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e2bde6c5535baf90936362280b1210fc160acb2c",
+      "path": "evidence/F/v1-candidate/verifier.txt",
+      "remote": "e2bde6c5535baf90936362280b1210fc160acb2c",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "5d094c7e0cf750b4839dc9a2f9d83537d40b029e",
+      "path": "evidence/browser-assets.sha256",
+      "remote": "5d094c7e0cf750b4839dc9a2f9d83537d40b029e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "ecf200faffde127b3e8b4ff4d0be1b6627b8959e",
+      "path": "evidence/npm-audit.json",
+      "remote": "ecf200faffde127b3e8b4ff4d0be1b6627b8959e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "5d1f95d52e3110d3b59d8f73a8d450ca5ac8e506",
+      "path": "evidence/package-lock.sha256",
+      "remote": "5d1f95d52e3110d3b59d8f73a8d450ca5ac8e506",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d1656568473d558a36ea35cf1004a6e39fd4545e",
+      "path": "evidence/ui-home.png",
+      "remote": "d1656568473d558a36ea35cf1004a6e39fd4545e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "1e4d878062e0f68e3ea0efe790f9cfcf8ae78a40",
+      "path": "evidence/ui-mobile.png",
+      "remote": "1e4d878062e0f68e3ea0efe790f9cfcf8ae78a40",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "a91d43f35ea6f8745d356ee7b59e232354924356",
+      "path": "evidence/ui-viewer.png",
+      "remote": "a91d43f35ea6f8745d356ee7b59e232354924356",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "7d2559115c35d87a66ef5335878ad8a0c86c48d8",
+      "path": "package-lock.json",
+      "remote": "7d2559115c35d87a66ef5335878ad8a0c86c48d8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e6db5949109db8f060d78c7b02403516b4322c69",
+      "path": "package.json",
+      "remote": "e6db5949109db8f060d78c7b02403516b4322c69",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f368fcf285b90eba9fffe6e873b656f2b4553ef8",
+      "path": "scripts/build.mjs",
+      "remote": "f368fcf285b90eba9fffe6e873b656f2b4553ef8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "0923165bad189a28405c668e6e3e3d366ca88c20",
+      "path": "scripts/e7_live_verify.py",
+      "remote": "0923165bad189a28405c668e6e3e3d366ca88c20",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "56fedd5e7daf837ee75e9e10bc8d99453775c906",
+      "path": "scripts/e7_verify.py",
+      "remote": "56fedd5e7daf837ee75e9e10bc8d99453775c906",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "c2ae35ce10f715cd972ab03412b2640f603457e0",
+      "path": "scripts/e8_live_verify.py",
+      "remote": "c2ae35ce10f715cd972ab03412b2640f603457e0",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f92c28727e5df6e03aad0cf1168948ce32c02c89",
+      "path": "scripts/e8_verify.py",
+      "remote": "f92c28727e5df6e03aad0cf1168948ce32c02c89",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "a079b9bc5717e8f9a93c8c8d053304eff05bc9c6",
+      "path": "scripts/f_live_verify.py",
+      "remote": "a079b9bc5717e8f9a93c8c8d053304eff05bc9c6",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "3e063b8d96a61bf7be8746e061ffef6df5881bcc",
+      "path": "scripts/f_verify.py",
+      "remote": "3e063b8d96a61bf7be8746e061ffef6df5881bcc",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "4bdafb517baa33bbf8247fab3040615263587181",
+      "path": "src/app.css",
+      "remote": "4bdafb517baa33bbf8247fab3040615263587181",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "1086d3678b6cd86da18c918ca8e53a20a22b749a",
+      "path": "src/app.mjs",
+      "remote": "1086d3678b6cd86da18c918ca8e53a20a22b749a",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "496f2995f33e436194f24ee7c1ea48b942c2036c",
+      "path": "src/bootstrap.mjs",
+      "remote": "496f2995f33e436194f24ee7c1ea48b942c2036c",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9639dc3da0677af892882f0048f17229016b7d2c",
+      "path": "src/document-core.mjs",
+      "remote": "9639dc3da0677af892882f0048f17229016b7d2c",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9f6c259d334b737564b89dfec66ccc185d901b26",
+      "path": "src/document-policy.mjs",
+      "remote": "9f6c259d334b737564b89dfec66ccc185d901b26",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d2a842318aa6e6a886e5027ac1dfa2a0c83cb5e8",
+      "path": "src/document-tools.mjs",
+      "remote": "d2a842318aa6e6a886e5027ac1dfa2a0c83cb5e8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "5f1bd7834146a2393176d608057ee3834d9460df",
+      "path": "src/document-worker.mjs",
+      "remote": "5f1bd7834146a2393176d608057ee3834d9460df",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "cc73429566b4ada33f13811f07432b4142ba4f26",
+      "path": "src/edit-core.mjs",
+      "remote": "cc73429566b4ada33f13811f07432b4142ba4f26",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "eaf119b05c87ff8154588eff4e9a3636e6635bd8",
+      "path": "src/edit-draw.mjs",
+      "remote": "eaf119b05c87ff8154588eff4e9a3636e6635bd8",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "8ad373a3a8ef035a28cda3afee996b704d0b8ca5",
+      "path": "src/edit-policy.mjs",
+      "remote": "8ad373a3a8ef035a28cda3afee996b704d0b8ca5",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9d9f0b662093bd1fe2b7ac35a37dd8f911959326",
+      "path": "src/edit-worker.mjs",
+      "remote": "9d9f0b662093bd1fe2b7ac35a37dd8f911959326",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "5b6ab82a3ca076aee981337600fbafc4e77ffe2b",
+      "path": "src/editor.mjs",
+      "remote": "5b6ab82a3ca076aee981337600fbafc4e77ffe2b",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "ae9ce52bb4163f45ed144ef02d6236f4fc3a52a0",
+      "path": "src/file-policy.mjs",
+      "remote": "ae9ce52bb4163f45ed144ef02d6236f4fc3a52a0",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "7640bf3705c1eeb522c63a798f5d7247f935d6bf",
+      "path": "src/icon.svg",
+      "remote": "7640bf3705c1eeb522c63a798f5d7247f935d6bf",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "88a1477530aaff877e387c7c424ff5132a771e9d",
+      "path": "src/index.html",
+      "remote": "88a1477530aaff877e387c7c424ff5132a771e9d",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "666d5e428c6efd86e3cfdfcaaa65bad5b0cf53f6",
+      "path": "src/manager.mjs",
+      "remote": "666d5e428c6efd86e3cfdfcaaa65bad5b0cf53f6",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "40bb5a6175e6aa1faa40170fb49d478c5a3ba20e",
+      "path": "src/page-core.mjs",
+      "remote": "40bb5a6175e6aa1faa40170fb49d478c5a3ba20e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "4b0f2faca080aa18cec8776c7df6c15b08b7d26a",
+      "path": "src/page-plan.mjs",
+      "remote": "4b0f2faca080aa18cec8776c7df6c15b08b7d26a",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "6075cbb70f888b7f46b38b5341b73c9ce56d5cb3",
+      "path": "src/page-worker.mjs",
+      "remote": "6075cbb70f888b7f46b38b5341b73c9ce56d5cb3",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "743116503b9b03ec23b6c3da21d97c0374676029",
+      "path": "src/pdf-engine.mjs",
+      "remote": "743116503b9b03ec23b6c3da21d97c0374676029",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "c583d2a1d8053a012f506c3bd5e624567b9e6271",
+      "path": "src/stamp-draw.mjs",
+      "remote": "c583d2a1d8053a012f506c3bd5e624567b9e6271",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "597ab95891f7dd6f9b0fbe46d1bd14fb37b32893",
+      "path": "src/task-deadline.mjs",
+      "remote": "597ab95891f7dd6f9b0fbe46d1bd14fb37b32893",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "0ea5813586e08ffa2d2cb52afbf8cbd2b70a4195",
+      "path": "src/zip-client.mjs",
+      "remote": "0ea5813586e08ffa2d2cb52afbf8cbd2b70a4195",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "a131e32614436e2b096d86980242a82e568ec4c7",
+      "path": "src/zip-worker.mjs",
+      "remote": "a131e32614436e2b096d86980242a82e568ec4c7",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "77c6959706965eb27c18dc9a3aa454a101d5ba81",
+      "path": "tests/browser_test.py",
+      "remote": "77c6959706965eb27c18dc9a3aa454a101d5ba81",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e69491f309e797ef9c205ce290b9fe5e832e1bf6",
+      "path": "tests/document-tools.test.mjs",
+      "remote": "e69491f309e797ef9c205ce290b9fe5e832e1bf6",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "1d8aaf6b22113ff9db94aa932cbaf2d90f1af114",
+      "path": "tests/document_browser_test.py",
+      "remote": "1d8aaf6b22113ff9db94aa932cbaf2d90f1af114",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "df64392faa663d06afb54c0683c59c3e704801d9",
+      "path": "tests/e7_hosted_origin_test.py",
+      "remote": "df64392faa663d06afb54c0683c59c3e704801d9",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "eb8a7e8e9955f13086e12ebca04057f340e1b27d",
+      "path": "tests/e7_hosted_support.py",
+      "remote": "eb8a7e8e9955f13086e12ebca04057f340e1b27d",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "efbd9fae18ce4221a7975700bd44c013f8a58104",
+      "path": "tests/e7_live_verify_offline.py",
+      "remote": "efbd9fae18ce4221a7975700bd44c013f8a58104",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "9659a3b67814d25e0928290fedde8cdfba0c9b30",
+      "path": "tests/e7_offline.py",
+      "remote": "9659a3b67814d25e0928290fedde8cdfba0c9b30",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "6a4b2a4a3bc8ab0327e94fd91dbcef5885f012a5",
+      "path": "tests/e8_layout_browser_test.py",
+      "remote": "6a4b2a4a3bc8ab0327e94fd91dbcef5885f012a5",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "88f14277753fcc8384a23bb747c15238d1b5de83",
+      "path": "tests/edit-tools.test.mjs",
+      "remote": "88f14277753fcc8384a23bb747c15238d1b5de83",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f84a470b89909103414f5405becdaa8dfa975c68",
+      "path": "tests/edit_browser_test.py",
+      "remote": "f84a470b89909103414f5405becdaa8dfa975c68",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "e6b056ef1cabc15b02d5fb611fad95de223d267e",
+      "path": "tests/f-release-policy.test.mjs",
+      "remote": "e6b056ef1cabc15b02d5fb611fad95de223d267e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "b31fe14248bf5c7ab1caf998c46c24e41a609f8d",
+      "path": "tests/f-zip-boundary.test.mjs",
+      "remote": "b31fe14248bf5c7ab1caf998c46c24e41a609f8d",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "d2a216c5bdb05de6f5286589921964e52d5bc02e",
+      "path": "tests/f_layout_browser_test.py",
+      "remote": "d2a216c5bdb05de6f5286589921964e52d5bc02e",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "2f07a0f14d31c5009666c7f488a5f640ba03668c",
+      "path": "tests/f_release_verifier_offline.py",
+      "remote": "2f07a0f14d31c5009666c7f488a5f640ba03668c",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "0b6f3fb233599130e6c5956efdbfc11d016f631d",
+      "path": "tests/integration-security.test.mjs",
+      "remote": "0b6f3fb233599130e6c5956efdbfc11d016f631d",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f4b31f309d243cf55242bacfe6b7c748ffe4aa47",
+      "path": "tests/integration_security_browser_test.py",
+      "remote": "f4b31f309d243cf55242bacfe6b7c748ffe4aa47",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "bcd00a9af631867a66c32d9b5ce3d9976af8cce9",
+      "path": "tests/page-tools.test.mjs",
+      "remote": "bcd00a9af631867a66c32d9b5ce3d9976af8cce9",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "7ab2b774aa821e376e3e05adf927b8f94f470e58",
+      "path": "tests/page_browser_test.py",
+      "remote": "7ab2b774aa821e376e3e05adf927b8f94f470e58",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "f32ca8fb34e0868dd1a5d207530fff697c4d8db3",
+      "path": "tests/policy.test.mjs",
+      "remote": "f32ca8fb34e0868dd1a5d207530fff697c4d8db3",
+      "pass": true,
+      "error": false
+    },
+    {
+      "mode": "100644",
+      "sha": "24dd844c2faaca6dae44ce09f46ba166798b5325",
+      "path": "tests/static.test.mjs",
+      "remote": "24dd844c2faaca6dae44ce09f46ba166798b5325",
+      "pass": true,
+      "error": false
+    }
+  ]
+}
