@@ -47,3 +47,6 @@ Owner 已明確核准既有測試專案單次 Direct Upload 並回報部署，�
 
 ### E8-1、E8-2 0.5.1 實機驗收回報（2026-12-28）
 Owner 回報 Windows 11 / Chrome 新版桌面複驗 6/6 PASS，iPhone 16 / iOS 27.3.1 / Safari 實機 12/12 PASS，無額外補充。詳見 `evidence/E8/physical-device/desktop-iphone-owner-report-20261228.md`。這是實際裝置的 owner 回報，非助理代操作；iPhone 100 MB 邊界壓力測試未在實機流程要求或回報，不將容量顯示通過視為該邊界實機通過。提交前只重新核對固定線上 manifest 與七項標頭。iPad、Android 實際可用性及驗收結果仍待確認。正式發布 NO-GO。
+
+### E8-3、E8-4 實機可用性（2026-12-28）
+Owner 確認有可用 iPad，安排 E8-3 12 組實機操作並補強橫直向、觸控與圖片／圖形編輯測試；確認沒有可用 Android 裝置，E8-4 明列 NOT TESTED（無可用實機），不偽造 PASS 或以雲端引擎代替。見 `evidence/E8/physical-device/ipad-plan-android-availability-20261228.md`。Android 相容性限制仍需於 E8-7 報告並由 owner 在 E8-8 結案時確認。僅重新核對固定 0.5.1 線上 manifest／七項標頭與 GitHub 固定版本，無程式或部署變更。
