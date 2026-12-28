@@ -1,0 +1,13 @@
+test_explicit_resume (__main__.TestLiveVerifier.test_explicit_resume) ... ok
+test_failures_stop (__main__.TestLiveVerifier.test_failures_stop) ... ok
+test_valid_404 (__main__.TestLiveVerifier.test_valid_404) ... ok
+test_valid_fallback (__main__.TestLiveVerifier.test_valid_fallback) ... ok
+test_bounded_get (__main__.TransportTests.test_bounded_get) ... ok
+test_invalid_path_denied_before_transport (__main__.TransportTests.test_invalid_path_denied_before_transport) ... ok
+test_redirect_handler_declines (__main__.TransportTests.test_redirect_handler_declines) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.129s
+
+OK
+Verified 249 files, 6220854 bytes

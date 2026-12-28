@@ -30,3 +30,7 @@ Owner 已確認目前為 Free，預定兩個 Pages 專案名稱在帳戶清單�
 優先使用已登入控制台內的 Pages Direct Upload。現有連接器未提供 Pages ZIP 上傳，若無法由受控雲端瀏覽器安全傳遞該 ZIP，僅在 owner 另行同意下載及手動上傳後使用備用流程。禁止公開暫存 ZIP、增加憑證或改用其他平台。E7-6 需另行明確核准測試專案及公開性，僅一次指定測試部署；正式環境不在範圍。若名稱不符、額度或付款警示、上傳錯誤或結果不明立即停止，不自行重複送出。ZIP 雜湊與 E7 原版相同。
 
 E7-7 在已授權且已部署至指定測試網址後，執行 `python3 scripts/e7_live_verify.py --verify-test-site`。固定 HTTPS 測試 origin、標準 TLS 驗證、GET、拒絕重導、無 Cookie/Authorization、禁止非固定資產路徑、自動驗證本機 manifest、回應 bytes、SHA-256、七項安全標頭、腳本/WASM/HTML/CSS/SVG/JSON MIME、`_headers` 不公開。對指令檔採 404 或逐位元組相符的首頁 fallback 證據，其他情況停止。輸出保留狀態、Content-Type、Cache-Control、Age 供人工審閱。每次遇不符即停止，腳本無部署功能。離線測試 `python3 tests/e7_live_verify_offline.py`，不連線。實際 TLS、CDN、回應及來源隔離需線上另行驗收。
+
+### E7 測試站驗收已完成（2026-12-28）
+使用者核准並於控制台完成獨立測試站的單次 Direct Upload 操作（由使用者回報）；實際網址 https://pdf-toolbox-eric-test.pages.dev/，固定部署 Commit c4f336f3313505b5f6e55bd083fa913d62f004d1。公開資產 248/248、指令檔不公開、七項標頭及選定 MIME、實際瀏覽器來源隔離 10/10、線上功能與隱私 227/227 通過。詳見 evidence/E7/hosted-acceptance/review.md。初次 1010 使用官方描述性 UA 修正；代理 CONNECT 逾時停止後以已核對記錄接續。雲端 Chromium TLS 由既有代理 CA 暫存信任庫驗證，未忽略憑證錯誤，實體裝置直接 HTTPS 仍須 E8 驗收。
+本次不重新部署、不進行正式環境，不以雲端引擎代替私人電腦/iPhone/iPad/Android。E8 手動僅用合成 PDF，記錄裝置、OS、瀏覽器、URL、安全連線、選檔、翻頁、合併/編輯/轉換/下載/ZIP/清除，容量與裝置限制實際能驗則記錄，未驗須標明。E8 結案需 owner 明確同意。

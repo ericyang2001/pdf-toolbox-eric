@@ -7,6 +7,7 @@ from PIL import Image
 from io import BytesIO
 from playwright.sync_api import sync_playwright, expect
 from urllib.parse import urlparse
+from e7_hosted_support import start_server, stop_server, launch, allowed_request, hosted_end
 ROOT=Path(__file__).resolve().parents[1]
 pass_count=0
 def check(label, assertion):
@@ -59,15 +60,13 @@ with tempfile.TemporaryDirectory() as tmp:
   f.write(original[:offset]); f.write(b'%' + b' '*(padding-2) + b'\n')
   f.write(original[offset:m.start(1)]);f.write(revised);f.write(original[m.end(1):])
  assert (t/'exact100.pdf').stat().st_size==target
- server=http.server.ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'dist')))
- threading.Thread(target=server.serve_forever,daemon=True).start()
- origin=f'http://127.0.0.1:{server.server_port}'
+ server,origin=start_server(lambda: http.server.ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'dist'))))
  with sync_playwright() as p:
-  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+  browser=launch(p.chromium,executable_path=os.environ.get('CHROMIUM_BIN','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
   ctx=browser.new_context(viewport={'width':1280,'height':900})
   requests=[]; errors=[]; dialogs=[]; remote=[]
   def route(r):
-   if r.request.url.startswith(origin+'/'):r.continue_()
+   if allowed_request(r.request,origin):r.continue_()
    else:remote.append(r.request.url);r.abort()
   ctx.route('**/*',route)
   page=ctx.new_page()
@@ -185,6 +184,7 @@ with tempfile.TemporaryDirectory() as tmp:
   check('all observed requests use exact static asset paths',all(urlparse(u).path in allow and not urlparse(u).query and not urlparse(u).fragment for _,u,_ in requests))
   probe=page.evaluate("async()=>{try{await fetch('https://example.invalid/csp-probe');return false}catch{return true}}")
   check('external CSP fetch probe blocked before network',probe and not remote)
+  hosted_end(check,page,remote,requests)
   browser.close()
- server.shutdown()
+ stop_server(server)
 print(f'{pass_count}/{pass_count} browser checks PASS')

@@ -3,6 +3,7 @@ from pathlib import Path
 from functools import partial
 import http.server,threading,tempfile,os,json,hashlib,re,zipfile,sys
 from urllib.parse import urlparse
+from e7_hosted_support import start_server, stop_server, launch, allowed_request, hosted_end
 from io import BytesIO
 import fitz
 from PIL import Image
@@ -63,13 +64,12 @@ with tempfile.TemporaryDirectory() as tmp:
  for name,size in [('oversize.pdf',100_000_001),('big.png',10_000_001),('sixA.png',60_000_000),('sixB.png',60_000_000)]:
   with open(t/name,'wb') as f:f.write(b'%PDF-1.7\n' if name.endswith('.pdf') else red.read_bytes());f.truncate(size)
  hdr=bytearray(red.read_bytes());hdr[16:20]=(999999).to_bytes(4,'big');(t/'bomb.png').write_bytes(hdr)
- server=TestServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'dist')))
- threading.Thread(target=server.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{server.server_port}'
+ server,origin=start_server(lambda: TestServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'dist'))))
  with sync_playwright() as p:
-  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+  browser=launch(p.chromium,executable_path=os.environ.get('CHROMIUM_BIN','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
   ctx=browser.new_context(viewport={'width':1280,'height':900},accept_downloads=True);req=[];remote=[];errors=[];dialogs=[]
   def route(r):
-   if r.request.url.startswith(origin+'/'):r.continue_()
+   if allowed_request(r.request,origin):r.continue_()
    else:remote.append(r.request.url);r.abort()
   ctx.route('**/*',route);ctx.on('request',lambda r:req.append((r.method,r.url,r.post_data)))
   page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('dialog',lambda d:(dialogs.append(d.message),d.dismiss()))
@@ -197,6 +197,7 @@ with tempfile.TemporaryDirectory() as tmp:
   check('no uncaught browser errors',not errors)
   page.set_viewport_size({'width':390,'height':844});page.reload();click('convert-card');mode('images-pdf');photos(red,blue);expect(el('dt-source-list').locator('li')).to_have_count(2)
   check('mobile-width tools no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'));generate(1,'實際輸出第 1 / 2 頁');check('mobile-width output no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'));page.screenshot(path=str(ROOT/'.tmp'/'d-mobile.png'),full_page=True)
+  hosted_end(check,page,remote,req)
   ctx.close();browser.close()
- server.shutdown()
+ stop_server(server)
 print(f'D_BROWSER {n}/{n} PASS',flush=True)

@@ -1,0 +1,25 @@
+Verified 249 files, 6220854 bytes
+BROWSER 158.0.8127.0
+Traceback (most recent call last):
+  File "<workspace>/tests/e7_hosted_origin_test.py", line 62, in <module>
+    res=p.goto(ORIGIN+"/",wait_until="domcontentloaded",timeout=90000)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/site-packages/playwright/sync_api/_generated.py", line 9875, in goto
+    self._sync(
+  File "<python>/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "<python>/site-packages/playwright/_impl/_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/site-packages/playwright/_impl/_frame.py", line 156, in goto
+    await self._channel.send(
+  File "<python>/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://pdf-toolbox-eric-test.pages.dev/
+Call log:
+  - navigating to "https://pdf-toolbox-eric-test.pages.dev/", waiting until "domcontentloaded"
+

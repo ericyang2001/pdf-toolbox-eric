@@ -1,0 +1,51 @@
+Verified 249 files, 6220854 bytes
+PASS B workspace open
+PASS no empty output
+PASS single input >100 MB refused
+PASS aggregate >100 MB refused
+PASS atomic batch header failure
+PASS atomic encrypted batch rejected
+PASS damaged document rejected
+PASS five local thumbnails and two sources
+OUTPUT ['A1', 'A2', 'A3', 'B1', 'B2'] [(600.0, 800.0, 0), (700.0, 500.0, 90), (400.0, 600.0, 0), (200.0, 300.0, 180), (300.0, 400.0, 0)]
+PASS independent parser verifies merged text and dimensions
+PASS output excludes links, annotations and catalog action
+PASS actual output next page
+PASS actual output previous page
+PASS output invalidated after rotation
+PASS reordering by arrow and drag
+PASS insert source PDF at selected position
+OUTPUT ['A2', 'A2', 'C1', '', 'B2', 'B1', 'A1'] [(700.0, 500.0, 180), (700.0, 500.0, 90), (500.0, 500.0, 0), (841.89, 595.28, 0), (300.0, 400.0, 0), (200.0, 300.0, 180), (600.0, 800.0, 0)]
+PASS combined edits verified by independent parser
+PASS extract in work order
+PASS split PDF 1 correct
+PASS split PDF 2 correct
+PASS select split preview
+PASS overlap blocked
+PASS out-of-range blocked
+PASS bounded thumbnail window and pagination
+PASS removing source removes its work pages
+PASS clear releases sources, output and preview
+PASS blank only PDF verified
+PASS home clears working data
+PASS reload drops all document state
+PASS A preview transfers local file into B workspace
+PASS actual 100 MB valid PDF processed and output independently verified
+PASS existing 100 MB plus additional input rejected
+PASS cancel background inspection discards pending input
+PASS untrusted filename rendered only as text
+PASS source bytes unchanged
+PASS no embedded dialogs
+PASS no persistence
+PASS no external requests
+PASS no document-bearing network requests
+PASS all request paths are static assets
+PASS no uncaught browser errors
+PASS mobile width no overflow
+PASS mobile-width edit and output
+PASS mobile no overflow after output
+PASS hosted context uses fixed secure test origin
+PASS hosted full sequence only known static GET paths and no payload
+PASS hosted full sequence no app persistence or SW control
+HOSTED OBSERVED REQUESTS 160 ["/", "/app.css", "/app.mjs", "/bootstrap.mjs", "/document-policy.mjs", "/document-tools.mjs", "/edit-draw.mjs", "/edit-policy.mjs", "/editor.mjs", "/file-policy.mjs", "/icon.svg", "/manager.mjs", "/page-core.mjs", "/page-plan.mjs", "/page-worker.mjs", "/pdf-engine.mjs", "/stamp-draw.mjs", "/task-deadline.mjs", "/vendor/pdf-lib/pdf-lib.mjs", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/zip-client.mjs"]
+B_BROWSER 46/46 PASS

@@ -10,7 +10,7 @@ from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from e7_verify import ROOT, verify
-from e7_live_verify import expected_headers, run, http_get, NoRedirect
+from e7_live_verify import expected_headers, run, http_get, NoRedirect, USER_AGENT, validated_prefix, asset_sequence
 
 FILES = verify(ROOT / "dist")
 POLICIES = expected_headers(FILES)
@@ -67,6 +67,21 @@ class TestLiveVerifier(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             run(FILES, responder("fallback")[0])
 
+    def test_explicit_resume(self):
+        from e7_verify import digest
+        path, data = asset_sequence(FILES)[0]
+        row = f'PASS {path} {len(data)} {digest(data)} {{"status": 200}}'
+        self.assertEqual(validated_prefix(FILES, row), 1)
+        for bad in (row.replace(path, "/wrong"), row.replace(digest(data), "0"*64), row+"\n"+row):
+            with self.assertRaises(ValueError):
+                validated_prefix(FILES, bad)
+        get, calls = responder()
+        with contextlib.redirect_stdout(io.StringIO()):
+            run(FILES, get, row)
+        self.assertEqual(len(calls), 249)
+        self.assertEqual(calls[0], "/asset-manifest.json")
+        self.assertEqual(len(set(calls)), 249)
+
     def test_failures_stop(self):
         for fault in ("manifest-tamper", "asset-tamper", "missing-header",
                       "duplicate-header", "bad-mime", "redirect", "missing-asset",
@@ -114,6 +129,7 @@ class TransportTests(unittest.TestCase):
             request = opener.open.call_args.args[0]
             self.assertEqual(request.full_url, good.url)
             self.assertEqual(request.get_method(), "GET")
+            self.assertEqual(request.get_header("User-agent"), USER_AGENT)
             self.assertIsNone(request.get_header("Authorization"))
             self.assertIsNone(request.get_header("Cookie"))
             opener.open.assert_called_once()

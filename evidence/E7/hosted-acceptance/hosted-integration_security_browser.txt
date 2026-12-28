@@ -1,0 +1,28 @@
+Verified 249 files, 6220854 bytes
+PASS manifest exact file list, byte counts and SHA256
+BROWSER 158.0.8127.0
+PASS hosted HTML HTTP headers all match candidate
+PASS hosted PDF worker response has CSP and nosniff
+PASS A to B transfer and merge retains both sources in order
+PASS B to C transfer clears preceding workspace
+PASS C output underlying text and transparent overlay
+PASS C to D conversion and local ZIP independently verified
+PASS outputs and previews emptied on home
+PASS exact 100000000-byte aggregate valid PDFs merged
+MEASURE exact aggregate seconds 1.71
+PASS 1001-page document rejected atomically
+OVERSIZED IMAGE STATUS PDF 內嵌圖片超過 1,600 萬像素或尺寸無效，已拒絕點陣輸出。
+PASS oversized decoded image yields no incomplete output
+PASS raster compression rejects same oversized image
+PASS cross-workspace cancel prevents stale D output
+PASS no app persistent data
+PASS reload starts empty
+PASS only exact static GETs with no payload or private markers
+PASS no PDF-triggered dialog or uncaught error
+PASS all original sources byte-identical
+PASS hosted context uses fixed secure test origin
+PASS hosted full sequence only known static GET paths and no payload
+PASS hosted full sequence no app persistence or SW control
+HOSTED OBSERVED REQUESTS 154 ["/", "/app.css", "/app.mjs", "/bootstrap.mjs", "/document-core.mjs", "/document-policy.mjs", "/document-tools.mjs", "/document-worker.mjs", "/edit-core.mjs", "/edit-draw.mjs", "/edit-policy.mjs", "/edit-worker.mjs", "/editor.mjs", "/file-policy.mjs", "/icon.svg", "/manager.mjs", "/page-core.mjs", "/page-plan.mjs", "/page-worker.mjs", "/pdf-engine.mjs", "/stamp-draw.mjs", "/task-deadline.mjs", "/vendor/jszip/jszip.min.js", "/vendor/pdf-lib/pdf-lib.mjs", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/zip-client.mjs", "/zip-worker.mjs"]
+HOSTED E excludes local-only probe routes and SW injection; separate-origin actual checks in e7_hosted_origin_test.py
+E_HOSTED_RESULT 21 PASS

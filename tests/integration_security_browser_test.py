@@ -6,6 +6,7 @@ from urllib.parse import urlparse
 import fitz
 from PIL import Image
 from playwright.sync_api import sync_playwright,expect
+from e7_hosted_support import HOSTED, ORIGIN, launch, allowed_request, hosted_end
 ROOT=Path(__file__).resolve().parents[1];DIST=ROOT/'dist';n=0
 def check(label,condition=True):
  global n
@@ -66,15 +67,18 @@ with tempfile.TemporaryDirectory() as tmp:
  make(a,'A');make(b,'B');pad(a,big_a,50_000_000);pad(b,big_b,50_000_000);make(many,'MANY',1001)
  d=fitz.open();pg=d.new_page(width=300,height=400);buf=BytesIO();Image.new('RGB',(4100,4100),(230,20,20)).save(buf,format='PNG');pg.insert_image(pg.rect,stream=buf.getvalue());d.save(large,deflate=True);d.close()
  hashes={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in [a,b,big_a,big_b,many,large]}
- secure,origin=serve(True);neutral,other=serve(False)
+ if HOSTED:
+  secure,origin,neutral,other=None,ORIGIN,None,None
+ else:
+  secure,origin=serve(True);neutral,other=serve(False)
  with sync_playwright() as pw:
-  browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN','/tmp/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+  browser=launch(pw.chromium,executable_path=os.environ.get('CHROMIUM_BIN','/tmp/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
   print('BROWSER',browser.version,flush=True)
   ctx=browser.new_context(accept_downloads=True,viewport={'width':1280,'height':900});requests=[];unexpected=[];errors=[];dialogs=[]
   allowed={'','asset-manifest.json'}|set(assets)
   def route(r):
    u=urlparse(r.request.url)
-   if r.request.url.startswith(origin+'/') and u.path.lstrip('/') in allowed and not u.query and r.request.method=='GET':r.continue_()
+   if allowed_request(r.request,origin) and u.path.lstrip('/') in allowed and not u.query and r.request.method=='GET':r.continue_()
    else:unexpected.append((r.request.method,r.request.url));r.abort()
   ctx.route('**/*',route);ctx.on('request',lambda r:requests.append((r.method,r.url,r.post_data)))
   p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.on('dialog',lambda d:(dialogs.append(d.message),d.dismiss()))
@@ -85,9 +89,9 @@ with tempfile.TemporaryDirectory() as tmp:
    with p.expect_download() as q:button.click()
    q.value.save_as(path)
   response=p.goto(origin+'/');ready(p)
-  check('local HTML HTTP headers all match candidate',all(response.headers.get(k.lower())==v for k,v in headers))
+  check(('hosted' if HOSTED else 'local')+' HTML HTTP headers all match candidate',all(response.headers.get(k.lower())==v for k,v in headers))
   r=ctx.request.get(origin+'/vendor/pdfjs/pdf.worker.min.mjs')
-  check('local PDF worker response has CSP and nosniff',r.headers.get('content-security-policy')==dict(headers)['Content-Security-Policy'] and r.headers.get('x-content-type-options')=='nosniff')
+  check(('hosted' if HOSTED else 'local')+' PDF worker response has CSP and nosniff',r.headers.get('content-security-policy')==dict(headers)['Content-Security-Policy'] and r.headers.get('x-content-type-options')=='nosniff')
   el('file-input').set_input_files(str(a));expect(el('progress-text')).to_contain_text('第 1 / 1 頁',timeout=30000)
   click('to-manager');expect(el('mgr-count')).to_contain_text('1 頁 ·',timeout=30000);el('mgr-input').set_input_files(str(b));expect(el('mgr-count')).to_contain_text('2 頁 ·',timeout=30000)
   click('mgr-generate');expect(el('mgr-preview-status')).to_have_text('實際輸出第 1 / 2 頁',timeout=30000)
@@ -120,7 +124,13 @@ with tempfile.TemporaryDirectory() as tmp:
   check('only exact static GETs with no payload or private markers',not unexpected and all(m=='GET' and not body and 'SYNTHETIC_PRIVATE_MARKER' not in url and 'local-private-' not in url for m,url,body in requests))
   check('no PDF-triggered dialog or uncaught error',not errors and not dialogs)
   check('all original sources byte-identical',all(hashlib.sha256(f.read_bytes()).hexdigest()==h for f,h in hashes.items()))
+  hosted_end(check,p,unexpected,requests)
   ctx.close()
+  if HOSTED:
+   browser.close()
+   print('HOSTED E excludes local-only probe routes and SW injection; separate-origin actual checks in e7_hosted_origin_test.py',flush=True)
+   print('E_HOSTED_RESULT',n,'PASS',flush=True)
+   raise SystemExit(0)
   # Local synthetic security fixtures, separate from document traffic.
   ctx=browser.new_context();page=ctx.new_page();page.goto(other+'/__probe/parent')
   same=page.evaluate("""async url=>{const f=document.createElement('iframe');f.src=url;document.body.append(f);await new Promise(r=>f.onload=r);return {readable:!!f.contentDocument?.querySelector('#main'),blocked:f.contentDocument?.querySelector('#main')?.hidden}}""",other+'/pdf-toolbox-eric/')

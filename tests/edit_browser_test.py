@@ -3,6 +3,7 @@ from pathlib import Path
 from functools import partial
 import http.server,threading,tempfile,os,json,hashlib,re
 from urllib.parse import urlparse
+from e7_hosted_support import start_server, stop_server, launch, allowed_request, hosted_end
 import fitz
 from PIL import Image
 from playwright.sync_api import sync_playwright,expect
@@ -46,14 +47,13 @@ with tempfile.TemporaryDirectory() as tmp:
  with open(t/'huge.pdf','wb') as f:f.write(b'%PDF-1.7\n');f.truncate(100_000_001)
  with open(t/'huge.png','wb') as f:f.write(img.read_bytes());f.truncate(10_000_001)
  hdr=bytearray(img.read_bytes());hdr[16:20]=(999999).to_bytes(4,'big');(t/'pixel-bomb.png').write_bytes(hdr)
- server=http.server.ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'dist')))
- threading.Thread(target=server.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{server.server_port}'
+ server,origin=start_server(lambda: http.server.ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'dist'))))
  with sync_playwright() as p:
-  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+  browser=launch(p.chromium,executable_path=os.environ.get('CHROMIUM_BIN','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
   ctx=browser.new_context(viewport={'width':1280,'height':900},accept_downloads=True)
   req=[];remote=[];errors=[];dialogs=[]
   def route(r):
-   if r.request.url.startswith(origin+'/'):r.continue_()
+   if allowed_request(r.request,origin):r.continue_()
    else:remote.append(r.request.url);r.abort()
   ctx.route('**/*',route);ctx.on('request',lambda r:req.append((r.method,r.url,r.post_data)))
   page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('dialog',lambda d:(dialogs.append(d.message),d.dismiss()))
@@ -170,6 +170,7 @@ with tempfile.TemporaryDirectory() as tmp:
   check('mobile-width editing no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
   page.screenshot(path=str(ROOT/'.tmp'/'c-mobile.png'),full_page=True)
   generate(1);check('mobile-width actual output no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+  hosted_end(check,page,remote,req)
   ctx.close();browser.close()
- server.shutdown()
+ stop_server(server)
 print(f'C_BROWSER {n}/{n} PASS',flush=True)

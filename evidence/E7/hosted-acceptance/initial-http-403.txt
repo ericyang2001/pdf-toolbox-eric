@@ -1,0 +1,16 @@
+Verified 249 files, 6220854 bytes
+Traceback (most recent call last):
+  File "<workspace>/scripts/e7_live_verify.py", line 121, in <module>
+    main()
+  File "<workspace>/scripts/e7_live_verify.py", line 117, in main
+    run(files, http_get)
+  File "<workspace>/scripts/e7_live_verify.py", line 92, in run
+    check_asset("/asset-manifest.json", files["asset-manifest.json"], policies, getter)
+  File "<workspace>/scripts/e7_live_verify.py", line 71, in check_asset
+    status, headers, body = getter(path, len(data))
+                            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/scripts/e7_live_verify.py", line 51, in http_get
+    require(response.status in (200, 404), f"HTTP {response.status} {path}")
+  File "<workspace>/scripts/e7_verify.py", line 15, in require
+    raise ValueError(reason)
+ValueError: HTTP 403 /asset-manifest.json

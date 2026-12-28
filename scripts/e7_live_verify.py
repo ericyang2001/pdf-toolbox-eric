@@ -14,6 +14,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from e7_verify import ROOT, digest, require, verify
 
 ORIGIN = "https://pdf-toolbox-eric-test.pages.dev"
+USER_AGENT = "PDFToolBox-E7-AssetVerifier/0.5.0"
 MIMES = {
     ".html": {"text/html"},
     ".mjs": {"text/javascript", "application/javascript"},
@@ -38,12 +39,13 @@ def http_get(path, maximum):
     require(parsed.scheme == "https" and parsed.netloc == "pdf-toolbox-eric-test.pages.dev"
             and not parsed.query and not parsed.fragment, "invalid test origin or URL")
     req = Request(url, method="GET", headers={
+        "User-Agent": USER_AGENT,
         "Accept-Encoding": "identity",
         "Cache-Control": "no-cache",
     })
     opener = build_opener(NoRedirect())
     try:
-        response = opener.open(req, timeout=20)
+        response = opener.open(req, timeout=45)
     except HTTPError as exc:
         response = exc
     with response:
@@ -87,17 +89,39 @@ def check_asset(path, data, policies, getter):
     print(f"PASS {path} {len(body)} {digest(body)} {json.dumps(evidence)}", flush=True)
 
 
-def run(files, getter):
-    policies = expected_headers(files)
-    check_asset("/asset-manifest.json", files["asset-manifest.json"], policies, getter)
-    count = 1
+def asset_sequence(files):
+    result = [("/asset-manifest.json", files["asset-manifest.json"])]
     for name, data in sorted(files.items()):
         if name in ("_headers", "asset-manifest.json"):
             continue
         path = "/" if name == "index.html" else "/" + quote(name, safe="/@-._~")
+        result.append((path, data))
+    require(len(result) == 248, "unexpected public asset count")
+    return result
+
+
+def validated_prefix(files, log):
+    """Accept a contiguous, locally preserved, previously checked asset log."""
+    rows = [line for line in log.splitlines() if line.startswith("PASS /")]
+    expected = asset_sequence(files)
+    require(0 < len(rows) < len(expected), "invalid incomplete checkpoint length")
+    for (path, data), row in zip(expected, rows):
+        _, seen_path, size, sha, metadata = row.split(" ", 4)
+        require(seen_path == path and size == str(len(data)) and sha == digest(data)
+                and json.loads(metadata)["status"] == 200, "checkpoint asset mismatch")
+    return len(rows)
+
+
+def run(files, getter, prior_log=None):
+    policies = expected_headers(files)
+    expected = asset_sequence(files)
+    start = validated_prefix(files, prior_log) if prior_log is not None else 0
+    if start:
+        print(f"CONFIRMED previous checkpoint {start}/248", flush=True)
+        check_asset("/asset-manifest.json", files["asset-manifest.json"], policies, getter)
+    for path, data in expected[start:]:
         check_asset(path, data, policies, getter)
-        count += 1
-    require(count == 248, "unexpected public asset count")
+    count = len(expected)
     status, _, body = getter("/_headers", max(65536, len(files["index.html"])))
     require(files["_headers"] not in body, "platform _headers content exposed")
     require(status == 404 or (status == 200 and body == files["index.html"]),
@@ -110,11 +134,17 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify-test-site", action="store_true",
                    help="perform GET-only verification after test deployment approval")
+    p.add_argument("--resume-from-log", type=str, help="explicitly resume a locally verified partial log")
     args = p.parse_args()
     if not args.verify_test_site:
         p.error("no network request without --verify-test-site")
     files = verify(ROOT / "dist")
-    run(files, http_get)
+    if args.resume_from_log:
+        from pathlib import Path
+        prior_log = Path(args.resume_from_log).read_text()
+    else:
+        prior_log = None
+    run(files, http_get, prior_log)
 
 
 if __name__ == "__main__":
