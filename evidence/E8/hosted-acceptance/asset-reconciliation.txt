@@ -1,0 +1,4 @@
+PASS 121 sequential + 127 continuation unique public assets; manifest rechecked once
+PASS 248/248 paths, SHA-256, byte counts and status reconciled
+PASS 7 exact security headers for every successfully checked asset, critical MIME checks, and _headers separate (HTTP 200 exact homepage fallback)
+PASS 249 local files; 6,220,048 bytes

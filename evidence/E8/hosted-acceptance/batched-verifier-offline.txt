@@ -1,0 +1,3 @@
+Verified 249 files, 6220048 bytes
+PASS complete mock checkpoint, exactly remaining paths, single manifest and header check
+PASS mock mismatch prevents subsequent batch, no retry

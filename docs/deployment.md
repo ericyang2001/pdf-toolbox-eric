@@ -41,3 +41,6 @@ E7-7 在已授權且已部署至指定測試網址後，執行 `python3 scripts/
 - 建置：`npm ci --ignore-scripts --omit=optional`、`npm test`、`SOURCE_DATE_EPOCH=1798387200 PDF_TOOL_BOX_HEADER_PROFILE=isolated npm run build`，驗證 `python3 scripts/e8_verify.py --zip`（ZIP 路徑 `.tmp/e8-layout-test.zip`，已存在即拒絕覆寫）。不可同時測試與重建 dist。只有 dist 根目錄內容可上傳。
 - 驗證：`evidence/E8/layout/review.md` 固定 manifest 與 ZIP SHA-256，原 E7 部署候選繼續維持。只有 owner 另外明確核准現有 `pdf-toolbox-eric-test` 一次更新、公開性及操作範圍後才可 Direct Upload；不得建立其他專案、變更設定、合併 main 或正式發布。若出現方案、上傳或結果異常立即停止，不自行重試或回滾。0.5.0 是既有經驗收的測試環境前一版本，但回滾仍需另外授權。
 - 更新完成後才使用 `python3 scripts/e8_live_verify.py --verify-test-site`，固定新 manifest、既有測試 origin 和同一套 GET-only 驗收政策；再重跑實際 hosted 來源隔離、完整功能與版面檢查。桌面實機需在新版重驗核心操作，iPhone/iPad/Android 實機照 E8 計畫進行；不將離線結果當成新版線上或實機通過。正式發布 NO-GO。
+
+### E8 0.5.1 測試站更新驗收（2026-12-28）
+Owner 已明確核准既有測試專案單次 Direct Upload 並回報部署，實際固定網址以完整驗證確認為 0.5.1（部署候選 Commit `7fddaf8ee12daaec882bb0bc72dbdd98ac5e6694`）。本輪唯讀驗收 248/248 公開資產、七項標頭、`_headers` 未公開原文、HTTPS/來源隔離 10/10、線上功能 227/227、版面 31/31，合計瀏覽器 268/268；詳見 `evidence/E8/hosted-acceptance/`。為降低連線等待時間，逐檔 verifier 在 121 筆完整紀錄後由 agent 主動中止，離線驗證 prefix 後沿用原有 GET 及政策、最多四個請求一批續驗剩餘 127 筆，重新核對 manifest 一次；本輪無內容差異，未自動重試失敗或部署。實體桌面新版複驗、iPhone/iPad/Android 可用裝置實機測試與 E 階段結案仍待進行。正式發布 NO-GO。
