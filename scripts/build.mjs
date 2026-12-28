@@ -22,7 +22,7 @@ async function copy(rel,to) {
  await mkdir(resolve(dst,'..'),{recursive:true});
  await cp(src,dst,{recursive:true});
 }
-const expected={'pdfjs-dist':'6.2.108','pdf-lib':'1.17.1','fabric':'7.4.0','jszip':'3.10.2'};
+const expected={'pdfjs-dist':'6.2.108','pdf-lib':'1.17.1','jszip':'3.10.2'};
 for (const [name,v] of Object.entries(expected)){
  const data=JSON.parse(await readFile(join(modules,name,'package.json'),'utf8'));
  if(data.version!==v||lock.packages['node_modules/'+name]?.version!==v) throw Error('版本不符 '+name);
@@ -41,7 +41,7 @@ for(const [name,filename] of [['@pdf-lib/standard-fonts','LICENSE.md'],['@pdf-li
 await copy('jszip/dist/jszip.min.js','jszip/jszip.min.js');
 await copy('jszip/LICENSE.markdown','licenses/jszip/LICENSE.markdown');
 for(const [name,file] of [['lie','license.md'],['immediate','LICENSE.txt'],['readable-stream','LICENSE'],['setimmediate','LICENSE.txt'],['inherits','LICENSE'],['core-util-is','LICENSE'],['isarray','README.md'],['process-nextick-args','license.md'],['safe-buffer','LICENSE'],['string_decoder','LICENSE'],['util-deprecate','LICENSE']])await copy(name+'/'+file,'licenses/'+name+'/'+file);
-// Fabric remains pinned but unused; ZIP creation uses JSZip's MIT license option.
+// ZIP creation uses JSZip's MIT license option.
 async function walk(dir){
  for(const e of await readdir(dir,{withFileTypes:true})){
   const p=join(dir,e.name);

@@ -20,3 +20,6 @@ E 獨立分支 `develop/v1-integration-security` 固定自 D `d88a089a0463801714
 6. 首次發布無前版可退。事先取得停止公開或靜態維護頁的處置授權，未授權不得自行替換。後續只可選仍保留且成功的 production 版本，preview 不能回滾。F7 核對最終 Git tree、相依 PR、核准檔案，F8 另取 main 整合與正式部署授權。
 
 官方資料 https://developers.cloudflare.com/pages/ 下的 get-started/direct-upload/、platform/limits/、configuration/headers/、configuration/preview-deployments/、functions/pricing/、configuration/rollbacks/。
+
+### E7 相依套件收斂（2026-12-28）
+離線驗證移除未使用 Fabric 後，固定靜態檔內容及 ZIP 雜湊均未改變。重建流程仍使用 npm ci --ignore-scripts --omit=optional、固定 epoch 與 isolated profile。完整稽核及驗收見 evidence/E7/fabric-cleanup/。過去安全公告與原有 E 證據保留。線上部署及帳戶方案、額度確認仍為獨立關卡。

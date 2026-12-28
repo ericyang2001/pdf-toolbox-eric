@@ -12,3 +12,6 @@ A foundation loads PDF.js 6.2.108 (Apache-2.0) browser legacy build/worker and t
 
 ## E
 No dependency version changes or new runtime libraries. A fresh isolated cloud-side npm ci --ignore-scripts --omit=optional succeeded; npm advisory audit returned zero known vulnerabilities at the time of checking. All previously pinned browser assets and license texts retained. Local browser engines and Python tools are not published. The owner has not chosen a license for project source.
+
+## E7 dependency cleanup (2026-12-28)
+Fabric was unused and has been removed from the dependency manifest and lockfile on the independent E7 branch. Its optional jsdom/parse5 subtree is removed as well. PDF.js, pdf-lib and JSZip versions, remaining locked packages, browser asset pins, and all shipped license files remain unchanged. The historical C, D and E records describe their original baselines. Source license remains an owner decision.

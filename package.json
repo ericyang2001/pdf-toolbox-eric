@@ -13,9 +13,8 @@
     "test:browser": "python3 tests/browser_test.py"
   },
   "dependencies": {
-    "pdfjs-dist": "6.2.108",
+    "jszip": "3.10.2",
     "pdf-lib": "1.17.1",
-    "fabric": "7.4.0",
-    "jszip": "3.10.2"
+    "pdfjs-dist": "6.2.108"
   }
 }
