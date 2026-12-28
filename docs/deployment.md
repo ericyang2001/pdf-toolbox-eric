@@ -62,3 +62,6 @@ Owner 明確接受 Android 未實機驗收、iPhone/iPad 未執行實機 100 MB 
 
 ### F2～F6 離線定稿候選（2026-12-28）
 Owner 選方案 A，保留專案原始碼著作權與免費網站使用，第三方授權獨立；F 候選 1.0.0 已做離線建置及回歸（evidence/F/v1-candidate/review-20261228.md）。固定 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40，ZIP 1c63af28cfe41807338fdc863345574a41cef937900016203d7f19baaef3d04d，重建與 ZIP 復原一致。現有測試站再次唯讀核對仍為 0.5.1。任何更新測試站需要 owner 明確、單次授權；不得建立正式環境、合併 main、部署或執行 Actions。scripts/f_verify.py 為固定離線 pin，scripts/f_live_verify.py 為後續指定 origin GET-only 驗收器，未啟用網路參數。F6 線上更新後才可繼續，F7 正式候選審查及 F8 獨立授權維持；備份、首次失敗止損方案 docs/F/first-deployment-recovery.md。JSZip 公告範圍未進入 V1 的解壓路徑，但套件本身未確認修補，正式審查前必須再次核對。正式發布 NO-GO。
+
+### F6 V1.0.0 測試站線上驗收（2026-12-28）
+Owner 已核准並回報固定候選 `348dc1a868d67976468bf87582e75cf9bb701d51` 經既有 Pages 測試專案單次 Direct Upload 完成。本輪僅固定測試 HTTPS origin 唯讀核對，253/253 公開資產與七項標頭、_headers 非公開原文、HTTPS/來源隔離、A–E 功能及 V1 告知/授權版面，合計實際線上瀏覽器 283/283 PASS、0 FAIL。詳 `evidence/F/hosted-acceptance/review-20261228.md` 及逐項證據。固定候選 tree、manifest、ZIP 不變；F 分支僅追加本輪證據與紀錄。E8 0.5.1 實機證據不能直接當成 V1 實機通過，Android 未驗、iPhone/iPad 100 MB 實機邊界未驗，建議 F7 前 owner 新版實機 smoke test。無再次部署、正式專案建立、main 合併或 Actions。F4、F7、F8 獨立授權與 F7/F8 前再核對 JSZip 公告仍維持。正式發布 NO-GO。

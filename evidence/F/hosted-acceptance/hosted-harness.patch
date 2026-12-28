@@ -1,0 +1,56 @@
+--- a/tests/e7_hosted_support.py
++++ b/tests/e7_hosted_support.py
+@@ -9,7 +9,7 @@
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "scripts"))
+ from e7_live_verify import ORIGIN
+-from e8_verify import verify
++from f_verify import verify
+ 
+ args = sys.argv[1:]
+ if args not in ([], ["--verify-test-site"]):
+--- a/tests/f_layout_browser_test.py
++++ b/tests/f_layout_browser_test.py
+@@ -1,16 +1,15 @@
+-"""F V1 layout/notice regression; local only (historical E8 script unchanged)."""
++"""F V1 layout/notice regression; local or separately authorized fixed F test origin (historical E8 script unchanged)."""
+ from pathlib import Path
+ from functools import partial
+ import http.server
+ import os
+ from playwright.sync_api import sync_playwright, expect
+-from e7_hosted_support import HOSTED, start_server, stop_server, launch, allowed_request
++from e7_hosted_support import HOSTED, start_server, stop_server, launch, allowed_request, hosted_end
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ OUT = ROOT / ".tmp"
+ OUT.mkdir(exist_ok=True)
+ n = 0
+-assert not HOSTED, "F candidate has not been authorized for hosted deployment"
+ 
+ 
+ def check(label, ok=True):
+@@ -32,6 +31,7 @@
+         br = launch(pw.chromium, executable_path=os.environ.get("CHROMIUM_BIN", "/tmp/chromium"), args=["--no-sandbox", "--disable-dev-shm-usage"])
+         ctx = br.new_context()
+         remote = []
++        requests = []
+         errors = []
+         def route(r):
+             if allowed_request(r.request, origin):
+@@ -40,6 +40,7 @@
+                 remote.append(r.request.url)
+                 r.abort()
+         ctx.route("**/*", route)
++        ctx.on("request", lambda r: requests.append((r.method, r.url, r.post_data)))
+         page = ctx.new_page()
+         page.on("pageerror", lambda e: errors.append(str(e)))
+         page.goto(origin + "/")
+@@ -92,6 +93,7 @@
+         check("footer version 1.0.0", "版本 1.0.0" in page.locator("#version").inner_text())
+         page.locator("#dialog-close").click()
+         check("no external request or uncaught browser error", not remote and not errors)
++        hosted_end(check,page,remote,requests)
+         br.close()
+ finally:
+     stop_server(server)

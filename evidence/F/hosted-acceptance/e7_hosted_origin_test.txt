@@ -1,0 +1,15 @@
+PASS 254 files 6238154 bytes; max 1312452 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40
+BROWSER 158.0.8127.0
+TLS DETAILS {'issuer': 'Flora ACS Production Proxy CA v1', 'protocol': 'TLS 1.3', 'subjectName': 'pdf-toolbox-eric-test.pages.dev', 'validFrom': 1798435044, 'validTo': 1798521744}
+PASS actual HTTPS homepage 200 and fixed secure origin
+PASS actual homepage frame protections
+PASS actual PDF worker and PDF canvas render
+PASS no external fetch reaches network from hosted page
+PASS hosted document clear and no uncaught error
+PASS hosted context uses fixed secure test origin
+PASS hosted full sequence only known static GET paths and no payload
+PASS hosted full sequence no app persistence or SW control
+HOSTED OBSERVED REQUESTS 19 ["/", "/app.css", "/app.mjs", "/bootstrap.mjs", "/document-policy.mjs", "/document-tools.mjs", "/edit-draw.mjs", "/edit-policy.mjs", "/editor.mjs", "/file-policy.mjs", "/icon.svg", "/manager.mjs", "/page-plan.mjs", "/pdf-engine.mjs", "/stamp-draw.mjs", "/task-deadline.mjs", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/zip-client.mjs"]
+PASS separate-origin embedding has no DOM access
+PASS browser reports actual frame policy blocking
+E7_ORIGIN_RESULT 10 PASS

@@ -1,0 +1,10 @@
+PASS 254 files 6238154 bytes; max 1312452 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40
+test_failed_batch_stops (__main__.Tests.test_failed_batch_stops) ... ok
+test_headers_leak (__main__.Tests.test_headers_leak) ... ok
+test_manifest_stop (__main__.Tests.test_manifest_stop) ... ok
+test_success_fallback (__main__.Tests.test_success_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.537s
+
+OK

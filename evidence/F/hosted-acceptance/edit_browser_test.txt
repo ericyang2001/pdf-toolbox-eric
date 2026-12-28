@@ -1,0 +1,71 @@
+PASS 254 files 6238154 bytes; max 1312452 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40
+PASS editor home workspace
+PASS invalid PDF rejected
+PASS over-limit PDF rejected
+PASS encrypted PDF rejected
+PASS damaged PDF rejected
+PASS four-page cropped PDF rendered
+PASS previews aligned
+PASS text object inserted
+PASS text content and geometry updated
+PASS text draws colored pixels
+PASS undo text edit
+PASS redo text edit
+PASS overflowing text blocked before output
+PASS highlight object created
+PASS rectangle object created
+PASS ellipse object created
+PASS pen stroke created
+PASS SVG rejected before decode
+PASS image file byte limit enforced
+PASS image pixel limit enforced before decode
+PASS PNG inserted and sized
+PASS pointer movement changes position
+PASS pointer resize changes dimensions
+PASS send to back
+PASS bring to front
+PASS JPEG inserted
+PASS delete selected object
+PASS undo and redo deletion
+PASS separate per-page editing
+PASS output page count preserved
+ROTATED_HIGHLIGHT 0 (253, 237, 173)
+ROTATED_HIGHLIGHT 90 (253, 237, 173)
+ROTATED_HIGHLIGHT 180 (253, 237, 173)
+ROTATED_HIGHLIGHT 270 (253, 237, 173)
+PASS all four rotations/crops preserve normalized annotation placement
+PASS original vector text remains searchable
+PASS PNG actual downloaded PDF visible
+PASS new text visually present in independently rendered downloaded PDF
+PASS rectangle outline visible in independent renderer
+PASS ellipse outline visible in independent renderer
+PASS freehand stroke visible in independent renderer
+PASS test links, annotation and document action absent
+PASS single PDF image overlay per edited page
+PASS actual output previous page
+PASS actual output next page
+PASS edits invalidate stale output
+PASS clear removes source, overlay, output
+PASS valid exact 100 MB PDF opens
+PASS PDF and image aggregate capacity enforced
+PASS cancel export retains completed edits and discards pending output
+PASS valid exact 100 MB source edited and downloadable
+PASS cancel pending document inspection
+PASS untrusted filename rendered as text
+PASS untrusted text rendered as canvas and text only
+PASS reload discards editor state
+PASS A workspace transfers selected PDF to editor
+PASS B generated file transfers to editor
+PASS original source file unchanged
+PASS no embedded dialogs
+PASS no persistence
+PASS no external network requests
+PASS only exact static GET paths, no private marker or body
+PASS no uncaught browser errors
+PASS mobile-width editing no overflow
+PASS mobile-width actual output no overflow
+PASS hosted context uses fixed secure test origin
+PASS hosted full sequence only known static GET paths and no payload
+PASS hosted full sequence no app persistence or SW control
+HOSTED OBSERVED REQUESTS 165 ["/", "/app.css", "/app.mjs", "/bootstrap.mjs", "/document-policy.mjs", "/document-tools.mjs", "/edit-core.mjs", "/edit-draw.mjs", "/edit-policy.mjs", "/edit-worker.mjs", "/editor.mjs", "/file-policy.mjs", "/icon.svg", "/manager.mjs", "/page-core.mjs", "/page-plan.mjs", "/page-worker.mjs", "/pdf-engine.mjs", "/stamp-draw.mjs", "/task-deadline.mjs", "/vendor/pdf-lib/pdf-lib.mjs", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/zip-client.mjs"]
+C_BROWSER 64/64 PASS

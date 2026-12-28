@@ -1,0 +1,15 @@
+START e7_hosted_origin_test
+E7_ORIGIN_RESULT 10 PASS
+START browser_test
+43/43 browser checks PASS
+START page_browser_test
+B_BROWSER 46/46 PASS
+START edit_browser_test
+C_BROWSER 64/64 PASS
+START document_browser_test
+D_BROWSER 53/53 PASS
+START integration_security_browser_test
+E_HOSTED_RESULT 21 PASS
+START f_layout_browser_test
+F_LAYOUT_RESULT 46 PASS
+F6_HOSTED_SUITE_SUCCESS

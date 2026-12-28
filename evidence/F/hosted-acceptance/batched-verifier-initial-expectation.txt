@@ -1,0 +1,46 @@
+PASS 254 files 6238154 bytes; max 1312452 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40
+test_first_batch_failure_stops (__main__.Tests.test_first_batch_failure_stops) ... 
+  test_first_batch_failure_stops (__main__.Tests.test_first_batch_failure_stops) (fault='asset') ... FAIL
+  test_first_batch_failure_stops (__main__.Tests.test_first_batch_failure_stops) (fault='missing-policy') ... FAIL
+  test_first_batch_failure_stops (__main__.Tests.test_first_batch_failure_stops) (fault='duplicate-policy') ... FAIL
+  test_first_batch_failure_stops (__main__.Tests.test_first_batch_failure_stops) (fault='redirect') ... FAIL
+test_headers_leak (__main__.Tests.test_headers_leak) ... ok
+test_manifest_stop (__main__.Tests.test_manifest_stop) ... ok
+test_success_fallback (__main__.Tests.test_success_fallback) ... ok
+
+======================================================================
+FAIL: test_first_batch_failure_stops (__main__.Tests.test_first_batch_failure_stops) (fault='asset')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[scratch]/tests/f6_batched_verify_offline.py", line 28, in test_first_batch_failure_stops
+    self.assertEqual(len(calls),5)
+AssertionError: 17 != 5
+
+======================================================================
+FAIL: test_first_batch_failure_stops (__main__.Tests.test_first_batch_failure_stops) (fault='missing-policy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[scratch]/tests/f6_batched_verify_offline.py", line 28, in test_first_batch_failure_stops
+    self.assertEqual(len(calls),5)
+AssertionError: 17 != 5
+
+======================================================================
+FAIL: test_first_batch_failure_stops (__main__.Tests.test_first_batch_failure_stops) (fault='duplicate-policy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[scratch]/tests/f6_batched_verify_offline.py", line 28, in test_first_batch_failure_stops
+    self.assertEqual(len(calls),5)
+AssertionError: 17 != 5
+
+======================================================================
+FAIL: test_first_batch_failure_stops (__main__.Tests.test_first_batch_failure_stops) (fault='redirect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[scratch]/tests/f6_batched_verify_offline.py", line 28, in test_first_batch_failure_stops
+    self.assertEqual(len(calls),5)
+AssertionError: 17 != 5
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.803s
+
+FAILED (failures=4)
