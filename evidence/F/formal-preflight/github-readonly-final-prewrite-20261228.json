@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-28 Asia/Taipei",
+  "repo": "ericyang2001/pdf-toolbox-eric",
+  "checks": {
+    "results": [
+      {
+        "ref": "main",
+        "expected": "428271475dde7f568793e6d309597c19f8cc1228",
+        "actual": "428271475dde7f568793e6d309597c19f8cc1228",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-foundation",
+        "expected": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "actual": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-page-tools",
+        "expected": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "actual": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-content-editor",
+        "expected": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "actual": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-document-tools",
+        "expected": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "actual": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-integration-security",
+        "expected": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "actual": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-e7-pages-preflight",
+        "expected": "99177d72a0583f89c53958d9dddae9d25032ba16",
+        "actual": "99177d72a0583f89c53958d9dddae9d25032ba16",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-e8-layout",
+        "expected": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+        "actual": "a163d990bf735be7e43e7b98ce61ebe20f692559",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "develop/v1-release-preparation",
+        "expected": "8a6595fa21fcb2e476fa79f9d2c7aa4fe92e0fbc",
+        "actual": "8a6595fa21fcb2e476fa79f9d2c7aa4fe92e0fbc",
+        "pass": true,
+        "error": false
+      },
+      {
+        "ref": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "expected": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "actual": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "pass": true,
+        "error": false
+      }
+    ],
+    "pr": [
+      {
+        "pr": 1,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "develop/v1-foundation",
+        "head_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "base": "main",
+        "base_sha": "428271475dde7f568793e6d309597c19f8cc1228",
+        "pass": true
+      },
+      {
+        "pr": 2,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "develop/v1-page-tools",
+        "head_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "base": "develop/v1-foundation",
+        "base_sha": "6e53203cb0931dde268cf3ed2e3d8acf688d9d1c",
+        "pass": true
+      },
+      {
+        "pr": 3,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "develop/v1-content-editor",
+        "head_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "base": "develop/v1-page-tools",
+        "base_sha": "853aa1a398466fa1ab92430729e80cb17eeac7f9",
+        "pass": true
+      },
+      {
+        "pr": 4,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "develop/v1-document-tools",
+        "head_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "base": "develop/v1-content-editor",
+        "base_sha": "1f9b67931b557ae35c80b331eedba47d75c48f1b",
+        "pass": true
+      },
+      {
+        "pr": 5,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "develop/v1-integration-security",
+        "head_sha": "096aa4d23eaf833f386a1364016199a29282b74a",
+        "base": "develop/v1-document-tools",
+        "base_sha": "d88a089a0463801714a8d0baf3519397d67d70a8",
+        "pass": true
+      }
+    ],
+    "runs": [
+      {
+        "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "event": "push",
+        "count": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "348dc1a868d67976468bf87582e75cf9bb701d51",
+        "event": "pull_request",
+        "count": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "8a6595fa21fcb2e476fa79f9d2c7aa4fe92e0fbc",
+        "event": "push",
+        "count": 0,
+        "error": false
+      },
+      {
+        "commit_sha": "8a6595fa21fcb2e476fa79f9d2c7aa4fe92e0fbc",
+        "event": "pull_request",
+        "count": 0,
+        "error": false
+      }
+    ]
+  },
+  "main_candidate_compare": {
+    "ahead": 18,
+    "behind": 0,
+    "merge_base": "428271475dde7f568793e6d309597c19f8cc1228",
+    "files": 218,
+    "workflow_paths": [],
+    "too_large": null,
+    "error": false
+  },
+  "prior_evidence_branch_compare": {
+    "ahead": 4,
+    "behind": 0,
+    "merge_base": "348dc1a868d67976468bf87582e75cf9bb701d51",
+    "files": [
+      "docs/deployment.md",
+      "evidence/F/final-review/backup-readback.txt",
+      "evidence/F/final-review/github-readonly-review.json",
+      "evidence/F/final-review/npm-audit.json",
+      "evidence/F/final-review/owner-approval-20261228.md",
+      "evidence/F/final-review/owner-physical-smoke-20261228.md",
+      "evidence/F/final-review/rebuild-install.txt",
+      "evidence/F/final-review/rebuild-package.txt",
+      "evidence/F/final-review/rebuild.txt",
+      "evidence/F/final-review/review-20261228.md",
+      "evidence/F/final-review/test-origin-readonly.txt",
+      "evidence/F/final-review/unit-recheck.txt",
+      "evidence/F/formal-preflight/github-readonly-after-owner-cloudflare.json",
+      "evidence/F/formal-preflight/github-readonly-preflight.json",
+      "evidence/F/formal-preflight/github-settings-checklist-20261228.md",
+      "evidence/F/formal-preflight/owner-cloudflare-confirmation-20261228.md",
+      "evidence/F/formal-preflight/production-guard-offline.py",
+      "evidence/F/formal-preflight/production-guard-offline.txt",
+      "evidence/F/formal-preflight/production-harness-local-layout.txt",
+      "evidence/F/formal-preflight/production-harness-pin.txt",
+      "evidence/F/formal-preflight/production-harness.patch",
+      "evidence/F/formal-preflight/review-20261228.md",
+      "evidence/F/formal-preflight/test-origin-readonly.txt",
+      "evidence/F/hosted-acceptance/assets.txt",
+      "evidence/F/hosted-acceptance/batched-verifier-initial-expectation.txt",
+      "evidence/F/hosted-acceptance/batched-verifier-offline.py",
+      "evidence/F/hosted-acceptance/batched-verifier-offline.txt",
+      "evidence/F/hosted-acceptance/batched-verifier.py",
+      "evidence/F/hosted-acceptance/browser-sequence.txt",
+      "evidence/F/hosted-acceptance/browser_test.txt",
+      "evidence/F/hosted-acceptance/document_browser_test.txt",
+      "evidence/F/hosted-acceptance/e7_hosted_origin_test.txt",
+      "evidence/F/hosted-acceptance/edit_browser_test.txt",
+      "evidence/F/hosted-acceptance/f_layout_browser_test.txt",
+      "evidence/F/hosted-acceptance/github-prewrite-readonly.json",
+      "evidence/F/hosted-acceptance/hosted-harness.patch",
+      "evidence/F/hosted-acceptance/integration_security_browser_test.txt",
+      "evidence/F/hosted-acceptance/local-adapted-layout.txt",
+      "evidence/F/hosted-acceptance/local-fixed-verifier.txt",
+      "evidence/F/hosted-acceptance/page_browser_test.txt",
+      "evidence/F/hosted-acceptance/review-20261228.md"
+    ],
+    "evidence_only": false,
+    "error": false
+  },
+  "owner_settings": {
+    "G01": "Branch None",
+    "G02": "No branch protection rules",
+    "G03": "No rulesets",
+    "G04": "Allow all actions and reusable workflows",
+    "G05": "No workflows",
+    "G06": "No webhooks",
+    "G07": "Installed Apps: ChatGPT Codex Connector, Google AI Studio, Netlify; owner separately confirms Netlify no project linked and Google AI Studio not linked to this repository. No settings changed."
+  },
+  "owner_cloudflare": "Free; PDF Tool Box test project pdf-toolbox-eric-test only; formal project not created. Account-wide quota and exact name not proven.",
+  "zip": {
+    "sha256": "1c63af28cfe41807338fdc863345574a41cef937900016203d7f19baaef3d04d",
+    "manifest_sha256": "4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40",
+    "bytes": 2980569,
+    "uncompressed_bytes": 6238154,
+    "max_file_bytes": 1312452,
+    "files": 254,
+    "manifest_items_verified": 253,
+    "crc": "PASS",
+    "backend_test_source_paths": "absent"
+  },
+  "production": "NO-GO; F4 formal creation not authorized; F8 main/production deploy not authorized; no cloud mutation or production-origin request; only evidence branch write authorized"
+}
