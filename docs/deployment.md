@@ -44,3 +44,6 @@ E7-7 在已授權且已部署至指定測試網址後，執行 `python3 scripts/
 
 ### E8 0.5.1 測試站更新驗收（2026-12-28）
 Owner 已明確核准既有測試專案單次 Direct Upload 並回報部署，實際固定網址以完整驗證確認為 0.5.1（部署候選 Commit `7fddaf8ee12daaec882bb0bc72dbdd98ac5e6694`）。本輪唯讀驗收 248/248 公開資產、七項標頭、`_headers` 未公開原文、HTTPS/來源隔離 10/10、線上功能 227/227、版面 31/31，合計瀏覽器 268/268；詳見 `evidence/E8/hosted-acceptance/`。為降低連線等待時間，逐檔 verifier 在 121 筆完整紀錄後由 agent 主動中止，離線驗證 prefix 後沿用原有 GET 及政策、最多四個請求一批續驗剩餘 127 筆，重新核對 manifest 一次；本輪無內容差異，未自動重試失敗或部署。實體桌面新版複驗、iPhone/iPad/Android 可用裝置實機測試與 E 階段結案仍待進行。正式發布 NO-GO。
+
+### E8-1、E8-2 0.5.1 實機驗收回報（2026-12-28）
+Owner 回報 Windows 11 / Chrome 新版桌面複驗 6/6 PASS，iPhone 16 / iOS 27.3.1 / Safari 實機 12/12 PASS，無額外補充。詳見 `evidence/E8/physical-device/desktop-iphone-owner-report-20261228.md`。這是實際裝置的 owner 回報，非助理代操作；iPhone 100 MB 邊界壓力測試未在實機流程要求或回報，不將容量顯示通過視為該邊界實機通過。提交前只重新核對固定線上 manifest 與七項標頭。iPad、Android 實際可用性及驗收結果仍待確認。正式發布 NO-GO。
