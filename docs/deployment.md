@@ -71,3 +71,6 @@ Owner 回報 V1.0.0 Windows Chrome、iPhone Safari、iPad Safari 新版簡易實
 
 ### F7 正式結案及 F4 準備（2026-12-28）
 Owner 明確核准候選 Commit `348dc1a868d67976468bf87582e75cf9bb701d51` 及 JSZip 剩餘風險、Android／實機 100 MB 未驗與 F7 報告其他限制，F7 正式結案。見 `evidence/F/final-review/owner-approval-20261228.md`。F4 只做唯讀與離線準備：再次核對 GitHub 9 refs、5 Draft PR、固定 ZIP 和現有 test manifest/七項標頭；Pages Free 官方額度、dashboard Direct Upload、正式 origin 專用 browser harness 離線 22/22 guard 與 local layout 43/43 成功（未請求正式網址）。詳 `evidence/F/formal-preflight/review-20261228.md`。實際 Free 帳戶、Pages 項目／名稱及 main rules/Pages/Actions 設定仍需 owner 唯讀確認。正式建立需 F4 獨立核准；若與部署綁定則待 F8 main 已核准整合及正式部署獨立許可。保留固定候選與全部 A–E，僅證據分支更新。正式發布 NO-GO。
+
+### F4 owner Cloudflare 帳戶確認（2026-12-28）
+Owner 回報仍為 Free，PDF Tool Box 只有既有測試專案 pdf-toolbox-eric-test，未建立正式專案；見 `evidence/F/formal-preflight/owner-cloudflare-confirmation-20261228.md`。帳戶總配額與全球正式名稱可用性未因此證實，不做正式網址探測或新專案建立。已重新唯讀核對 GitHub 固定 refs、PR 與候選相依，結果符合；下一步為 GitHub Settings Pages、Branches、Rulesets、Actions 及補充 Webhooks/GitHub Apps 唯讀核對，詳 `evidence/F/formal-preflight/github-settings-checklist-20261228.md`。不調整設定、擴權或關閉任何保護；F4 正式建立及 F8 main/部署仍獨立授權。F7 結案與固定候選不變；正式發布 NO-GO。
