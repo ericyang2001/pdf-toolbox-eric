@@ -1,0 +1,2 @@
+usage: e7_live_verify.py [-h] [--verify-test-site]
+e7_live_verify.py: error: no network request without --verify-test-site

@@ -23,3 +23,10 @@ E 獨立分支 `develop/v1-integration-security` 固定自 D `d88a089a0463801714
 
 ### E7 相依套件收斂（2026-12-28）
 離線驗證移除未使用 Fabric 後，固定靜態檔內容及 ZIP 雜湊均未改變。重建流程仍使用 npm ci --ignore-scripts --omit=optional、固定 epoch 與 isolated profile。完整稽核及驗收見 evidence/E7/fabric-cleanup/。過去安全公告與原有 E 證據保留。線上部署及帳戶方案、額度確認仍為獨立關卡。
+
+### E7 測試專案操作準備（2026-12-28）
+Owner 已確認目前為 Free，預定兩個 Pages 專案名稱在帳戶清單內未出現；Pages 專案數低於公開上限。Dashboard 頁面未顯示每月 Build 用量，Direct Upload 不走 Git build；實際名稱是否可保留與平台當下是否接受發布仍待核對。不得把無同名專案視為全球名稱可用證明。
+
+優先使用已登入控制台內的 Pages Direct Upload。現有連接器未提供 Pages ZIP 上傳，若無法由受控雲端瀏覽器安全傳遞該 ZIP，僅在 owner 另行同意下載及手動上傳後使用備用流程。禁止公開暫存 ZIP、增加憑證或改用其他平台。E7-6 需另行明確核准測試專案及公開性，僅一次指定測試部署；正式環境不在範圍。若名稱不符、額度或付款警示、上傳錯誤或結果不明立即停止，不自行重複送出。ZIP 雜湊與 E7 原版相同。
+
+E7-7 在已授權且已部署至指定測試網址後，執行 `python3 scripts/e7_live_verify.py --verify-test-site`。固定 HTTPS 測試 origin、標準 TLS 驗證、GET、拒絕重導、無 Cookie/Authorization、禁止非固定資產路徑、自動驗證本機 manifest、回應 bytes、SHA-256、七項安全標頭、腳本/WASM/HTML/CSS/SVG/JSON MIME、`_headers` 不公開。對指令檔採 404 或逐位元組相符的首頁 fallback 證據，其他情況停止。輸出保留狀態、Content-Type、Cache-Control、Age 供人工審閱。每次遇不符即停止，腳本無部署功能。離線測試 `python3 tests/e7_live_verify_offline.py`，不連線。實際 TLS、CDN、回應及來源隔離需線上另行驗收。
