@@ -59,3 +59,6 @@ Owner 明確接受 Android 未實機驗收、iPhone/iPad 未執行實機 100 MB 
 
 ### F 階段獨立開發準備（2026-12-28）
 根據 E8-8 明確授權從 E 結案固定 commit a163d990bf735be7e43e7b98ce61ebe20f692559 另開 F 準備分支。F1 沿用已核准 V1 既有範圍與 0.5.1 版面；F2 草案與第三方授權 notices 初審尚未套用正式網站，專案授權仍待 owner 明確選擇。F3 複核相依套件與新公告、輸出 ZIP 邊界；F4～F8 方案參見 docs/F/release-gates.md。此分支不調整 runtime、建置、0.5.1 部署、既有 E 基準或任何雲端資源，正式候選尚未固定。正式發布 NO-GO。
+
+### F2～F6 離線定稿候選（2026-12-28）
+Owner 選方案 A，保留專案原始碼著作權與免費網站使用，第三方授權獨立；F 候選 1.0.0 已做離線建置及回歸（evidence/F/v1-candidate/review-20261228.md）。固定 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40，ZIP 1c63af28cfe41807338fdc863345574a41cef937900016203d7f19baaef3d04d，重建與 ZIP 復原一致。現有測試站再次唯讀核對仍為 0.5.1。任何更新測試站需要 owner 明確、單次授權；不得建立正式環境、合併 main、部署或執行 Actions。scripts/f_verify.py 為固定離線 pin，scripts/f_live_verify.py 為後續指定 origin GET-only 驗收器，未啟用網路參數。F6 線上更新後才可繼續，F7 正式候選審查及 F8 獨立授權維持；備份、首次失敗止損方案 docs/F/first-deployment-recovery.md。JSZip 公告範圍未進入 V1 的解壓路徑，但套件本身未確認修補，正式審查前必須再次核對。正式發布 NO-GO。

@@ -178,9 +178,25 @@ $('fit').addEventListener('click',()=>{zoom=1;void renderPage();});
 $('rotate').addEventListener('click',()=>{rotation=(rotation+90)%360;void renderPage();});
 $('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').setAttribute('aria-label',dark?'切換淺色模式':'切換深色模式');});
 const info={
- privacy:['隱私與安全',['此版本只使用本機選取的檔案，沒有上傳 API、追蹤或帳號。','PDF 內容、檔名、預覽及工作資料不寫入 LocalStorage、IndexedDB 或 Service Worker Cache。清除檔案、回首頁或離開網頁後，工作資源將被釋放。','網站託管服務仍可能處理連線資訊，例如 IP。瀏覽器或作業系統底層暫存並不受網站完全控制，無法保證鑑識等級抹除。','這是開發預覽；不建議使用敏感或病患個資文件。正式隱私驗收尚未完成。']],
- versions:['版本紀錄',['0.5.1：E8 階段介面調整。放大開啟文件區及工具名稱，隱私與安全改為編號條列。','0.5.0：E 階段整合與安全驗收候選。加強安全環境檢查、背景任務的時間限制與隔離發布準備。','0.4.0：D 階段開發候選。新增 PDF／圖片互轉、壓縮、浮水印、頁碼、ZIP 打包。','0.3.0：C 階段開發候選。新增文字、圖片、螢光筆、手繪與圖形、復原重做及編輯輸出。','0.2.0：B 階段頁面管理。']],
- licenses:['開源授權',['本階段實際載入 PDF.js 6.2.108（Apache-2.0）及 pdf-lib 1.17.1（MIT）與其依賴授權。','C、D 使用瀏覽器原生 Canvas API；D 新增 JSZip 3.10.2（MIT 選項），僅供本機 ZIP 建立。Fabric.js 尚未載入。']]
+ privacy:['隱私與安全',[
+  'PDF Tool Box 是免費的純前端工具。選取的 PDF、圖片、檔名及文件操作內容於目前瀏覽器本機處理，沒有文件上傳 API、使用者帳號、資料庫或網站應用程式追蹤統計。',
+  '網站會下載必要的靜態程式與資源。Cloudflare Pages 託管服務可能處理 IP、瀏覽器及一般連線資訊；這與文件上傳不同，並不代表完全匿名。',
+  '程式不將文件、預覽或工作資料寫入本機持久化儲存。清除、回首頁或重新載入會放棄工作區並釋放程式可控制的資源；瀏覽器、作業系統、下載與同步可能另有保存行為，不能保證鑑識級刪除。',
+  '請使用非敏感文件，勿使用真實病患資料或其他機密文件。共享裝置、擴充程式或不可信環境仍可能帶來風險。',
+  '單檔及合計上限為 100,000,000 bytes（100 MB），另有頁數、圖像、記憶體和逾時限制；不能保證所有裝置、惡意或複雜 PDF 皆可處理。',
+  '新增內容是透明圖層，不能安全永久遮蔽、去識別化或修改 PDF 原始文字；請檢查實際輸出，保留原始檔案，不保證原有表單、簽章、附件或互動內容完整保留。',
+  '已驗收 Windows Chrome、iPhone Safari 與 iPad Safari 的既有 0.5.1；Android 尚未實機驗收，iPhone／iPad 未執行實機 100 MB 邊界壓力測試。',
+  '如回報問題，請勿提交私人文件、個人資訊或憑證。']],
+ versions:['版本紀錄',['1.0.0：V1 功能定稿；完善隱私、安全、使用說明與第三方授權資訊，保留既有本機處理與綠色介面。','0.5.1：E8 階段介面調整。放大開啟文件區及工具名稱，隱私與安全改為編號條列。','0.5.0：E 階段整合與安全驗收候選。加強安全環境檢查、背景任務時間限制與隔離發布準備。','0.4.0：D 階段新增 PDF／圖片互轉、壓縮、浮水印、頁碼、ZIP 打包。','0.3.0：C 階段新增文字、圖片、螢光筆、手繪與圖形、復原重做及編輯輸出。','0.2.0：B 階段頁面管理。','0.1.0：A 階段 PDF 開啟與預覽。']],
+ guide:['使用說明',[
+  '1. 開啟文件：選取 PDF，確認容量，使用縮圖、翻頁、縮放與旋轉預覽。預覽旋轉不會直接改寫原檔。',
+  '2. 頁面管理：加入 PDF，可重排、旋轉、複製、刪除、插入 PDF 或 A4 空白頁，並合併、分割、擷取；確認實際輸出後再下載，多份分割可打包 ZIP。',
+  '3. 內容編輯：加入文字、PNG/JPEG 圖片、螢光筆、手繪或圖形，移動、縮放、排序、刪除、復原／重做。新增圖層不能用於安全遮蔽原始資料。',
+  '4. PDF 與圖片互轉：指定頁碼、格式與畫質，或選取 PNG/JPEG 並設定頁面尺寸及順序；檢查頁面再下載。',
+  '5. 壓縮：結構整理保留原有文字；影像壓縮可能降低畫質且失去可選取文字及互動內容。壓縮結果不保證更小。',
+  '6. 浮水印及頁碼：設定文字／圖片、透明度、位置及起始頁碼，輸出後逐頁檢查，並非防複製或防竄改功能。',
+  '7. ZIP 僅提供生成與下載，不讀取外部 ZIP。完成後請清除工作區或重新載入；下載檔由你管理。容量、記憶體或逾時問題請分批處理，不要反覆強制執行。']],
+ licenses:['授權資訊',['Copyright © 2026 Eric Yang. All rights reserved. PDF Tool Box 原創專案程式碼保留著作權；網站可免費正常使用，未授予一般開放原始碼授權。依法及依 GitHub 平台條款享有的權利不受影響。','第三方元件與資源依各自授權：PDF.js 6.2.108（Apache-2.0）、pdf-lib 1.17.1（MIT）、JSZip 3.10.2（MIT 選項，僅 ZIP 建立）及其依賴；Fabric 已移除。完整各別聲明、pako Zlib 與 pdf-lib 內嵌 Apache 聲明見下方索引。']]
 };
 function openInfo(which){
  const [title,paras]=info[which];$('dialog-heading').textContent=title;$('dialog-body').replaceChildren();
@@ -191,10 +207,18 @@ function openInfo(which){
  }else{
   for(const t of paras){const p=document.createElement('p');p.textContent=t;$('dialog-body').append(p);}
  }
- if(which==='licenses'){const a=document.createElement('a');a.href='./vendor/licenses/pdfjs/LICENSE';a.textContent='查看 PDF.js 授權全文';a.target='_blank';a.rel='noopener noreferrer';$('dialog-body').append(a);const b=document.createElement('a');b.href='./vendor/licenses/pdf-lib/LICENSE.md';b.textContent='查看 pdf-lib 授權全文';b.target='_blank';b.rel='noopener noreferrer';const p=document.createElement('p');p.append(b);$('dialog-body').append(p);const z=document.createElement('a');z.href='./vendor/licenses/jszip/LICENSE.markdown';z.target='_blank';z.rel='noopener noreferrer';z.textContent='查看 JSZip 授權全文';const q=document.createElement('p');q.append(z);$('dialog-body').append(q);}
- $('info-dialog').showModal();
+ if(which==='licenses'){
+  for(const [path,label] of [
+   ['./copyright.txt','專案著作權聲明'],['./vendor/licenses/NOTICE.txt','完整第三方授權與聲明索引'],
+   ['./vendor/licenses/pdfjs/LICENSE','PDF.js 授權全文'],['./vendor/licenses/pdf-lib/LICENSE.md','pdf-lib 授權全文'],
+   ['./vendor/licenses/jszip/LICENSE.markdown','JSZip 授權全文'],
+   ['./vendor/licenses/pako/ZLIB-NOTICE.txt','pako Zlib 聲明'],['./vendor/licenses/pdf-lib/BUNDLED-APACHE-NOTICE.txt','pdf-lib 內嵌 Apache 聲明'],
+   ['./vendor/licenses/pdf-lib/APACHE-LICENSE.txt','Apache 2.0 授權全文']
+  ]){const a=document.createElement('a');a.href=path;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';const p=document.createElement('p');p.append(a);$('dialog-body').append(p);}
+ }
+ $('info-dialog').showModal();$('info-dialog').scrollTop=0;
 }
-for(const [id,type] of [['privacy','privacy'],['privacy-top','privacy'],['licenses','licenses'],['versions','versions']])$(id).addEventListener('click',()=>openInfo(type));
+for(const [id,type] of [['privacy','privacy'],['privacy-top','privacy'],['licenses','licenses'],['versions','versions'],['guide','guide']])$(id).addEventListener('click',()=>openInfo(type));
 $('dialog-close').addEventListener('click',()=>$('info-dialog').close());
 const purgeWorkspace=()=>{++navEpoch;void manager.hide();void editor.hide();void documentTools.hide();++docEpoch;++selectEpoch;selecting=false;files=[];ui.input.value='';void closeDocument();updateFiles();progress('尚無文件');status('');};
 window.addEventListener('pagehide',purgeWorkspace);

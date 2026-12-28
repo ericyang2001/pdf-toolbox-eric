@@ -1,0 +1,5 @@
+PASS 254 files 6238154 bytes; max 1312452 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40
+PASS ZIP PDF-Tool-Box-V1.0.0-candidate.zip 1c63af28cfe41807338fdc863345574a41cef937900016203d7f19baaef3d04d
+PASS 254 files 6238154 bytes; max 1312452 manifest 4ff914fbf34dbbff3b702d8670b82497701c9c71ab390434fca213b8b70e4f40
+PASS clean restore of every pinned file from ZIP; zero external calls
+PASS independently rebuilt archive SHA-256 1c63af28cfe41807338fdc863345574a41cef937900016203d7f19baaef3d04d

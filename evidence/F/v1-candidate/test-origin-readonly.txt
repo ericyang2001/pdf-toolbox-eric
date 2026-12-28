@@ -1,0 +1,8 @@
+PASS existing test site 0.5.1 manifest d78fb2f22552a7e4118aac33cc5b30daa8aa6993fe20847b5ad1cfd69053c6c1
+PASS Content-Security-Policy
+PASS X-Content-Type-Options
+PASS X-Frame-Options
+PASS Referrer-Policy
+PASS Cross-Origin-Resource-Policy
+PASS Cross-Origin-Opener-Policy
+PASS Permissions-Policy

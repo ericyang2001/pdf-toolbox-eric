@@ -1,6 +1,6 @@
 {
   "name": "pdf-toolbox-eric",
-  "version": "0.5.1",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "PDF Tool Box - local-only browser PDF tools",
@@ -16,5 +16,6 @@
     "jszip": "3.10.2",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "6.2.108"
-  }
+  },
+  "license": "UNLICENSED"
 }

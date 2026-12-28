@@ -41,6 +41,31 @@ for(const [name,filename] of [['@pdf-lib/standard-fonts','LICENSE.md'],['@pdf-li
 await copy('jszip/dist/jszip.min.js','jszip/jszip.min.js');
 await copy('jszip/LICENSE.markdown','licenses/jszip/LICENSE.markdown');
 for(const [name,file] of [['lie','license.md'],['immediate','LICENSE.txt'],['readable-stream','LICENSE'],['setimmediate','LICENSE.txt'],['inherits','LICENSE'],['core-util-is','LICENSE'],['isarray','README.md'],['process-nextick-args','license.md'],['safe-buffer','LICENSE'],['string_decoder','LICENSE'],['util-deprecate','LICENSE']])await copy(name+'/'+file,'licenses/'+name+'/'+file);
+// F2: source copyright and supplementary notices, separate from third-party rights.
+await cp(join(root,'COPYRIGHT.md'),join(out,'copyright.txt'));
+await cp(join(root,'docs/F/pako-zlib-notice.txt'),join(out,'vendor/licenses/pako/ZLIB-NOTICE.txt'));
+await cp(join(root,'docs/F/pdf-lib-bundled-apache-notice.txt'),join(out,'vendor/licenses/pdf-lib/BUNDLED-APACHE-NOTICE.txt'));
+await copy('pdfjs-dist/LICENSE','licenses/pdf-lib/APACHE-LICENSE.txt');
+// Include every distributed vendor license/resource notice in an explicit local index.
+async function noticeFiles(dir){
+ const results=[];
+ for(const e of await readdir(dir,{withFileTypes:true})){
+  const path=join(dir,e.name);
+  if(e.isDirectory())results.push(...await noticeFiles(path));
+  else if(/^(?:license|copyright|notice|readme|zlib-notice|bundled-apache-notice|apache-license)/i.test(e.name))results.push(path.slice(out.length+1));
+ }
+ return results;
+}
+const notices=(await noticeFiles(join(out,'vendor'))).sort();
+await writeFile(join(out,'vendor/licenses/NOTICE.txt'),[
+ 'PDF Tool Box — Third-party notices (V1.0.0)',
+ 'Project source rights are reserved separately in copyright.txt; third-party rights are unchanged.',
+ 'PDF.js 6.2.108 (Apache-2.0), pdf-lib 1.17.1 (MIT), JSZip 3.10.2 (MIT option, creation only).',
+ 'Pako: MIT AND Zlib; the verbatim Zlib notice is distributed separately.',
+ 'pdf-lib bundle: embedded Microsoft Apache-2.0 notice and complete Apache-2.0 text below.',
+ 'The following paths are relative to the site root. Individual notices govern their resources.',
+ '',...notices,''
+].join('\n'));
 // ZIP creation uses JSZip's MIT license option.
 async function walk(dir){
  for(const e of await readdir(dir,{withFileTypes:true})){
