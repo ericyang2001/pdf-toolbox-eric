@@ -1,7 +1,8 @@
 import {MAX_BYTES,formatSize,validateFiles} from './file-policy.mjs';
 import {startPdf,validateDocument,preparePage,prepareRasterPage} from './pdf-engine.mjs';
 import {MAX_IMAGE_BYTES,MAX_OVERLAY_BYTES,overlaySize,imageHeader} from './edit-policy.mjs';
-import {pageRange,imageInputBudget,IMAGE_LIMITS,rasterSize,imageCanvasSize,validateStamp,sizeComparison} from './document-policy.mjs';
+import {pageRange,imageInputBudget,photoInputHeader,photoDecodeInput,photoBitmapMatches,photoOrientation,IMAGE_LIMITS,rasterSize,imageCanvasSize,validateStamp,sizeComparison} from './document-policy.mjs';
+import {withDeadline} from './task-deadline.mjs';
 import {paintStamp} from './stamp-draw.mjs';
 import {startZip} from './zip-client.mjs';
 const $=id=>document.getElementById(id),panel=$('doc-tools-panel');
@@ -88,7 +89,7 @@ async function loadPhotos(list){
  if(busy||!list.length)return;const token=++epoch;setBusy(true);status('檢查本機圖片…');
  try{
   imageInputBudget(photos,list);
-  for(const f of list){const bytes=new Uint8Array(await f.arrayBuffer());alive(token);imageHeader(bytes);}
+  for(const f of list){const bytes=new Uint8Array(await f.arrayBuffer());alive(token);photoInputHeader(bytes);}
   invalidate();photos=[...photos,...list];status('已加入 '+list.length+' 張圖片。');
  }catch(e){if(token===epoch)status(e.message,true);}
  finally{if(token===epoch)setBusy(false);}
@@ -103,10 +104,21 @@ async function loadMark(f){
  finally{if(token===epoch)setBusy(false);}
 }
 function toBlob(c,type='image/png',quality=.9){return new Promise((resolve,reject)=>c.toBlob(b=>b&&b.type===type?resolve(b):reject(Error('無法建立輸出圖片。')),type,quality));}
-async function bitmapFrom(file,token){
- const bytes=new Uint8Array(await file.arrayBuffer());alive(token);const meta=imageHeader(bytes);
- const bitmap=await createImageBitmap(new Blob([bytes],{type:meta.type}));
- try{alive(token);if(bitmap.width*bitmap.height!==meta.width*meta.height)throw Error('圖片解碼後尺寸不符。');return {bitmap,type:meta.type};}catch(e){bitmap.close?.();throw e;}
+async function bitmapFrom(file,token,photo=false){
+ const bytes=new Uint8Array(await file.arrayBuffer());alive(token);
+ let meta,blob;
+ if(photo)({meta,blob}=photoDecodeInput(bytes));
+ else{meta=imageHeader(bytes);blob=new Blob([bytes],{type:meta.type});}
+ let bitmap;
+ if(meta.type==='image/webp'){
+  let expired=false;
+  const decode=createImageBitmap(blob).then(b=>{if(expired){b.close?.();throw Error('WebP 圖片解碼逾時。');}return b;},
+   ()=>{throw Error('WebP 圖片無法解碼，請確認檔案完整或先轉成 PNG。');});
+  bitmap=await withDeadline(decode,()=>{expired=true;},{message:'WebP 圖片解碼逾時，請分批處理或先轉成 PNG。'});
+ }else bitmap=await createImageBitmap(blob);
+ try{alive(token);if(!photoBitmapMatches(meta,bitmap.width,bitmap.height))throw Error('圖片解碼後尺寸不符。');
+  return {bitmap,type:meta.type==='image/webp'?'image/png':meta.type,orientation:meta.orientation??1}; // normalize before PDF worker
+ }catch(e){bitmap.close?.();throw e;}
 }
 async function withPdf(file,token,callback){
  const previous=activeChain;
@@ -146,10 +158,12 @@ async function imagesPdf(token){
  const items=[];let total=0;
  for(const [i,f] of photos.entries()){
   alive(token);status('處理第 '+(i+1)+' / '+photos.length+' 張圖片…');
-  const {bitmap,type}=await bitmapFrom(f,token);const c=document.createElement('canvas');
+  const {bitmap,type,orientation}=await bitmapFrom(f,token,true);const c=document.createElement('canvas');
   try{
-   const size=imageCanvasSize(bitmap.width,bitmap.height);c.width=size.width;c.height=size.height;const ctx=c.getContext('2d',{alpha:type==='image/png'});
-   if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}ctx.drawImage(bitmap,0,0,c.width,c.height);
+   const size=imageCanvasSize(bitmap.width,bitmap.height),layout=photoOrientation(size.width,size.height,orientation);
+   c.width=layout.width;c.height=layout.height;const ctx=c.getContext('2d',{alpha:type==='image/png'});
+   if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
+   ctx.setTransform(...layout.matrix);ctx.drawImage(bitmap,0,0,size.width,size.height);
    const blob=await toBlob(c,type,.94);alive(token);total=addSize(total,blob.size);const bytes=new Uint8Array(await blob.arrayBuffer());alive(token);items.push({bytes});
   }finally{bitmap.close?.();zero(c);}
  }

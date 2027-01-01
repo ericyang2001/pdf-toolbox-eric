@@ -32,7 +32,7 @@
     <button class="tool-card available" id="preview-card"><span class="tool-icon">▤</span><strong>PDF 預覽</strong><small>開啟、縮放、切換頁面</small></button>
     <button class="tool-card available" id="manager-card"><span class="tool-icon">⊞</span><strong>頁面管理</strong><small>合併、分割、刪除、排序、旋轉</small></button>
     <button class="tool-card available" id="editor-card"><span class="tool-icon">✎</span><strong>內容編輯</strong><small>文字、圖片、螢光筆、手繪、圖形</small></button>
-    <button class="tool-card available" id="convert-card"><span class="tool-icon">⇄</span><strong>格式轉換</strong><small>PDF 與 PNG／JPEG 互轉</small></button>
+    <button class="tool-card available" id="convert-card"><span class="tool-icon">⇄</span><strong>格式轉換</strong><small>PDF、PNG／JPEG 互轉；WebP 轉 PDF</small></button>
     <button class="tool-card available" id="compress-card"><span class="tool-icon">◫</span><strong>PDF 壓縮</strong><small>結構整理與影像壓縮</small></button>
     <button class="tool-card available" id="document-card"><span class="tool-icon">▧</span><strong>文件工具</strong><small>文字／圖片浮水印、頁碼</small></button>
   </div>
@@ -177,7 +177,7 @@
     </div>
     <div data-dt-options="images-pdf" class="dt-settings" hidden>
       <label>PDF 頁面尺寸<select id="dt-paper" data-dt-setting><option value="a4">A4（自動直向／橫向，保留邊距）</option><option value="ratio">圖片原始比例（滿版）</option></select></label>
-      <p class="muted">依左側圖片清單順序，每張圖片產生一頁 PDF。可用箭頭調整順序，圖片長寬比例維持不變。圖片將在本機重新編碼，極大圖片會縮小至安全像素範圍。</p>
+      <p class="muted">支援 PNG／JPEG／靜態 WebP（不含動畫），每張圖片產生一頁 PDF。可用箭頭調整順序。圖片在本機重新編碼（WebP 轉 PNG），極大圖片會縮小至安全像素範圍，請檢查輸出。</p>
     </div>
     <div data-dt-options="compress" class="dt-settings" hidden>
       <label>壓縮方式<select id="dt-compress-mode" data-dt-setting><option value="optimize">結構整理（保留原有文字內容）</option><option value="raster">影像壓縮（較小容量優先）</option></select></label>
@@ -215,7 +215,7 @@
     </div>
    </div>
   </section>
-  <input type="file" id="dt-pdf" accept=".pdf,application/pdf" hidden><input type="file" id="dt-images" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple hidden><input type="file" id="dt-mark-image" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
+  <input type="file" id="dt-pdf" accept=".pdf,application/pdf" hidden><input type="file" id="dt-images" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple hidden><input type="file" id="dt-mark-image" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
  </section>
  <button type="button" id="floating-home" class="floating-home" aria-label="回首頁（清除工作區）" title="回首頁（清除工作區）" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/></svg></button>
  <input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden>
